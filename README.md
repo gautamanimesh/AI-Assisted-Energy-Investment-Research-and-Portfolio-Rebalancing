@@ -1,4 +1,4 @@
-# Commodities AI Portfolio Agent (MGT 8803 Final Project)
+# AI-Assisted Energy Investment Research and Portfolio Rebalancing
 
 Governed flow: **Propose (LLM) -> Verify -> Constraints -> Optimize -> Gate (PM) -> Act (simulated)**
 
