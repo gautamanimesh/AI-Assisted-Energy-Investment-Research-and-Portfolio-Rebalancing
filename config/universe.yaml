@@ -1,0 +1,44 @@
+# Investment universe + data settings. Edit this file to change the universe; no code changes needed.
+dates:
+  start: "2018-01-01"
+  end: null            # null = today
+
+equities:              # Sleeve 1: commodity-producer stocks
+  energy: [XOM, CVX, COP, OXY, EOG, SLB, HAL]
+  metals: [FCX, NEM, SCCO, AA]
+  agriculture: [ADM, DE, CTVA, MOS]
+
+commodity_etfs:        # Sleeve 2: investable commodity exposure (futures-linked, NOT spot)
+  energy: [USO, UNG]
+  precious_metals: [GLD, SLV]
+  industrial_metals: [CPER]
+  agriculture: [DBA, WEAT, CORN]
+
+fred_series:           # macro inputs
+  DGS10: 10Y Treasury yield
+  DGS2: 2Y Treasury yield
+  T10YIE: 10Y breakeven inflation
+  DTWEXBGS: Broad USD index
+  VIXCLS: VIX
+
+eia_series:            # energy research inputs (EIA API v2). Verify route/facets at eia.gov/opendata/browser
+  wti_spot:
+    route: petroleum/pri/spt
+    facets: {series: [RWTC]}
+    frequency: daily
+  henry_hub_spot:
+    route: natural-gas/pri/fut
+    facets: {series: [RNGWHHD]}
+    frequency: daily
+  crude_stocks_weekly:
+    route: petroleum/stoc/wstk
+    facets: {series: [WCESTUS1]}
+    frequency: weekly
+  natgas_storage_weekly:
+    route: natural-gas/stor/wkly
+    facets: {series: [NW2_EPG0_SWO_R48_BCF]}
+    frequency: weekly
+
+edgar:
+  forms: ["10-K", "10-Q", "8-K"]
+  max_filings_per_ticker: 8

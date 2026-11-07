@@ -1,0 +1,12 @@
+pandas
+numpy
+requests
+pyyaml
+python-dotenv
+yfinance
+cvxpy            # portfolio optimizer
+statsmodels      # hedge ratios, rolling regressions
+scipy
+matplotlib
+anthropic        # LLM research agent
+pytest
