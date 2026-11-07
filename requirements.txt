@@ -10,3 +10,6 @@ scipy
 matplotlib
 anthropic        # LLM research agent
 pytest
+scikit-learn
+pydantic
+google-genai

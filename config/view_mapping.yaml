@@ -1,0 +1,47 @@
+# Mapping from the oil-event agent output to portfolio views.
+# ALL numbers here are assumptions, not calibrated. Tune them in the backtest.
+
+horizon_days: 5                    # how long a view is assumed to matter
+
+severity_to_return:                # expected WTI move over the horizon (decimal)
+  low: 0.0025
+  medium: 0.005
+  high: 0.010
+
+extraction_confidence:             # agent's own label -> base confidence
+  low: 0.2
+  medium: 0.4
+  high: 0.6
+
+evidence_factor:                   # multiplier on confidence
+  gkg_url_derived: 0.5             # only URL text + GDELT tags, no article body
+  doc_headline: 1.0
+
+claim_penalty: 0.5                 # multiplier if the text is a claim / warning / report
+max_confidence: 0.6
+
+# these event types always go to analyst review (direction for crude is ambiguous)
+always_review_event_types: [refinery_disruption]
+
+allowed_event_types:
+  - production_disruption
+  - export_shipping
+  - opec_policy
+  - inventory_change
+  - demand_change
+  - geopolitical_risk
+  - refinery_disruption
+
+assets:
+  proxy: USO                       # WTI proxy used to estimate sensitivities
+  energy: [USO, XOM, CVX, COP, OXY, EOG, SLB, HAL]   # UNG excluded: oil views do not apply to gas
+  sensitivity_clip: [0.0, 1.5]
+  default_sensitivity:             # used only if data/processed/returns.csv is missing
+    USO: 1.0
+    XOM: 0.5
+    CVX: 0.5
+    COP: 0.7
+    OXY: 0.8
+    EOG: 0.7
+    SLB: 0.5
+    HAL: 0.5
