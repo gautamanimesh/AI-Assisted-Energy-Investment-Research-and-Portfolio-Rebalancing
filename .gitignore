@@ -9,3 +9,6 @@ data/processed/*
 logs/*
 !logs/.gitkeep
 .ipynb_checkpoints/
+# Version the reviewed instrument directory only.
+!/data/raw/commodity_instrument_directory.json
+!/data/raw/commodity_instrument_directory.csv
