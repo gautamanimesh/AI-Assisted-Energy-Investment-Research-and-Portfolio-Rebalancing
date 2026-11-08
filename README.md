@@ -1,29 +1,42 @@
-# AI-Assisted Energy Investment Research and Portfolio Rebalancing
+# Commodities AI Portfolio Agent (MGT 8803 Final Project)
 
-Governed flow: **Propose (LLM) -> Verify -> Constraints -> Optimize -> Gate (PM) -> Act (simulated)**
+Governed flow: **Propose (LLM) -> Verify -> Constrain (IPS) -> Optimize -> Gate (PM) -> Act (simulated)**
+
+Current focus: the **energy** sleeves (stocks XOM, CVX, COP, OXY, EOG, SLB, HAL and ETFs USO, UNG). Metals and agriculture are built as an extension test of the same code.
+
+## Status
+
+| Stage | Status | Notes |
+|---|---|---|
+| Data pull and cleaning | Built, run on real data | Prices, FRED, daily log returns, sleeve returns |
+| Hedge test | Built, run on real data | Correlation, beta, hedge effectiveness (HE), calm vs stress test |
+| News pipeline (GDELT -> Gemini -> ranking) | Built, tested on simulated inputs | Notebook logic ported to modules; live run of the modules still to do |
+| Views (events -> per-asset views) | Built, tested on simulated inputs | All views leave with `verified=False` |
+| Audit log | Built | One JSON line per run |
+| EIA and EDGAR | Pull code written | Not used in any result yet |
+| Verify, IPS, optimizer, risk checks, PM gate, backtest | Planned | See "To add" below |
 
 ## Folder layout
 
-| Path | Purpose | Owner |
-|---|---|---|
-| `config/universe.yaml` | Tickers, sleeves, FRED/EIA series, dates | all |
-| `config/ips.yaml` (to add) | Synthetic IPS: instrument list, weight caps, turnover limit | Portfolio |
-| `src/data/pull_data.py` | Pulls prices, FRED, EIA, EDGAR index into `data/raw/` | Research & Data |
-| `src/data/clean.py` (to add) | Raw -> `data/processed/` (returns, aligned panel) | Research & Data |
-| `src/research/signals.py` (to add) | Market signals: momentum, inventory surprise, curve proxies | Ideas & Signals |
-| `src/research/llm_agent.py` (to add) | LLM reads filings/reports, proposes views WITH source citations | Ideas & Signals |
-| `src/research/verify.py` (to add) | Checks each LLM claim against the data/filing text | Ideas & Signals |
-| `src/portfolio/hedge.py` (to add) | Rolling hedge ratios / correlations between the two sleeves | Portfolio |
-| `src/portfolio/optimizer.py` (to add) | cvxpy optimizer: views + constraints -> weights | Portfolio |
-| `src/risk/checks.py` (to add) | Deterministic checks: caps, concentration, turnover | Portfolio |
-| `src/governance/gate.py` (to add) | PM approval step, override log | Portfolio |
-| `src/governance/audit_log.py` (to add) | Append-only JSONL audit trail | all |
-| `src/evaluation/backtest.py` (to add) | Baseline vs automated vs human-in-loop | all |
-| `src/evaluation/security_tests.py` (to add) | Prompt-injection and missing-data tests | all |
-| `notebooks/` | Exploration and demo | all |
-| `tests/` | Unit tests for risk checks and optimizer | all |
-| `logs/` | Audit logs, run outputs (not committed) | |
-| `docs/` | Slides, architecture diagram, report drafts | all |
+| Path | Purpose |
+|---|---|
+| `config/universe.yaml` | Tickers, sleeves, FRED/EIA series, dates |
+| `config/news.yaml` | News pipeline settings (GDELT window, model, caps, ranking weights) |
+| `config/view_mapping.yaml` | Assumptions that map events to asset views (severity size, confidence, sensitivities) |
+| `src/data/pull_data.py` | Pulls prices, FRED, EIA, EDGAR index into `data/raw/` (`--only` to pull one source) |
+| `src/data/clean.py` | Raw -> `data/processed/` (returns, sleeve returns, aligned macro) |
+| `src/portfolio/hedge.py` | Hedge table and `docs/rolling_correlation.png` |
+| `src/research/gdelt_fetch.py` | Downloads oil news metadata (DOC API, else 15-minute GKG archive files) |
+| `src/research/news_process.py` | Quality gate, SQLite archive, syndication-aware story clustering |
+| `src/research/event_agent.py` | Gemini event extraction and self-audit; rules-only fallback |
+| `src/research/news_rank.py` | Research-priority ranking, CSV/SQLite/brief export, charts |
+| `src/research/run_news.py` | Runs the whole news pipeline |
+| `src/research/views.py` | Ranked leads -> per-asset view records (`views.json`) |
+| `src/governance/audit_log.py` | Append-only JSONL audit trail (`logs/audit_log.jsonl`) |
+| `docs/midpoint_report.tex` | Midpoint checkpoint report |
+| `logs/` | Audit log and run outputs (not committed) |
+
+To add: `config/ips.yaml`, `src/research/verify.py`, `src/portfolio/optimizer.py`, `src/risk/checks.py`, `src/governance/gate.py`, `src/evaluation/backtest.py`, `src/evaluation/security_tests.py`, `tests/`.
 
 ## Setup
 
@@ -31,15 +44,70 @@ Governed flow: **Propose (LLM) -> Verify -> Constraints -> Optimize -> Gate (PM)
 python -m venv .venv && source .venv/bin/activate
 pip install -r requirements.txt
 cp .env.example .env     # then fill keys
-python -m src.data.pull_data
 ```
 
-Free keys: FRED (fred.stlouisfed.org), EIA (eia.gov/opendata). SEC needs only a User-Agent.
+Keys in `.env` (no quotes, no spaces around `=`):
 
-## Outputs of the data step (`data/raw/`)
-`prices_adj_close.csv`, `prices_volume.csv`, `prices_quality_report.csv`, `fred_macro.csv`,
-`eia_energy.csv`, `edgar_filings_index.csv`, `manifest.json` (source, time, rows per file).
+| Key | Used by | Where to get it |
+|---|---|---|
+| `FRED_API_KEY` | `pull_data.py` | fred.stlouisfed.org (free) |
+| `EIA_API_KEY` | `pull_data.py` | eia.gov/opendata (free) |
+| `SEC_USER_AGENT` | `pull_data.py` | Your name and email, e.g. `Jane Doe jane@school.edu` |
+| `GEMINI_API_KEY` | `event_agent.py` | Google AI Studio (free tier) |
+| `ANTHROPIC_API_KEY` | not used yet | |
 
-## Notes
-- USO/UNG/DBA etc. are futures-linked ETFs, not spot. Returns use ETF prices.
-- Only energy has EIA data. Metals/agri research inputs come from prices, FRED, and filings for now.
+If the FRED key is not found, install `python-dotenv` and check that `.env` is in the project root.
+
+## Run order
+
+```bash
+python -m src.data.pull_data      # raw data -> data/raw/
+python -m src.data.clean          # returns + sleeve returns -> data/processed/
+python -m src.portfolio.hedge     # hedge table + docs/rolling_correlation.png
+python -m src.research.run_news   # GDELT -> agent -> ranking -> data/processed/news/
+python -m src.research.views      # ranked leads -> data/processed/views.json
+```
+
+Useful flags for `run_news`: `--rules-only` (no LLM), `--skip-fetch` (reuse saved data), `--no-plots`.
+With no live data the code uses the last saved snapshot and labels it `CACHED`. It never substitutes demo data.
+
+## Outputs
+
+- `data/raw/`: `prices_adj_close.csv`, `prices_volume.csv`, `prices_quality_report.csv`, `fred_macro.csv`, `eia_energy.csv`, `edgar_filings_index.csv`, `manifest.json` (source, time, rows per file).
+- `data/processed/`: `returns.csv`, sleeve returns, aligned macro, hedge table.
+- `data/processed/news/`: event table, `oil_research_candidates.csv`, ranked brief, SQLite archive; charts in `docs/`.
+- `data/processed/`: `views.json`, `views.csv`, `views_dropped.csv` (each drop has a reason).
+- `logs/audit_log.jsonl`: one line per run (time, stage, counts, data source, mode).
+
+## How the views work
+
+For each ranked lead: `expected_return = direction x severity_return x beta_to_USO`.
+
+- Severity sizes (assumptions): low 0.25%, medium 0.50%, high 1.00% WTI move over 5 days.
+- Confidence: agent label low/medium/high = 0.2/0.4/0.6; x0.5 if the evidence is only URL-derived; x0.5 if the text is a claim ("claims", "warns", "reportedly"); capped at 0.6.
+- Dropped: event type "other", unknown direction or severity, no source URL.
+- `needs_review`: claim wording, refinery events, timestamp conflicts, rules-only labels.
+- `as_matrices()` returns P, Q and confidence for Black-Litterman, and by default only **verified** views. Until `verify.py` exists, the optimizer gets no views.
+
+## Hedge test (energy, 2018-01 to 2026-11)
+
+| Sleeve | Corr. | Beta | HE in | HE out | Calm | Stress | p (calm = stress) |
+|---|---|---|---|---|---|---|---|
+| Energy | 0.449 | 0.446 | 0.225 | 0.082 | 0.402 | 0.521 | 0.004 |
+| Metals | 0.654 | 1.132 | 0.349 | 0.493 | 0.642 | 0.692 | 0.090 |
+| Agriculture | 0.223 | 0.352 | 0.058 | 0.032 | 0.198 | 0.271 | 0.147 |
+
+Stress = VIX above its 80th percentile. HE out of sample uses beta from the first half.
+Reading: energy sleeves move together more in stress, but the hedge ratio is not stable out of sample (22.5% to 8.2%).
+
+## Known limits
+
+- GKG gives URL-derived labels, not headlines. Article bodies are never read.
+- The self-audit is the same model re-reading its own answer. It is a consistency check, not verification.
+- The live news window is about 4 hours, so no return test is possible yet. A historical GDELT pull is needed.
+- Scores, view sizes and confidence factors are heuristics, not forecasts.
+- USO and UNG are futures-linked ETFs, not spot. Roll cost is not modelled yet.
+- The Fisher z-test ignores autocorrelation, and stress days cluster in 2020, so p-values are approximate.
+- The news agent covers crude oil only. UNG has no event coverage yet.
+- Only energy has EIA data.
+- Three flagged price moves (ADM 2024-01, SLV 2026-01, UNG 2026-02) are being checked against a second source.
