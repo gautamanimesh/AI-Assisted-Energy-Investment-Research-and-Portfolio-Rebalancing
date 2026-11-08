@@ -3,7 +3,8 @@
 Run from project root:
     python -m src.research.views
 
-Input : oil_research_candidates.csv from the GDELT notebook (outputs/ folder)
+Input : data/processed/news/oil_research_candidates.csv (written by run_news.py)
+        Use --input to point to another file, e.g. the CSV from the original notebook.
 Output: data/processed/views.json, views.csv, views_dropped.csv ; entries in logs/audit_log.jsonl
 
 One agent event -> one WTI view -> one row per energy asset:
