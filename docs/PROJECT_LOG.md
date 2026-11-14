@@ -46,6 +46,11 @@ Entries are not edited after the fact. If something changes, add a new entry tha
 | 21 | 2026-11-14 | FINDING | The research layer's views can't enter Step 3 yet: three view formats | Method, Limitations |
 | 22 | 2026-11-14 | FINDING | Where the Step 3 build differs from the workflow report | Method, Limitations |
 | 23 | 2026-11-14 | ISSUE | Status review against the architecture | Intro, Limitations |
+| 24 | 2026-11-14 | DECISION | Froze the hedge stress-test settings before running it | Method, Evaluation |
+| 25 | 2026-11-14 | TEST | Historical hedge stress test run on the frozen config | Method, Results |
+| 26 | 2026-11-14 | FINDING | Hedging works, but no dynamic method beat the static hedge | Results, Evaluation |
+| 27 | 2026-11-14 | FINDING | COVID broke the hedge; rolling regressions did significantly worse | Results, Limitations |
+| 28 | 2026-11-14 | FINDING | Lead to test: EWMA had the shallowest drawdowns | Results, Limitations |
 
 ---
 
@@ -307,3 +312,90 @@ Entries are not edited after the fact. If something changes, add a new entry tha
 - **Done since entry 20:** the data branch was merged in PR #1 (merge commit eaa7900), and the branch was deleted.
 - **Evidence:** this repo's README status table; `FInal Project/README_STEP3.md`; the code reviewed on 2026-11-14.
 - **Report:** Intro (progress), Limitations.
+
+### 24 · 2026-11-14 · DECISION · Froze the hedge stress-test settings before running it
+- **What:** the Step 3 config was frozen at 2026-11-14 18:48:37 UTC, before any historical hedge result was computed.
+  - **Config SHA-256:** `1b65d95cda502245db53ddb4abea9ede31d3ac61fb16bd0ea66d954d83c1b086`.
+  - **Data SHA-256:** `76eea7862b4985f479cbf7f8dc84842805b06207534be7bf41ea32f9a5419600`. This is `data/processed/step3/returns_step3.csv`, built from the 2026-11-14 raw snapshots.
+  - **Settings the test uses:** the three stress windows; a 504-day static window; 126- and 252-day rolling windows; EWMA λ = 0.94; GJR-DCC with a 126-day minimum history; 5 bp cost on each change in hedge ratio; and a stationary bootstrap with mean block 20, 5,000 resamples and seed 8803.
+  - **Universe:** the 11 equities plus USO and UNG.
+- **Why / thinking:**
+  - Fixing the settings before looking at results stops us from quietly picking whichever settings flatter a method.
+  - The hedge test uses none of the decisions the team still has open (IPS limits, the ±25% flag band, τ, δ, flag adjustments), so it could be frozen now without waiting for them. Those values appear in the frozen file but have no effect on this test.
+  - `sample_start` (2010-01-04) isn't used either; the data start on 2011-06-27 (entry 15).
+- **Evidence:** `FInal Project/outputs/frozen_config.json` (with the data hash); the run's own `frozen_config.json` in `FInal Project/outputs/stress_historical_2026-11-14/`.
+- **Report:** Method (pre-registration), Evaluation.
+
+### 25 · 2026-11-14 · TEST · Historical hedge stress test run on the frozen config
+- **What was run:**
+  - **Data:** `returns_step3.csv`, 3,870 days from 2011-06-27 to 2026-11-13.
+  - **Sleeve:** the 11 equities in equal weights, rebalanced monthly.
+  - **Methods and windows:** six hedge methods across the three stress windows.
+  - **Trading:** decisions every Friday, filled at the next close, with a 5 bp cost on each change.
+  - **Intervals:** a paired stationary bootstrap with 5,000 resamples.
+- **Checks:**
+  - The run took 1,137 seconds.
+  - Its own `frozen_config.json` has the same hash as the freeze record, `1b65d95c…` (entry 24).
+  - No LLM was used.
+- **Evidence:**
+  - Command, run from `FInal Project/`: `.venv/Scripts/python.exe -m stat_core stress --returns team_repo/data/processed/step3/returns_step3.csv --output outputs/stress_historical_2026-11-14`.
+  - Outputs: 57 files in that folder (hedge paths, daily returns, results, assumptions); `outputs/tables/hedge_stress_results.csv`; and the figures `outputs/figures/stress_hedge_ratios.png` and `stress_cumulative.png`, made by `_work/make_stress_figures.py`.
+- **Report:** Method, Results.
+
+### 26 · 2026-11-14 · FINDING · Hedging works, but no dynamic method beat the static hedge
+- **What the static hedge achieved:**
+
+  | Window | Static HE [95%] | Max drawdown, unhedged → static |
+  |---|---|---|
+  | Oil crash 2014–16 | 0.468 [0.359, 0.546] | −39.8% → −15.8% |
+  | COVID 2020 | 0.293 [−0.142, 0.531] | −58.6% → −36.1% |
+  | Ukraine 2022 | 0.472 [0.383, 0.557] | −29.2% → −18.7% |
+
+- **Gain in HE over static, with 95% intervals:**
+
+  | Method | Oil crash | COVID | Ukraine 2022 |
+  |---|---|---|---|
+  | Rolling OLS 126 | −0.023 [−0.056, +0.007] | **−0.088 [−0.221, −0.013]** | −0.027 [−0.060, +0.003] |
+  | Rolling OLS 252 | −0.011 [−0.024, +0.006] | **−0.056 [−0.138, −0.011]** | −0.018 [−0.061, +0.006] |
+  | EWMA 0.94 | −0.017 [−0.055, +0.018] | −0.008 [−0.116, +0.082] | −0.022 [−0.073, +0.024] |
+  | GJR-DCC | +0.002 [−0.021, +0.037] | +0.005 [−0.086, +0.058] | −0.014 [−0.054, +0.016] |
+
+  No interval lies above zero, and two lie below it.
+- **Why static was so hard to beat:** it was already near the best possible constant hedge. A constant OLS hedge fitted on each window's own days, which needs hindsight, reaches HE 0.470, 0.307 and 0.474. Static reached 0.468, 0.293 and 0.472.
+  - The sleeve's correlation with USO went from the two years before to the window: 0.54 → 0.69, 0.65 → 0.54 and 0.56 → 0.67.
+  - In the oil crash and in 2022 the size fitted beforehand stayed right.
+- **Why it matters:**
+  - In windows like these, resizing the hedge, by statistics or by AI flags, has almost nothing to gain on average. A flag can help only by changing the hedge at the right moments inside a break (entry 27).
+  - These windows sit before every model's training cutoff. The test after the cutoff will show little unless it contains a stress episode, and the write-up should say so in advance.
+  - The evaluation plan builds the AI arm on top of the dynamic hedge, which treats dynamic h as the stronger benchmark. In these windows it is not, so the AI arm should also be compared with the static hedge.
+- **Evidence:** `FInal Project/outputs/tables/hedge_stress_results.csv`; the ceiling and correlations were computed from `returns_step3.csv` on 2026-11-14; section 9 of the Step 3 concepts packet.
+- **Report:** Results, Evaluation.
+
+### 27 · 2026-11-14 · FINDING · COVID broke the hedge; rolling regressions did significantly worse
+- **What changed in COVID:**
+  - The sleeve's correlation with USO fell from 0.65 to 0.54, and its volatility rose from 24% to 94% a year.
+  - Static HE fell to 0.293, with an interval crossing zero.
+  - The hindsight-best gas hedge was 0.21, compared with static's 0.05.
+- **How the rolling regressions lost ground:**
+  - They were significantly worse than static: −0.088 for the 126-day window and −0.056 for the 252-day window.
+  - By 24 March they had raised the oil hedge to 0.75 and 0.68, learning the crash's betas. On 21 April 2020 they still held 0.59 and 0.56.
+  - That day USO fell 25.1% while the sleeve fell 2.0%: the front-month collapse and USO's restructuring.
+  - Hedged returns that day were +11.0% for static and +13.5% for the 126-day regression. HE counts a surprise gain as risk.
+  - Without that one day, the 126-day regression's HE would be 0.257 against static's 0.327. So the day explains about a fifth of the gap; the rest comes from holding larger USO shorts through April and May.
+- **Why / thinking:**
+  - A hedge built on a futures ETF carries risk from the ETF itself (basis risk), which no regression on past prices can foresee.
+  - Methods that adapt fast pick up crash-era betas just before the ETF has its own shock.
+  - This is the one kind of event where an informed flag, for example knowledge of USO's restructuring, could plausibly add value.
+- **Evidence:** `FInal Project/outputs/stress_historical_2026-11-14/covid_*_active_hedges.csv` and `covid_*_returns.csv`.
+- **Report:** Results, Limitations.
+
+### 28 · 2026-11-14 · FINDING · Lead to test: EWMA had the shallowest drawdowns
+- **What:** EWMA had the shallowest max drawdown and the highest ending value in all three windows, with no gain in HE and the most trading.
+  - **Max drawdown:** −15.3%, −23.2% and −14.6%, against static's −15.8%, −36.1% and −18.7%.
+  - **Ending value of $1:** 1.31, 1.94 and 1.50, against static's 1.16, 1.34 and 1.38 (and 0.61, 0.78 and 1.45 unhedged).
+  - **HE gain over static:** −0.017, −0.008 and −0.022.
+  - **Trading:** weekly turnover of 0.10–0.17; costs of 0.44%, 0.17% and 0.23% of the sleeve.
+- **Why / thinking:** both numbers come from one path per window and have no intervals. Return-based results also depend on which way oil moved: USO fell 80% and 68% in the first two windows and rose 6% in the third. A fast hedge that happened to be large when oil fell would look good on these numbers for the wrong reason.
+- **To test:** bootstrap intervals for the drawdown and return differences, or more stress windows. Until then it isn't a finding about skill.
+- **Evidence:** `FInal Project/outputs/tables/hedge_stress_results.csv`; the `*_returns.csv` files in the run folder.
+- **Report:** Results (as a lead), Limitations.
