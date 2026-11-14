@@ -1,0 +1,10 @@
+{
+  "llm_used": false,
+  "execution": "next observed close; new hedge earns returns from following row",
+  "static_training": "504 sessions (configurable) ending on final observation strictly before stress; first fill at first stress close",
+  "financing": "excluded",
+  "roll": "already embedded in ETF returns; no extra deduction",
+  "equity_rebalance_costs": "excluded symmetrically to isolate hedge costs",
+  "hedge_positions": "constant-ratio research overlay; not a margin/borrow/share ledger",
+  "data_vintage": "upstream responsibility; adjusted histories may be revised"
+}

@@ -11,6 +11,7 @@ Read this before downloading anything. It lists every dataset in `data/`, where 
 | I need… | Use | Notes |
 |---|---|---|
 | Daily returns for the Step 3 optimizer / hedge stress test | `processed/step3/returns_step3.csv` | Exact `stat_core` Input A: `available_at` + 11 equities + USO, UNG. No gaps, 2011-06-27 onward |
+| Results of the frozen hedge stress test (not data) | `../results/stress_test_2026-11-14/` | Table, figures, every hedge path; see its README |
 | Daily returns for any ticker (energy, metals, agriculture, ETFs, SPY, XLE) | `processed/market/returns_daily.csv` | Simple returns from adjusted close. Empty before a ticker's first trade |
 | Adjusted prices (close or open) | `processed/market/prices_adj_close.csv`, `prices_adj_open.csv` | Open is on the same adjusted basis, for next-open fills |
 | Dividends, splits, spin-offs | `processed/market/corporate_actions.csv` | Yahoo records spin-offs as split factors |
