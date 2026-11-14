@@ -1,0 +1,43 @@
+# PROVISIONAL: freeze before evaluating any historical holdout.
+equities:
+  XOM: integrated
+  CVX: integrated
+  COP: oil_ep
+  EOG: oil_ep
+  OXY: oil_ep
+  DVN: oil_ep
+  EQT: gas_ep
+  SLB: services
+  HAL: services
+  VLO: refiners
+  MPC: refiners
+hedges: [USO, UNG]
+benchmarks: [SPY, XLE]
+sample_start: '2010-01-04'
+risk_window: 252
+min_history: 126
+risk_model: ledoit_wolf
+hedge_method: rolling_ols_126
+static_window: 504
+ewma_lambda: 0.94
+annualization: 252
+risk_aversion: 2.5
+tau: 0.05
+name_cap: 0.15
+subsector_cap: 0.40
+turnover_cap: 0.20
+net_beta_cap: 0.20
+hedge_band: 0.25
+cost_bps: 5.0
+trust_min_observations: 20
+omega_floor: 0.00000001
+high_vol_multiplier: 1.25
+# Flag directions require validation on training data. Disabled until then.
+flag_adjustments: {}
+bootstrap_block: 20
+bootstrap_reps: 5000
+seed: 8803
+stress_windows:
+  oil_crash: ['2014-06-20', '2016-02-11']
+  covid: ['2020-02-19', '2020-06-30']
+  ukraine_2022: ['2022-02-24', '2022-12-30']

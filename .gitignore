@@ -1,5 +1,8 @@
 .env
 __pycache__/
+# stat_core run outputs and pytest scratch; keep finished results in results/
+outputs/
+.pytest_cache/
 *.pyc
 .venv/
 data/raw/*
