@@ -1,0 +1,74 @@
+{
+  "status": "FROZEN for the historical hedge stress test",
+  "frozen_at_utc": "2026-11-14T18:48:37Z",
+  "sha256": "1b65d95cda502245db53ddb4abea9ede31d3ac61fb16bd0ea66d954d83c1b086",
+  "config_source": "stat_core/config.yaml",
+  "config_file_sha256": "4dcfef57e28eff41d6c1f841bdd5c2f0c4b2712048966e94b088b695dbcade74",
+  "data": {
+    "path": "team_repo/data/processed/step3/returns_step3.csv",
+    "sha256": "76eea7862b4985f479cbf7f8dc84842805b06207534be7bf41ea32f9a5419600",
+    "raw_snapshots": "team_repo/data/raw/{yfinance,eia,fred}/2026-11-14"
+  },
+  "scope": "Settings used by this experiment: stress_windows, static_window, risk_window, min_history, ewma_lambda, cost_bps, bootstrap_block, bootstrap_reps, seed, the 11 equities and USO/UNG. IPS limits, hedge_band, tau, risk_aversion and flag_adjustments are recorded but unused here and remain open team decisions. sample_start (2010-01-04) is unused; the data start 2011-06-27 (MPC).",
+  "results_seen_before_freeze": false,
+  "config": {
+    "equities": {
+      "XOM": "integrated",
+      "CVX": "integrated",
+      "COP": "oil_ep",
+      "EOG": "oil_ep",
+      "OXY": "oil_ep",
+      "DVN": "oil_ep",
+      "EQT": "gas_ep",
+      "SLB": "services",
+      "HAL": "services",
+      "VLO": "refiners",
+      "MPC": "refiners"
+    },
+    "hedges": [
+      "USO",
+      "UNG"
+    ],
+    "benchmarks": [
+      "SPY",
+      "XLE"
+    ],
+    "sample_start": "2010-01-04",
+    "risk_window": 252,
+    "min_history": 126,
+    "risk_model": "ledoit_wolf",
+    "hedge_method": "rolling_ols_126",
+    "static_window": 504,
+    "ewma_lambda": 0.94,
+    "annualization": 252,
+    "risk_aversion": 2.5,
+    "tau": 0.05,
+    "name_cap": 0.15,
+    "subsector_cap": 0.4,
+    "turnover_cap": 0.2,
+    "net_beta_cap": 0.2,
+    "hedge_band": 0.25,
+    "cost_bps": 5.0,
+    "trust_min_observations": 20,
+    "omega_floor": 1e-08,
+    "high_vol_multiplier": 1.25,
+    "flag_adjustments": {},
+    "bootstrap_block": 20,
+    "bootstrap_reps": 5000,
+    "seed": 8803,
+    "stress_windows": {
+      "oil_crash": [
+        "2014-06-20",
+        "2016-02-11"
+      ],
+      "covid": [
+        "2020-02-19",
+        "2020-06-30"
+      ],
+      "ukraine_2022": [
+        "2022-02-24",
+        "2022-12-30"
+      ]
+    }
+  }
+}

@@ -3,5 +3,6 @@
 data/raw/** -text
 data/processed/** -text
 data/catalog.csv -text
+results/** -text
 *.parquet binary
 *.xls binary

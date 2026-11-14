@@ -51,6 +51,8 @@ Entries are not edited after the fact. If something changes, add a new entry tha
 | 26 | 2026-11-14 | FINDING | Hedging works, but no dynamic method beat the static hedge | Results, Evaluation |
 | 27 | 2026-11-14 | FINDING | COVID broke the hedge; rolling regressions did significantly worse | Results, Limitations |
 | 28 | 2026-11-14 | FINDING | Lead to test: EWMA had the shallowest drawdowns | Results, Limitations |
+| 29 | 2026-11-14 | BUILD | Step 3 engine and stress-test results moved into this repo | Method |
+| 30 | 2026-11-14 | ISSUE | Exposed API keys removed from `.env.example`; the owner must revoke them | Governance |
 
 ---
 
@@ -399,3 +401,44 @@ Entries are not edited after the fact. If something changes, add a new entry tha
 - **To test:** bootstrap intervals for the drawdown and return differences, or more stress windows. Until then it isn't a finding about skill.
 - **Evidence:** `FInal Project/outputs/tables/hedge_stress_results.csv`; the `*_returns.csv` files in the run folder.
 - **Report:** Results (as a lead), Limitations.
+
+### 29 · 2026-11-14 · BUILD · Step 3 engine and stress-test results moved into this repo
+- **What was added:**
+  - `stat_core/`: 20 files, byte-identical to the local copy, plus a new README with repo paths.
+  - `tests/`: the 46 tests. One line in `conftest.py` now creates `outputs/` before using it for scratch files, because that folder is git-ignored and missing from a fresh clone.
+  - `pytest.ini`, plus `docs/step3_interface.md` and `docs/step3_build_notes.md`.
+  - `results/stress_test_2026-11-14/`: the freeze record, the results table, the 57-file run folder, both figures, `make_figures.py` and a README.
+- **Supporting changes:**
+  - `requirements.txt` gains `arch` and `PyPortfolioOpt`.
+  - `outputs/` is now git-ignored.
+  - `results/` is kept byte-exact.
+  - The repo README notes that Step 3's optimizer, IPS checks and backtest already exist.
+- **Why / thinking:**
+  - The README planned a separate optimizer, risk checks and backtest, so keeping the engine outside the repo risked duplicate work (entry 23).
+  - The evidence for entries 24–28 was only on one laptop, so nobody else could check it.
+  - The Step 3 input file already lives in this repo, so the stress test now runs from one place: `python -m stat_core stress --returns data/processed/step3/returns_step3.csv`.
+- **Checks:**
+  - All 46 tests pass from the repo root (`python -m pytest -q`).
+  - `make_figures.py` rebuilds both figures from `run/`.
+- **Where the files cited in entries 24–28 are now:** the files those entries cite under `FInal Project/outputs/` are in `results/stress_test_2026-11-14/`:
+  - `frozen_config.json`
+  - `hedge_stress_results.csv`
+  - `run/`
+  - `figures/`
+- **Still open:** the original local copy of `stat_core` still exists. Its owner decides whether to delete it so there is only one version.
+- **Report:** Method (reproducibility).
+
+### 30 · 2026-11-14 · ISSUE · Exposed API keys removed from `.env.example`; the owner must revoke them
+- **What:**
+  - `.env.example` held what looked like real FRED and EIA API keys, added in commits dc1538f (2026-11-06) and 30d4fec (2026-11-07).
+  - Both values are now placeholders (commit 08d799e).
+  - A scan of the other tracked code and config files found no further key patterns.
+  - None of the data in this repo was pulled with those keys (entry 11).
+- **Why / thinking:**
+  - An example file should never hold working keys.
+  - Replacing them in the current file doesn't remove them from git history, so anyone with access to the repo can still read them.
+  - Rewriting history would need a force-push that disrupts every clone, so revoking the keys is the real fix.
+- **Still to do:**
+  - The person who owns the keys should revoke both (at fred.stlouisfed.org and eia.gov/opendata) and issue new ones.
+  - New keys go only in `.env`, which is git-ignored.
+- **Report:** Governance.
