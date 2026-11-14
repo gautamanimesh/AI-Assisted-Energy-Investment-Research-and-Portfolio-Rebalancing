@@ -1,0 +1,71 @@
+{
+  "source": "fred",
+  "snapshot": "2026-11-14",
+  "retrieved_at_utc": "2026-11-14T17:47:24Z",
+  "files": {
+    "DTB3.csv": {
+      "url": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=DTB3",
+      "series_id": "DTB3",
+      "rows": 18207,
+      "first": "1954-01-04",
+      "last": "2026-11-12",
+      "sha256": "e348dc53e133a85ba6f1ae3b3106fc91a101e9d380527d9cd6d223d0639ee185",
+      "bytes": 301677
+    },
+    "DGS2.csv": {
+      "url": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=DGS2",
+      "series_id": "DGS2",
+      "rows": 12609,
+      "first": "1976-06-01",
+      "last": "2026-11-12",
+      "sha256": "6ac9a529408135b020c6a9ffa525908e966ba7b0ae42b01410e3abdf96d1b12c",
+      "bytes": 209564
+    },
+    "DGS10.csv": {
+      "url": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=DGS10",
+      "series_id": "DGS10",
+      "rows": 16201,
+      "first": "1962-01-02",
+      "last": "2026-11-12",
+      "sha256": "ef864cd0a56c983f248fb34b46fc6f4e2b35bcee54b10cb5d0332ebfaea99d5b",
+      "bytes": 269391
+    },
+    "T10YIE.csv": {
+      "url": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=T10YIE",
+      "series_id": "T10YIE",
+      "rows": 5971,
+      "first": "2003-01-02",
+      "last": "2026-11-13",
+      "sha256": "e16ac7c90d611868c16c8fce29f7085e81a9a85fe44f468a127e38577b5c754f",
+      "bytes": 98632
+    },
+    "DTWEXBGS.csv": {
+      "url": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=DTWEXBGS",
+      "series_id": "DTWEXBGS",
+      "rows": 5227,
+      "first": "2006-01-02",
+      "last": "2026-11-06",
+      "sha256": "448522e5b4b78d787e08edd86028dfe67a92c4aeab1aded9266304d6c71f19bc",
+      "bytes": 105029
+    },
+    "VIXCLS.csv": {
+      "url": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=VIXCLS",
+      "series_id": "VIXCLS",
+      "rows": 9316,
+      "first": "1990-01-02",
+      "last": "2026-11-12",
+      "sha256": "31a10b41ad9938716016699776d4d2e14b729cffc7cd6db7ae509f4e2da6d5a2",
+      "bytes": 161952
+    },
+    "OVXCLS.csv": {
+      "url": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=OVXCLS",
+      "series_id": "OVXCLS",
+      "rows": 4912,
+      "first": "2007-05-10",
+      "last": "2026-11-12",
+      "sha256": "0ddd2b2d58011db44b8447f8ddf4d876e4fdea599b13dbf4801c34c0a5f1402d",
+      "bytes": 85724
+    }
+  },
+  "completed_at_utc": "2026-11-14T17:47:29Z"
+}

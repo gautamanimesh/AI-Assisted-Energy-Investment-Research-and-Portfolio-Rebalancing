@@ -1,0 +1,92 @@
+{
+  "built_at_utc": "2026-11-14T17:54:03Z",
+  "raw_snapshots": {
+    "yfinance": "data/raw/yfinance/2026-11-14",
+    "eia": "data/raw/eia/2026-11-14",
+    "fred": "data/raw/fred/2026-11-14"
+  },
+  "script_sha256": "5c255cf6ef0aeb3ff470eb5f5d3e90a41cb41a84a3ef47b398f3adeb6c43c04d",
+  "registry_sha256": "4e22a1578a04c957aa9c4765ec444fed59e4ab2993b3790a39b7b17a70509549",
+  "checks": {
+    "market": {
+      "nyse_days": 5250,
+      "tickers": 31,
+      "masked_bad_prints": [
+        "CPER|2014-12-04",
+        "CPER|2015-02-02"
+      ],
+      "unreviewed_jumps": 20
+    },
+    "step3": {
+      "rows": 3870,
+      "first_return_date": "2011-06-27",
+      "last_return_date": "2026-11-13",
+      "columns": [
+        "XOM",
+        "CVX",
+        "COP",
+        "EOG",
+        "OXY",
+        "DVN",
+        "EQT",
+        "SLB",
+        "HAL",
+        "VLO",
+        "MPC",
+        "USO",
+        "UNG"
+      ]
+    },
+    "eia": {
+      "last_dates": {
+        "wti_spot": "2026-11-11",
+        "brent_spot": "2026-11-11",
+        "nyh_conv_gasoline_spot": "2026-11-11",
+        "nyh_ulsd_spot": "2026-11-11",
+        "nyh_heating_oil_spot": "2026-11-11",
+        "gulf_conv_gasoline_spot": "2026-11-11",
+        "henry_hub_spot": "2026-11-11",
+        "wti_fut_c1": "2024-04-05",
+        "wti_fut_c2": "2024-04-05",
+        "wti_fut_c3": "2024-04-05",
+        "wti_fut_c4": "2024-04-05",
+        "ng_fut_c1": "2024-04-05",
+        "ng_fut_c2": "2024-04-05",
+        "ng_fut_c3": "2024-04-05",
+        "ng_fut_c4": "2024-04-05",
+        "rbob_fut_c1": "2024-04-05",
+        "heating_oil_fut_c1": "2024-04-05",
+        "crude_stocks_ex_spr": "2026-11-06",
+        "crude_stocks_spr": "2026-11-06",
+        "crude_stocks_cushing": "2026-11-06",
+        "gasoline_stocks": "2026-11-06",
+        "distillate_stocks": "2026-11-06",
+        "crude_production": "2026-11-06",
+        "refinery_utilization": "2026-11-06",
+        "gas_storage_lower48": "2026-11-06"
+      },
+      "stale_series_over_30d": [
+        "heating_oil_fut_c1",
+        "ng_fut_c1",
+        "ng_fut_c2",
+        "ng_fut_c3",
+        "ng_fut_c4",
+        "rbob_fut_c1",
+        "wti_fut_c1",
+        "wti_fut_c2",
+        "wti_fut_c3",
+        "wti_fut_c4"
+      ],
+      "daily_rows_on_federal_holidays": 136
+    },
+    "fred": {
+      "DGS10": "2026-11-12",
+      "DGS2": "2026-11-12",
+      "DTB3": "2026-11-12",
+      "DTWEXBGS": "2026-11-06",
+      "OVXCLS": "2026-11-12",
+      "T10YIE": "2026-11-13",
+      "VIXCLS": "2026-11-12"
+    }
+  }
+}
