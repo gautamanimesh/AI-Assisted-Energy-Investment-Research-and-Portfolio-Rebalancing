@@ -43,6 +43,14 @@ Entries are not edited after the fact. If something changes, add a new entry tha
 | 18 | 2026-11-14 | TEST | Fresh clone of the pushed data matches every recorded hash | Data |
 | 19 | 2026-11-14 | DECISION | Historical stress test held until the config is frozen | Evaluation |
 | 20 | 2026-11-14 | ISSUE | Open items after the data snapshot | — |
+| 21 | 2026-11-14 | FINDING | The research layer's views can't enter Step 3 yet: three view formats | Method, Limitations |
+| 22 | 2026-11-14 | FINDING | Where the Step 3 build differs from the workflow report | Method, Limitations |
+| 23 | 2026-11-14 | ISSUE | Status review against the architecture | Intro, Limitations |
+| 24 | 2026-11-14 | DECISION | Froze the hedge stress-test settings before running it | Method, Evaluation |
+| 25 | 2026-11-14 | TEST | Historical hedge stress test run on the frozen config | Method, Results |
+| 26 | 2026-11-14 | FINDING | Hedging works, but no dynamic method beat the static hedge | Results, Evaluation |
+| 27 | 2026-11-14 | FINDING | COVID broke the hedge; rolling regressions did significantly worse | Results, Limitations |
+| 28 | 2026-11-14 | FINDING | Lead to test: EWMA had the shallowest drawdowns | Results, Limitations |
 
 ---
 
@@ -246,3 +254,148 @@ Entries are not edited after the fact. If something changes, add a new entry tha
 - `.env.example` in this repo appears to hold real FRED and EIA keys. The owner should revoke them, issue new ones, and keep keys only in `.env`, which git ignores.
 - Agree and freeze the Step 3 parameters, then run the stress test (entry 19).
 - The project deadline isn't recorded anywhere yet.
+
+### 21 · 2026-11-14 · FINDING · The research layer's views can't enter Step 3 yet: three view formats
+- **What:** three different view formats exist:
+  - the workflow report's Table 1;
+  - the output of `src/research/views.py`;
+  - the `View` / `ViewSet` contract in `stat_core/interfaces.py`.
+- **Why `stat_core` would reject today's `views.py` output:**
+  1. It includes views on USO. The engine accepts views only on the 11 configured equities, and a test checks that a USO view is rejected. Oil exposure is meant to reach the portfolio through the hedge sleeve.
+  2. It has no `sample_std`. Its confidence is a heuristic between 0.2 and 0.6, not the spread of 5–10 repeated answers, because the agent calls the model once per batch.
+  3. Its horizon is 5 days, but the engine needs every view to match the decision horizon, which defaults to 21.
+  4. It has no `available_at` and no public time for each piece of evidence, only the time the file was written.
+  5. It has no pinned `model_id` or `model_training_cutoff`, which the engine requires for any LLM view.
+  6. It always sets `verified=False`, because the critic and evidence gate (`verify.py`) don't exist yet. That part is by design.
+- **One event counted eight times.** `views.py` turns one oil event into one absolute view per energy asset, up to 8, each equal to direction × severity × beta. Black-Litterman treats views with a diagonal Ω as independent, so the same forecast would be counted 8 times and pull the posterior too far.
+  - The fix is one view per event (for example a relative view, or a view on an oil-sensitive basket), or an Ω that records the correlation between the views.
+- **Why / thinking:** agreeing these formats is step 1 of the workflow report's build order, and it is still open. This list shows exactly what has to change on each side.
+- **Evidence:** `src/research/views.py`, `config/view_mapping.yaml`; `FInal Project/stat_core/interfaces.py`, `engine.py` line 50, `tests/test_interfaces.py`; workflow report Table 1.
+- **Report:** Method (interfaces), Limitations.
+
+### 22 · 2026-11-14 · FINDING · Where the Step 3 build differs from the workflow report
+- **Hedge design.**
+  - Report §5 (3d) regresses each stock on the market and the commodity, then adds up the weighted commodity betas.
+  - The build follows the handoff instead: one portfolio-level minimum-variance ratio per ETF.
+  - The version that controls for the market (SPY) isn't built. The report text and the code must agree before the write-up.
+- **Fills.** The report's Step 5 fills orders at the next open, but the build fills hedges at the next close. Adjusted open prices now exist (`data/processed/market/prices_adj_open.csv`), so next-open fills are possible.
+- **Rebalancing.** The report trades only when a weight drifts past a threshold or h leaves its band, plus event triggers. The engine instead proposes a portfolio at every decision date; drift thresholds and event triggers aren't implemented.
+- **Roll cost.** The report says to include roll cost in every hedge return. Using ETF returns already does that, so adding it again would count it twice. The wording should say so.
+- **Regime-flag calibration.** The handoff picks the flag direction and size on 2010–2013 data only. The Step 3 return file starts 2011-06-27 because of MPC, so that window shrinks to about 2.5 years unless the calibration uses a basket without MPC.
+- **Evidence:** workflow report §§5–6; `stat_core/hedges.py`, `backtest.py`, `engine.py`; handoff §5.5.
+- **Report:** Method, Limitations.
+
+### 23 · 2026-11-14 · ISSUE · Status review against the architecture
+- **Built and tested:**
+  - **Data:** the point-in-time data store (entries 11–18).
+  - **Research:** the GDELT news pipeline and a single crude-oil Gemini agent with self-audit (entry 8); the audit log.
+  - **Step 3 statistical core**, all on synthetic data: trust scores, Ledoit-Wolf and GJR-DCC risk, Black-Litterman, the six hedge methods, the constrained optimizer, the IPS checks and the stress runner. The tests were re-run today: 46 passed.
+- **Partly built:**
+  - **Specialists:** the crude specialist reads GDELT metadata only, makes one call per batch rather than N samples, and isn't triggered by events.
+  - **Statistical views:** only momentum. The inventory, storage, curve and crack-spread data now exist, but the views aren't built.
+  - **Regime flags:** volatility and correlation diagnostics exist. The Markov model isn't built, and the flag rules aren't calibrated.
+  - **Evaluation:** a hedge-only stress runner, not yet run.
+  - **EDGAR:** the index puller keeps the 8 latest filings per ticker, by filing date, not acceptance time.
+- **Not started:**
+  - **Step 1–2 agents:** the gas and equity specialists; the synthesis agent (the large model); an independent critic; the analyst evidence gate (`verify.py`).
+  - **Step 3 extras:** the explainer LLM.
+  - **Steps 4–5:** the PM gate and the simulated order handoff.
+  - **Backtesting:** a multi-period backtest that runs the full engine every week.
+  - **Evaluation extras:** process metrics, the recall test, seeds and ablations.
+  - **Data:** a historical GDELT pull covering the post-cutoff window.
+- **Biggest risks:**
+  - The interface formats aren't agreed (entry 21).
+  - The clean LLM test window is unknown, because no model ID or training cutoff is pinned. The config names `gemini-3.5-flash-lite`.
+  - `stat_core` isn't in this repo, while the README plans its own `optimizer.py`, `checks.py` and `backtest.py`, which risks duplicate work.
+  - Without historical news, LLM views can't be tested against returns.
+  - The deadline isn't recorded.
+- **Done since entry 20:** the data branch was merged in PR #1 (merge commit eaa7900), and the branch was deleted.
+- **Evidence:** this repo's README status table; `FInal Project/README_STEP3.md`; the code reviewed on 2026-11-14.
+- **Report:** Intro (progress), Limitations.
+
+### 24 · 2026-11-14 · DECISION · Froze the hedge stress-test settings before running it
+- **What:** the Step 3 config was frozen at 2026-11-14 18:48:37 UTC, before any historical hedge result was computed.
+  - **Config SHA-256:** `1b65d95cda502245db53ddb4abea9ede31d3ac61fb16bd0ea66d954d83c1b086`.
+  - **Data SHA-256:** `76eea7862b4985f479cbf7f8dc84842805b06207534be7bf41ea32f9a5419600`. This is `data/processed/step3/returns_step3.csv`, built from the 2026-11-14 raw snapshots.
+  - **Settings the test uses:** the three stress windows; a 504-day static window; 126- and 252-day rolling windows; EWMA λ = 0.94; GJR-DCC with a 126-day minimum history; 5 bp cost on each change in hedge ratio; and a stationary bootstrap with mean block 20, 5,000 resamples and seed 8803.
+  - **Universe:** the 11 equities plus USO and UNG.
+- **Why / thinking:**
+  - Fixing the settings before looking at results stops us from quietly picking whichever settings flatter a method.
+  - The hedge test uses none of the decisions the team still has open (IPS limits, the ±25% flag band, τ, δ, flag adjustments), so it could be frozen now without waiting for them. Those values appear in the frozen file but have no effect on this test.
+  - `sample_start` (2010-01-04) isn't used either; the data start on 2011-06-27 (entry 15).
+- **Evidence:** `FInal Project/outputs/frozen_config.json` (with the data hash); the run's own `frozen_config.json` in `FInal Project/outputs/stress_historical_2026-11-14/`.
+- **Report:** Method (pre-registration), Evaluation.
+
+### 25 · 2026-11-14 · TEST · Historical hedge stress test run on the frozen config
+- **What was run:**
+  - **Data:** `returns_step3.csv`, 3,870 days from 2011-06-27 to 2026-11-13.
+  - **Sleeve:** the 11 equities in equal weights, rebalanced monthly.
+  - **Methods and windows:** six hedge methods across the three stress windows.
+  - **Trading:** decisions every Friday, filled at the next close, with a 5 bp cost on each change.
+  - **Intervals:** a paired stationary bootstrap with 5,000 resamples.
+- **Checks:**
+  - The run took 1,137 seconds.
+  - Its own `frozen_config.json` has the same hash as the freeze record, `1b65d95c…` (entry 24).
+  - No LLM was used.
+- **Evidence:**
+  - Command, run from `FInal Project/`: `.venv/Scripts/python.exe -m stat_core stress --returns team_repo/data/processed/step3/returns_step3.csv --output outputs/stress_historical_2026-11-14`.
+  - Outputs: 57 files in that folder (hedge paths, daily returns, results, assumptions); `outputs/tables/hedge_stress_results.csv`; and the figures `outputs/figures/stress_hedge_ratios.png` and `stress_cumulative.png`, made by `_work/make_stress_figures.py`.
+- **Report:** Method, Results.
+
+### 26 · 2026-11-14 · FINDING · Hedging works, but no dynamic method beat the static hedge
+- **What the static hedge achieved:**
+
+  | Window | Static HE [95%] | Max drawdown, unhedged → static |
+  |---|---|---|
+  | Oil crash 2014–16 | 0.468 [0.359, 0.546] | −39.8% → −15.8% |
+  | COVID 2020 | 0.293 [−0.142, 0.531] | −58.6% → −36.1% |
+  | Ukraine 2022 | 0.472 [0.383, 0.557] | −29.2% → −18.7% |
+
+- **Gain in HE over static, with 95% intervals:**
+
+  | Method | Oil crash | COVID | Ukraine 2022 |
+  |---|---|---|---|
+  | Rolling OLS 126 | −0.023 [−0.056, +0.007] | **−0.088 [−0.221, −0.013]** | −0.027 [−0.060, +0.003] |
+  | Rolling OLS 252 | −0.011 [−0.024, +0.006] | **−0.056 [−0.138, −0.011]** | −0.018 [−0.061, +0.006] |
+  | EWMA 0.94 | −0.017 [−0.055, +0.018] | −0.008 [−0.116, +0.082] | −0.022 [−0.073, +0.024] |
+  | GJR-DCC | +0.002 [−0.021, +0.037] | +0.005 [−0.086, +0.058] | −0.014 [−0.054, +0.016] |
+
+  No interval lies above zero, and two lie below it.
+- **Why static was so hard to beat:** it was already near the best possible constant hedge. A constant OLS hedge fitted on each window's own days, which needs hindsight, reaches HE 0.470, 0.307 and 0.474. Static reached 0.468, 0.293 and 0.472.
+  - The sleeve's correlation with USO went from the two years before to the window: 0.54 → 0.69, 0.65 → 0.54 and 0.56 → 0.67.
+  - In the oil crash and in 2022 the size fitted beforehand stayed right.
+- **Why it matters:**
+  - In windows like these, resizing the hedge, by statistics or by AI flags, has almost nothing to gain on average. A flag can help only by changing the hedge at the right moments inside a break (entry 27).
+  - These windows sit before every model's training cutoff. The test after the cutoff will show little unless it contains a stress episode, and the write-up should say so in advance.
+  - The evaluation plan builds the AI arm on top of the dynamic hedge, which treats dynamic h as the stronger benchmark. In these windows it is not, so the AI arm should also be compared with the static hedge.
+- **Evidence:** `FInal Project/outputs/tables/hedge_stress_results.csv`; the ceiling and correlations were computed from `returns_step3.csv` on 2026-11-14; section 9 of the Step 3 concepts packet.
+- **Report:** Results, Evaluation.
+
+### 27 · 2026-11-14 · FINDING · COVID broke the hedge; rolling regressions did significantly worse
+- **What changed in COVID:**
+  - The sleeve's correlation with USO fell from 0.65 to 0.54, and its volatility rose from 24% to 94% a year.
+  - Static HE fell to 0.293, with an interval crossing zero.
+  - The hindsight-best gas hedge was 0.21, compared with static's 0.05.
+- **How the rolling regressions lost ground:**
+  - They were significantly worse than static: −0.088 for the 126-day window and −0.056 for the 252-day window.
+  - By 24 March they had raised the oil hedge to 0.75 and 0.68, learning the crash's betas. On 21 April 2020 they still held 0.59 and 0.56.
+  - That day USO fell 25.1% while the sleeve fell 2.0%: the front-month collapse and USO's restructuring.
+  - Hedged returns that day were +11.0% for static and +13.5% for the 126-day regression. HE counts a surprise gain as risk.
+  - Without that one day, the 126-day regression's HE would be 0.257 against static's 0.327. So the day explains about a fifth of the gap; the rest comes from holding larger USO shorts through April and May.
+- **Why / thinking:**
+  - A hedge built on a futures ETF carries risk from the ETF itself (basis risk), which no regression on past prices can foresee.
+  - Methods that adapt fast pick up crash-era betas just before the ETF has its own shock.
+  - This is the one kind of event where an informed flag, for example knowledge of USO's restructuring, could plausibly add value.
+- **Evidence:** `FInal Project/outputs/stress_historical_2026-11-14/covid_*_active_hedges.csv` and `covid_*_returns.csv`.
+- **Report:** Results, Limitations.
+
+### 28 · 2026-11-14 · FINDING · Lead to test: EWMA had the shallowest drawdowns
+- **What:** EWMA had the shallowest max drawdown and the highest ending value in all three windows, with no gain in HE and the most trading.
+  - **Max drawdown:** −15.3%, −23.2% and −14.6%, against static's −15.8%, −36.1% and −18.7%.
+  - **Ending value of $1:** 1.31, 1.94 and 1.50, against static's 1.16, 1.34 and 1.38 (and 0.61, 0.78 and 1.45 unhedged).
+  - **HE gain over static:** −0.017, −0.008 and −0.022.
+  - **Trading:** weekly turnover of 0.10–0.17; costs of 0.44%, 0.17% and 0.23% of the sleeve.
+- **Why / thinking:** both numbers come from one path per window and have no intervals. Return-based results also depend on which way oil moved: USO fell 80% and 68% in the first two windows and rose 6% in the third. A fast hedge that happened to be large when oil fell would look good on these numbers for the wrong reason.
+- **To test:** bootstrap intervals for the drawdown and return differences, or more stress windows. Until then it isn't a finding about skill.
+- **Evidence:** `FInal Project/outputs/tables/hedge_stress_results.csv`; the `*_returns.csv` files in the run folder.
+- **Report:** Results (as a lead), Limitations.
