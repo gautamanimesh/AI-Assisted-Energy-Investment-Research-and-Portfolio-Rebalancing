@@ -1,0 +1,27 @@
+date,ticker,simple_return,status,next_day_return,spy_same_day,tickers_over_10pct_same_day,note
+2008-10-02,MOS,-0.4126799608,unreviewed,0.03102144109,-0.03627428746,9,
+2008-10-13,SCCO,0.2913730935,unreviewed,-0.01772314237,0.1451974853,17,
+2008-11-21,NEM,0.2517395101,unreviewed,0.09378205273,0.05394281705,15,
+2014-12-04,CPER,,bad_print_masked,,,,Close 13.05 between 19.52 and 19.56: a 33% drop fully reversed next day; thin early trading.
+2015-02-02,CPER,,bad_print_masked,,,,Close 11.90 between 16.68 and 17.34: a 29% drop fully reversed next day; thin early trading.
+2015-08-27,FCX,0.2866163356,unreviewed,0.03042210791,0.02473535039,3,
+2016-11-01,AA,,corporate_action_to_check,,,,Yahoo splices the predecessor Alcoa Inc. (now Arconic/Howmet) before the 2016 separation into the AA history.
+2018-11-13,EQT,,corporate_action_to_check,,,,"Equitrans Midstream spin-off, recorded by Yahoo as a 1.837 split factor; adjusted returns are continuous."
+2020-03-09,DVN,-0.3739714884,unreviewed,0.07646349905,-0.07809449125,16,
+2020-03-09,EOG,-0.3200720734,unreviewed,0.1063824429,-0.07809449125,16,
+2020-03-09,HAL,-0.37643457,unreviewed,0.06257657861,-0.07809449125,16,
+2020-03-09,OXY,-0.5201379857,explained_real_move,0.1462830458,-0.07809449125,16,"Real market move. OPEC+ talks collapsed on 2020-03-06 and the Saudi price war hit on Monday 2020-03-09; the same day DVN fell 37%, HAL 38%, USO 25% and EIA WTI spot 25%. OXY also went ex-dividend (0.79) that day."
+2020-03-09,SLB,-0.274214021,unreviewed,0.05083795445,-0.07809449125,16,
+2020-03-09,USO,-0.2531500203,unreviewed,0.110429416,-0.07809449125,16,
+2020-03-12,MPC,-0.2700893334,unreviewed,0.08868508914,-0.09567688022,16,
+2020-03-13,EQT,0.3731987028,unreviewed,-0.08814303497,0.08548630515,11,
+2020-03-18,MOS,-0.2750775129,unreviewed,0.172610647,-0.05063292484,14,
+2020-03-24,AA,0.2821870263,unreviewed,-0.02475930301,0.09060325946,18,
+2020-03-24,COP,0.2521384411,unreviewed,0.006506199188,0.09060325946,18,
+2020-03-24,FCX,0.2968461759,unreviewed,0.03719582904,0.09060325946,18,
+2020-03-24,HAL,0.2652674033,unreviewed,0.02111589125,0.09060325946,18,
+2020-04-21,USO,-0.2506666819,unreviewed,-0.106761551,-0.03036347321,2,
+2020-06-05,OXY,0.3369778471,unreviewed,0.1736408466,0.02562964419,3,
+2020-11-09,VLO,0.3120251103,unreviewed,-0.002396288373,0.01256569022,11,
+2026-01-30,SLV,-0.2854030249,unreviewed,-0.03976670073,-0.002982534025,4,
+2026-10-01,CTVA,,corporate_action_to_check,,,,Yahoo records a 6.665 split factor; likely the planned Corteva separation (spin-off). Adjusted series assumes reinvestment.

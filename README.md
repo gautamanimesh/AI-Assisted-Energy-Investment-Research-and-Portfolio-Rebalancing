@@ -23,6 +23,12 @@ Current focus: the **energy** sleeves (stocks XOM, CVX, COP, OXY, EOG, SLB, HAL 
 | `config/universe.yaml` | Tickers, sleeves, FRED/EIA series, dates |
 | `config/news.yaml` | News pipeline settings (GDELT window, model, caps, ranking weights) |
 | `config/view_mapping.yaml` | Assumptions that map events to asset views (severity size, confidence, sensitivities) |
+| `config/data_sources.yaml` | Registry of every versioned ticker and series (Yahoo, EIA, FRED), reviewed jumps and bad prints |
+| `data/DATA_INDEX.md` | **Start here for data.** What each file holds, when values became public, known issues |
+| `docs/PROJECT_LOG.md` | Dated log of decisions, findings and tests, with the reasoning; the source for the final report |
+| `data/catalog.csv` | One row per data file: rows, date range, source URL, SHA-256 |
+| `src/data/snapshot_pull.py` | Keyless dated raw snapshots into `data/raw/<source>/<YYYY-MM-DD>/` (never overwrites) |
+| `src/data/build_processed.py` | Raw snapshots -> `data/processed/{market,eia,fred,step3}/` with `available_at` times, plus the catalog |
 | `src/data/pull_data.py` | Pulls prices, FRED, EIA, EDGAR index into `data/raw/` (`--only` to pull one source) |
 | `src/data/clean.py` | Raw -> `data/processed/` (returns, sleeve returns, aligned macro) |
 | `src/portfolio/hedge.py` | Hedge table and `docs/rolling_correlation.png` |
@@ -59,6 +65,15 @@ Keys in `.env` (no quotes, no spaces around `=`):
 If the FRED key is not found, install `python-dotenv` and check that `.env` is in the project root.
 
 ## Run order
+
+Versioned data (no API keys; see `data/DATA_INDEX.md`):
+
+```bash
+python -m src.data.snapshot_pull      # dated raw snapshot: Yahoo prices, EIA, FRED
+python -m src.data.build_processed    # processed files + data/catalog.csv
+```
+
+Original pipeline (local outputs, needs keys):
 
 ```bash
 python -m src.data.pull_data      # raw data -> data/raw/

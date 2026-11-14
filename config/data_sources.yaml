@@ -1,0 +1,97 @@
+# Registry of every versioned dataset under data/. See data/DATA_INDEX.md.
+# Rule: check data/catalog.csv and this file before pulling anything new.
+# To add a series, add it here first, then run the pull and build scripts.
+# Every source below is keyless (no API key, no account).
+
+snapshot_start: "2006-01-01"   # USO began trading 2006-04-10; earlier rows are simply absent
+
+# ---------------------------------------------------------------- Yahoo Finance (yfinance)
+# One raw pull holds OHLC, adjusted close, volume, dividends and splits for every ticker.
+yfinance:
+  groups:
+    energy_integrated: [XOM, CVX]
+    energy_oil_ep: [COP, EOG, OXY, DVN]
+    energy_gas_ep: [EQT]
+    energy_services: [SLB, HAL]
+    energy_refiners: [VLO, MPC]
+    metals: [FCX, NEM, SCCO, AA]
+    agriculture: [ADM, DE, CTVA, MOS]
+    etf_energy: [USO, UNG]
+    etf_precious_metals: [GLD, SLV]
+    etf_industrial_metals: [CPER]
+    etf_agriculture: [DBA, WEAT, CORN]
+    etf_curve_proxy: [USL, UNL]          # 12-month oil / gas funds: keyless term-structure proxy after EIA futures stop
+    benchmarks: [SPY, XLE]
+    futures_front_month: [CL=F, BZ=F, NG=F, RB=F, HO=F]   # continuous front month; rolls create jumps
+
+# Step 3 (stat_core) input: exactly the configured equities and hedges, same order as stat_core/config.yaml.
+step3_universe:
+  equities: [XOM, CVX, COP, EOG, OXY, DVN, EQT, SLB, HAL, VLO, MPC]
+  hedges: [USO, UNG]
+
+# Daily simple returns with |r| above this are written to the jump log for review.
+jump_review_threshold: 0.25
+# Reviewed large moves that are real. stat_core refuses |r| > 0.40 without an entry here.
+# key format: TICKER|YYYY-MM-DD (the date of the return)
+known_jumps:
+  "OXY|2020-03-09": >-
+    Real market move. OPEC+ talks collapsed on 2020-03-06 and the Saudi price war hit on Monday 2020-03-09;
+    the same day DVN fell 37%, HAL 38%, USO 25% and EIA WTI spot 25%. OXY also went ex-dividend (0.79) that day.
+# Reviewed single-day bad prints. Processed prices are set to missing on these dates (raw stays untouched),
+# so the returns for that date and the next date are missing too.
+bad_prints:
+  "CPER|2014-12-04": "Close 13.05 between 19.52 and 19.56: a 33% drop fully reversed next day; thin early trading."
+  "CPER|2015-02-02": "Close 11.90 between 16.68 and 17.34: a 29% drop fully reversed next day; thin early trading."
+# Corporate actions that need a human check against the issuer's documents.
+actions_to_check:
+  "CTVA|2026-10-01": "Yahoo records a 6.665 split factor; likely the planned Corteva separation (spin-off). Adjusted series assumes reinvestment."
+  "AA|2016-11-01": "Yahoo splices the predecessor Alcoa Inc. (now Arconic/Howmet) before the 2016 separation into the AA history."
+  "EQT|2018-11-13": "Equitrans Midstream spin-off, recorded by Yahoo as a 1.837 split factor; adjusted returns are continuous."
+
+# Extra one-off federal closures (executive orders). Only ever used to push EIA/Fed availability LATER.
+extra_federal_closures: ["2018-12-24", "2019-12-24", "2020-12-24", "2024-12-24", "2025-12-24", "2025-12-26"]
+
+# ---------------------------------------------------------------- EIA (public history spreadsheets)
+# URL pattern: https://www.eia.gov/dnav/{area}/hist_xls/{id}{d|w}.xls  (sheet "Data 1")
+# release: when a value became public (see data/DATA_INDEX.md, "Timing rules").
+eia:
+  # Daily spot prices
+  - {id: RWTC, area: pet, freq: d, name: wti_spot, unit: USD/bbl, release: daily_price}
+  - {id: RBRTE, area: pet, freq: d, name: brent_spot, unit: USD/bbl, release: daily_price}
+  - {id: EER_EPMRU_PF4_Y35NY_DPG, area: pet, freq: d, name: nyh_conv_gasoline_spot, unit: USD/gal, release: daily_price}
+  - {id: EER_EPD2DXL0_PF4_Y35NY_DPG, area: pet, freq: d, name: nyh_ulsd_spot, unit: USD/gal, release: daily_price}
+  - {id: EER_EPD2F_PF4_Y35NY_DPG, area: pet, freq: d, name: nyh_heating_oil_spot, unit: USD/gal, release: daily_price}
+  - {id: EER_EPMRU_PF4_RGC_DPG, area: pet, freq: d, name: gulf_conv_gasoline_spot, unit: USD/gal, release: daily_price}
+  - {id: RNGWHHD, area: ng, freq: d, name: henry_hub_spot, unit: USD/MMBtu, release: daily_price}
+  # Daily NYMEX futures (EIA stopped updating these on 2024-04-05; history only)
+  - {id: RCLC1, area: pet, freq: d, name: wti_fut_c1, unit: USD/bbl, release: daily_price}
+  - {id: RCLC2, area: pet, freq: d, name: wti_fut_c2, unit: USD/bbl, release: daily_price}
+  - {id: RCLC3, area: pet, freq: d, name: wti_fut_c3, unit: USD/bbl, release: daily_price}
+  - {id: RCLC4, area: pet, freq: d, name: wti_fut_c4, unit: USD/bbl, release: daily_price}
+  - {id: RNGC1, area: ng, freq: d, name: ng_fut_c1, unit: USD/MMBtu, release: daily_price}
+  - {id: RNGC2, area: ng, freq: d, name: ng_fut_c2, unit: USD/MMBtu, release: daily_price}
+  - {id: RNGC3, area: ng, freq: d, name: ng_fut_c3, unit: USD/MMBtu, release: daily_price}
+  - {id: RNGC4, area: ng, freq: d, name: ng_fut_c4, unit: USD/MMBtu, release: daily_price}
+  - {id: EER_EPMRR_PE1_Y35NY_DPG, area: pet, freq: d, name: rbob_fut_c1, unit: USD/gal, release: daily_price}
+  - {id: EER_EPD2F_PE1_Y35NY_DPG, area: pet, freq: d, name: heating_oil_fut_c1, unit: USD/gal, release: daily_price}
+  # Weekly Petroleum Status Report (week ending Friday)
+  - {id: WCESTUS1, area: pet, freq: w, name: crude_stocks_ex_spr, unit: thousand bbl, release: eia_wpsr}
+  - {id: WCSSTUS1, area: pet, freq: w, name: crude_stocks_spr, unit: thousand bbl, release: eia_wpsr}
+  - {id: W_EPC0_SAX_YCUOK_MBBL, area: pet, freq: w, name: crude_stocks_cushing, unit: thousand bbl, release: eia_wpsr}
+  - {id: WGTSTUS1, area: pet, freq: w, name: gasoline_stocks, unit: thousand bbl, release: eia_wpsr}
+  - {id: WDISTUS1, area: pet, freq: w, name: distillate_stocks, unit: thousand bbl, release: eia_wpsr}
+  - {id: WCRFPUS2, area: pet, freq: w, name: crude_production, unit: thousand bbl/day, release: eia_wpsr}
+  - {id: WPULEUS3, area: pet, freq: w, name: refinery_utilization, unit: percent, release: eia_wpsr}
+  # Weekly Natural Gas Storage Report (week ending Friday)
+  - {id: NW2_EPG0_SWO_R48_BCF, area: ng, freq: w, name: gas_storage_lower48, unit: Bcf, release: eia_wngsr}
+
+# ---------------------------------------------------------------- FRED (public CSV download)
+# URL: https://fred.stlouisfed.org/graph/fredgraph.csv?id={id}
+fred:
+  - {id: DTB3, name: tbill_3m, unit: percent, release: fed_h15}
+  - {id: DGS2, name: treasury_2y, unit: percent, release: fed_h15}
+  - {id: DGS10, name: treasury_10y, unit: percent, release: fed_h15}
+  - {id: T10YIE, name: breakeven_10y, unit: percent, release: fed_h15}
+  - {id: DTWEXBGS, name: usd_broad_index, unit: index Jan2006=100, release: fed_h10_weekly}
+  - {id: VIXCLS, name: vix_close, unit: index, release: cboe_close}
+  - {id: OVXCLS, name: oil_vix_close, unit: index, release: cboe_close}

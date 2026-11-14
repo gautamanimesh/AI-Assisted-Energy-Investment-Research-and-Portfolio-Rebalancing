@@ -4,6 +4,8 @@ requests
 pyyaml
 python-dotenv
 yfinance
+pyarrow          # Parquet raw price snapshots
+xlrd             # reads EIA history spreadsheets (.xls)
 cvxpy            # portfolio optimizer
 statsmodels      # hedge ratios, rolling regressions
 scipy

@@ -1,0 +1,7 @@
+# Keep data byte-exact on every OS: data/catalog.csv and _meta.json record SHA-256 hashes,
+# and raw files must stay exactly as the source served them. No line-ending conversion.
+data/raw/** -text
+data/processed/** -text
+data/catalog.csv -text
+*.parquet binary
+*.xls binary

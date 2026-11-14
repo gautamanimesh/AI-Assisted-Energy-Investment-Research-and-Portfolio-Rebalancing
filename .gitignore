@@ -12,4 +12,15 @@ logs/*
 # Version the reviewed instrument directory only.
 !/data/raw/commodity_instrument_directory.json
 !/data/raw/commodity_instrument_directory.csv
+# Versioned data snapshots and derived files (see data/DATA_INDEX.md).
+# Legacy top-level outputs of pull_data.py / clean.py stay local.
+!/data/raw/yfinance/
+!/data/raw/eia/
+!/data/raw/fred/
+/data/raw/*/*.partial/
+!/data/processed/_build_manifest.json
+!/data/processed/market/
+!/data/processed/eia/
+!/data/processed/fred/
+!/data/processed/step3/
 .vscode/

@@ -1,0 +1,258 @@
+{
+  "source": "eia",
+  "snapshot": "2026-11-14",
+  "retrieved_at_utc": "2026-11-14T17:47:01Z",
+  "files": {
+    "RWTCd.xls": {
+      "url": "https://www.eia.gov/dnav/pet/hist_xls/RWTCd.xls",
+      "series_id": "RWTC",
+      "description": "Cushing, OK WTI Spot Price FOB (Dollars per Barrel)",
+      "rows": 9543,
+      "first": "1986-01-02",
+      "last": "2026-11-11",
+      "sha256": "97903eda6ea27179de72481058755a219d714130f6e746ac480da80f3084e191",
+      "bytes": 472064
+    },
+    "RBRTEd.xls": {
+      "url": "https://www.eia.gov/dnav/pet/hist_xls/RBRTEd.xls",
+      "series_id": "RBRTE",
+      "description": "Europe Brent Spot Price FOB (Dollars per Barrel)",
+      "rows": 9128,
+      "first": "1987-05-20",
+      "last": "2026-11-11",
+      "sha256": "e37f0a6f81a10627d90ad22943d6945a11ce4e08fb28eea84479037f53e31405",
+      "bytes": 453120
+    },
+    "EER_EPMRU_PF4_Y35NY_DPGd.xls": {
+      "url": "https://www.eia.gov/dnav/pet/hist_xls/EER_EPMRU_PF4_Y35NY_DPGd.xls",
+      "series_id": "EER_EPMRU_PF4_Y35NY_DPG",
+      "description": "New York Harbor Conventional Gasoline Regular Spot Price FOB (Dollars per Gallon)",
+      "rows": 9177,
+      "first": "1986-06-02",
+      "last": "2026-11-11",
+      "sha256": "098d3765a7fd0d4d976e729563f44fb209cc9e28a0f6a6bce3456459226c9a7b",
+      "bytes": 519168
+    },
+    "EER_EPD2DXL0_PF4_Y35NY_DPGd.xls": {
+      "url": "https://www.eia.gov/dnav/pet/hist_xls/EER_EPD2DXL0_PF4_Y35NY_DPGd.xls",
+      "series_id": "EER_EPD2DXL0_PF4_Y35NY_DPG",
+      "description": "New York Harbor Ultra-Low Sulfur No 2 Diesel Spot Price (Dollars per Gallon)",
+      "rows": 5122,
+      "first": "2006-06-14",
+      "last": "2026-11-11",
+      "sha256": "4ee4a64d8c7a75d086e6ef07e35b7f5ffa4dd8d94d8c75630e341293918c15c3",
+      "bytes": 299008
+    },
+    "EER_EPD2F_PF4_Y35NY_DPGd.xls": {
+      "url": "https://www.eia.gov/dnav/pet/hist_xls/EER_EPD2F_PF4_Y35NY_DPGd.xls",
+      "series_id": "EER_EPD2F_PF4_Y35NY_DPG",
+      "description": "New York Harbor No. 2 Heating Oil Spot Price FOB (Dollars per Gallon)",
+      "rows": 8826,
+      "first": "1986-06-02",
+      "last": "2026-11-11",
+      "sha256": "d9a8feed788524242afb9ed01b7d55a4106de83c57918380db958865911f6eb4",
+      "bytes": 501760
+    },
+    "EER_EPMRU_PF4_RGC_DPGd.xls": {
+      "url": "https://www.eia.gov/dnav/pet/hist_xls/EER_EPMRU_PF4_RGC_DPGd.xls",
+      "series_id": "EER_EPMRU_PF4_RGC_DPG",
+      "description": "U.S. Gulf Coast Conventional Gasoline Regular Spot Price FOB (Dollars per Gallon)",
+      "rows": 9238,
+      "first": "1986-06-02",
+      "last": "2026-11-11",
+      "sha256": "2701f38ddfb0824ceda07ea1a8d1cb7f850e93aba8deb08dab29fcf5c8eeb7a7",
+      "bytes": 521728
+    },
+    "RNGWHHDd.xls": {
+      "url": "https://www.eia.gov/dnav/ng/hist_xls/RNGWHHDd.xls",
+      "series_id": "RNGWHHD",
+      "description": "Henry Hub Natural Gas Spot Price (Dollars per Million Btu)",
+      "rows": 5728,
+      "first": "1997-01-07",
+      "last": "2026-11-11",
+      "sha256": "c8aa4eae3731fe80bc31a4c628e32d0012c343be35ed3c0e5c7829f900a95070",
+      "bytes": 296448
+    },
+    "RCLC1d.xls": {
+      "url": "https://www.eia.gov/dnav/pet/hist_xls/RCLC1d.xls",
+      "series_id": "RCLC1",
+      "description": "Cushing, OK Crude Oil Future Contract 1 (Dollars per Barrel)",
+      "rows": 10183,
+      "first": "1983-04-04",
+      "last": "2024-04-05",
+      "sha256": "021180c292ab61e1a7920f88b02c53d7c397355848b5dcc01544efbba666d399",
+      "bytes": 494592
+    },
+    "RCLC2d.xls": {
+      "url": "https://www.eia.gov/dnav/pet/hist_xls/RCLC2d.xls",
+      "series_id": "RCLC2",
+      "description": "Cushing, OK Crude Oil Future Contract 2 (Dollars per Barrel)",
+      "rows": 9594,
+      "first": "1985-01-02",
+      "last": "2024-04-05",
+      "sha256": "dc8fd7856e081759d1cb3b5d078773b4fcf4d20ef9ec4539445f3b78ec55291d",
+      "bytes": 468480
+    },
+    "RCLC3d.xls": {
+      "url": "https://www.eia.gov/dnav/pet/hist_xls/RCLC3d.xls",
+      "series_id": "RCLC3",
+      "description": "Cushing, OK Crude Oil Future Contract 3 (Dollars per Barrel)",
+      "rows": 10219,
+      "first": "1983-03-30",
+      "last": "2024-04-05",
+      "sha256": "249839d65d6d8b2248fee9b4cd175079b83c8a5ee12a30a56c7fdffd49ec64e7",
+      "bytes": 496640
+    },
+    "RCLC4d.xls": {
+      "url": "https://www.eia.gov/dnav/pet/hist_xls/RCLC4d.xls",
+      "series_id": "RCLC4",
+      "description": "Cushing, OK Crude Oil Future Contract 4 (Dollars per Barrel)",
+      "rows": 9551,
+      "first": "1985-01-02",
+      "last": "2024-04-05",
+      "sha256": "c57062b380776b44e59b2c30cf7dee3c1439426aa1da967363ed25b75dba8097",
+      "bytes": 466944
+    },
+    "RNGC1d.xls": {
+      "url": "https://www.eia.gov/dnav/ng/hist_xls/RNGC1d.xls",
+      "series_id": "RNGC1",
+      "description": "Natural Gas Futures Contract 1 (Dollars per Million Btu)",
+      "rows": 7496,
+      "first": "1994-01-13",
+      "last": "2024-04-05",
+      "sha256": "af3526afb37c897c3c4d3e95b8c3120b9e2e4531b234f4c03583cb1485d9768c",
+      "bytes": 420864
+    },
+    "RNGC2d.xls": {
+      "url": "https://www.eia.gov/dnav/ng/hist_xls/RNGC2d.xls",
+      "series_id": "RNGC2",
+      "description": "Natural Gas Futures Contract 2 (Dollars per Million Btu)",
+      "rows": 7500,
+      "first": "1994-01-12",
+      "last": "2024-04-05",
+      "sha256": "0205d8b31c5fe681f857b2c0f5a2c5431f70f71e0f49ed863818046405146146",
+      "bytes": 420864
+    },
+    "RNGC3d.xls": {
+      "url": "https://www.eia.gov/dnav/ng/hist_xls/RNGC3d.xls",
+      "series_id": "RNGC3",
+      "description": "Natural Gas Futures Contract 3 (Dollars per Million Btu)",
+      "rows": 7452,
+      "first": "1994-01-19",
+      "last": "2024-04-05",
+      "sha256": "0c081d5d814e76e6a05ee8fb7ef85151466f45effc6242177ff8fc5f49253cd5",
+      "bytes": 416256
+    },
+    "RNGC4d.xls": {
+      "url": "https://www.eia.gov/dnav/ng/hist_xls/RNGC4d.xls",
+      "series_id": "RNGC4",
+      "description": "Natural Gas Futures Contract 4 (Dollars per Million Btu)",
+      "rows": 7453,
+      "first": "1993-12-20",
+      "last": "2024-04-05",
+      "sha256": "a22027e674e8e816d6ce0fd649ea7765d98c249219f87b23dfc803f55492a8b1",
+      "bytes": 415744
+    },
+    "EER_EPMRR_PE1_Y35NY_DPGd.xls": {
+      "url": "https://www.eia.gov/dnav/pet/hist_xls/EER_EPMRR_PE1_Y35NY_DPGd.xls",
+      "series_id": "EER_EPMRR_PE1_Y35NY_DPG",
+      "description": "New York Harbor Reformulated RBOB Regular Gasoline Future Contract 1 (Dollars per Gallon)",
+      "rows": 4609,
+      "first": "2005-10-03",
+      "last": "2024-04-05",
+      "sha256": "eb60888dbee8a032a8fd50f75d7f55c043e83440e0a4ca312bfda47956357c8f",
+      "bytes": 271872
+    },
+    "EER_EPD2F_PE1_Y35NY_DPGd.xls": {
+      "url": "https://www.eia.gov/dnav/pet/hist_xls/EER_EPD2F_PE1_Y35NY_DPGd.xls",
+      "series_id": "EER_EPD2F_PE1_Y35NY_DPG",
+      "description": "New York Harbor No. 2 Heating Oil Future Contract 1 (Dollars per Gallon)",
+      "rows": 9894,
+      "first": "1980-01-02",
+      "last": "2024-04-05",
+      "sha256": "33b64d7485dcc6c860efa5bb55e3d2b090fe1337408b539ad77c270c7e631911",
+      "bytes": 552448
+    },
+    "WCESTUS1w.xls": {
+      "url": "https://www.eia.gov/dnav/pet/hist_xls/WCESTUS1w.xls",
+      "series_id": "WCESTUS1",
+      "description": "Weekly U.S. Ending Stocks excluding SPR of Crude Oil  (Thousand Barrels)",
+      "rows": 2302,
+      "first": "1982-08-20",
+      "last": "2026-11-06",
+      "sha256": "1841caa0cc6f61365d0b1435b9ed90e1421cca42c4f6267585e56856b79451ba",
+      "bytes": 130048
+    },
+    "WCSSTUS1w.xls": {
+      "url": "https://www.eia.gov/dnav/pet/hist_xls/WCSSTUS1w.xls",
+      "series_id": "WCSSTUS1",
+      "description": "Weekly U.S. Ending Stocks of Crude Oil in SPR  (Thousand Barrels)",
+      "rows": 2302,
+      "first": "1982-08-20",
+      "last": "2026-11-06",
+      "sha256": "385aa34fe20ba41848d169b79b8b1cb2b0b79b7ff93a5065e610ff581fbae22f",
+      "bytes": 130048
+    },
+    "W_EPC0_SAX_YCUOK_MBBLw.xls": {
+      "url": "https://www.eia.gov/dnav/pet/hist_xls/W_EPC0_SAX_YCUOK_MBBLw.xls",
+      "series_id": "W_EPC0_SAX_YCUOK_MBBL",
+      "description": "Weekly Cushing, OK Ending Stocks excluding SPR of Crude Oil  (Thousand Barrels)",
+      "rows": 1179,
+      "first": "2004-04-09",
+      "last": "2026-11-06",
+      "sha256": "7dbe4f72766dfe8a41e736912b8e29edb04fffa725dc318d16ee9f227d2062e8",
+      "bytes": 80384
+    },
+    "WGTSTUS1w.xls": {
+      "url": "https://www.eia.gov/dnav/pet/hist_xls/WGTSTUS1w.xls",
+      "series_id": "WGTSTUS1",
+      "description": "Weekly U.S. Ending Stocks of Total Gasoline  (Thousand Barrels)",
+      "rows": 1923,
+      "first": "1990-01-05",
+      "last": "2026-11-06",
+      "sha256": "93e72fe043febc5f0ec54b0d45aa8052f0b4af6643b7bcebd855120502775cd3",
+      "bytes": 113152
+    },
+    "WDISTUS1w.xls": {
+      "url": "https://www.eia.gov/dnav/pet/hist_xls/WDISTUS1w.xls",
+      "series_id": "WDISTUS1",
+      "description": "Weekly U.S. Ending Stocks of Distillate Fuel Oil  (Thousand Barrels)",
+      "rows": 2302,
+      "first": "1982-08-20",
+      "last": "2026-11-06",
+      "sha256": "1d8c93f60e035132ce4ddcf8c07d3c47de5f851c31488b2a070c1e220efa9ba4",
+      "bytes": 130048
+    },
+    "WCRFPUS2w.xls": {
+      "url": "https://www.eia.gov/dnav/pet/hist_xls/WCRFPUS2w.xls",
+      "series_id": "WCRFPUS2",
+      "description": "Weekly U.S. Field Production of Crude Oil  (Thousand Barrels per Day)",
+      "rows": 2285,
+      "first": "1983-01-07",
+      "last": "2026-11-06",
+      "sha256": "1836003ba81fe55f98fb01be81c0ac7340d4cc64f1f9d1600655d468b7fbe9e8",
+      "bytes": 129536
+    },
+    "WPULEUS3w.xls": {
+      "url": "https://www.eia.gov/dnav/pet/hist_xls/WPULEUS3w.xls",
+      "series_id": "WPULEUS3",
+      "description": "Weekly U.S. Percent Utilization of Refinery Operable Capacity (Percent)",
+      "rows": 1880,
+      "first": "1990-11-02",
+      "last": "2026-11-06",
+      "sha256": "bbf11d9f5bae4a92bdf476d8d64874c7c9bae31e7c61810795342b310e1749f0",
+      "bytes": 112128
+    },
+    "NW2_EPG0_SWO_R48_BCFw.xls": {
+      "url": "https://www.eia.gov/dnav/ng/hist_xls/NW2_EPG0_SWO_R48_BCFw.xls",
+      "series_id": "NW2_EPG0_SWO_R48_BCF",
+      "description": "Weekly Lower 48 States Natural Gas Working Underground Storage (Billion Cubic Feet)",
+      "rows": 880,
+      "first": "2010-01-01",
+      "last": "2026-11-06",
+      "sha256": "7df97f47081ae08d754a293ea1af25be8ed7ecfcaa29b9967cea68a3b399c9c3",
+      "bytes": 67072
+    }
+  },
+  "completed_at_utc": "2026-11-14T17:47:23Z"
+}
