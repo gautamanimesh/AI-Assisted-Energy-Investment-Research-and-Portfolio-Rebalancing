@@ -1,0 +1,248 @@
+# Project log
+
+A dated record of the decisions we make, the things we find, and the tests we run, with the reasoning behind each. It exists so the final report can be written from it, and so anyone can explain *why* the project looks the way it does.
+
+## How to add an entry
+
+Add new entries at the bottom, and add one line to the index. Use one entry per idea. Each entry has:
+
+- **Type:**
+  - `DECISION`: a choice and why we made it;
+  - `FINDING`: something we learned from data or literature;
+  - `TEST`: a check and its result;
+  - `BUILD`: a component finished;
+  - `ISSUE`: open problem.
+- **What:** the fact or choice, with numbers.
+- **Why / thinking:** the reasoning, and the alternatives we rejected.
+- **Evidence:** file, command, commit or source. Every number should be traceable.
+- **Report:** the report section it feeds: Intro, Data, Method, Evaluation, Results, Limitations or Governance.
+
+Entries are not edited after the fact. If something changes, add a new entry that refers to the old one by its number.
+
+## Index
+
+| # | Date | Type | Title | Report |
+|---|---|---|---|---|
+| 1 | 2026-10-15 | DECISION | Scope: two sleeves, Steps 1–3, simulated only | Intro |
+| 2 | 2026-11-06 | DECISION | LLMs give views and flags; formulas set weights | Method, Governance |
+| 3 | 2026-11-06 | DECISION | Research question centred on hedge ratios, not LLM views alone | Intro |
+| 4 | 2026-11-06 | DECISION | LLM tests only after every model's training cutoff | Method, Limitations |
+| 5 | 2026-11-06 | BUILD | Instrument directory (23 instruments) | Data |
+| 6 | 2026-11-07 | BUILD | Step 3 statistical core on synthetic data, 46 tests | Method |
+| 7 | 2026-11-07 | FINDING | Simple energy hedge is unstable out of sample | Intro, Results |
+| 8 | 2026-11-07 | FINDING | Live news run: 65 records → 15 leads; syndication counted once | Method, Results |
+| 9 | 2026-11-07 | DECISION | Hedge-ratio convention: h is notional per unit of equity capital | Method |
+| 10 | 2026-11-07 | DECISION | Add a statistical regime-flag arm to isolate the AI's effect | Evaluation |
+| 11 | 2026-11-14 | DECISION | Data from keyless public sources only | Data |
+| 12 | 2026-11-14 | DECISION | One shared universe, dated raw snapshots, `available_at` on every row | Data, Method |
+| 13 | 2026-11-14 | DECISION | Conservative release-time rule for EIA weekly reports | Data, Method |
+| 14 | 2026-11-14 | FINDING | EIA stopped publishing the NYMEX futures curve on 2024-04-05 | Data, Limitations |
+| 15 | 2026-11-14 | FINDING | Step 3 sample starts 2011-06-27, not 2010-01-04 | Data, Method |
+| 16 | 2026-11-14 | FINDING | Data quality: bad prints, real crash moves, spin-offs | Data, Limitations |
+| 17 | 2026-11-14 | TEST | `stat_core` accepts the real Step 3 return file | Method |
+| 18 | 2026-11-14 | TEST | Fresh clone of the pushed data matches every recorded hash | Data |
+| 19 | 2026-11-14 | DECISION | Historical stress test held until the config is frozen | Evaluation |
+| 20 | 2026-11-14 | ISSUE | Open items after the data snapshot | — |
+
+---
+
+## Entries
+
+### 1 · 2026-10-15 · DECISION · Scope: two sleeves, Steps 1–3, simulated only
+- **What:** Asset Management track, "AI-Assisted Energy Investment Research and Portfolio Rebalancing". There are two sleeves:
+  - energy equities (integrated majors, exploration and production, services);
+  - commodity-linked ETFs (USO for oil, UNG for gas).
+  - Steps 1–3 are in scope: research and data, ideas and signals, portfolio construction. Steps 4–5 (risk checks, PM approval) are safeguards.
+  - Every trade is simulated.
+- **Why / thinking:** the equity sleeve and the commodity sleeve share oil and gas exposure. That lets us ask whether one can hedge the other, rather than assuming a stable relationship.
+- **Evidence:** `ai_for_finance_proposal.pdf` (team proposal); midpoint report §1.
+- **Report:** Intro.
+
+### 2 · 2026-11-06 · DECISION · LLMs give views and flags; formulas set weights
+- **What:** no LLM ever outputs a portfolio weight. LLM agents produce dated views (expected return, uncertainty, horizon) and regime flags. A formula pipeline turns them into weights and hedge ratios: trust scores, then Black-Litterman, then a constrained optimizer, with a bounded hedge adjustment.
+- **Why / thinking:**
+  - Weights from a formula can be audited, reproduced and limited.
+  - LLM outputs are not calibrated probabilities, and a weight produced inside a model can't be traced.
+  - It keeps the risk checks and the PM gate meaningful.
+- **Evidence:** workflow report (`Project_Workflow`); midpoint §6.
+- **Report:** Method, Governance.
+
+### 3 · 2026-11-06 · DECISION · Research question centred on hedge ratios, not LLM views alone
+- **What:** the research question is whether AI-adjusted hedge ratios cut variance and drawdown in stress periods more than two benchmarks: a static hedge, and a dynamic GJR-GARCH/DCC hedge.
+- **Why / thinking:**
+  - Feeding LLM views into Black-Litterman for energy stocks alone would repeat existing work ("LLM-Enhanced Black-Litterman").
+  - Our own contribution is threefold: the hedge sleeve and its stress-period test, cross-commodity synthesis, and a test that controls for leakage.
+  - Optimization and hedging differ. Optimization trades risk for return using forecasts. Hedging cancels a named exposure without a forecast: $100 of XOM with an oil beta of 0.6 is offset by shorting about $60 of the oil ETF.
+- **Evidence:** literature review (`Literature_Review`); design discussion.
+- **Report:** Intro.
+
+### 4 · 2026-11-06 · DECISION · LLM tests only after every model's training cutoff
+- **What:**
+  - The clean test window for any LLM result starts after the *latest* training cutoff of all models used.
+  - The stress windows (2014–16, 2020, 2022) are tested with statistical hedges only.
+  - Any LLM run on those windows is labelled an upper bound.
+- **Why / thinking:**
+  - A model trained on later text may "remember" what happened, and look-ahead bias is the most common flaw in LLM trading papers.
+  - Masking company names doesn't fix this.
+  - A recall-propensity audit (adapted from Gao–Jiang–Yan) is planned as a diagnostic, not a cure.
+- **Evidence:** literature review; midpoint §9.5.
+- **Report:** Method, Limitations.
+
+### 5 · 2026-11-06 · BUILD · Instrument directory (23 instruments)
+- **What:** a reviewed directory of the 23 configured instruments (equities and commodity ETFs). For each it records exposure type, exchange and source URL.
+- **Evidence:** `data/raw/commodity_instrument_directory.csv` and `.json`, commit 6de8727.
+- **Report:** Data.
+
+### 6 · 2026-11-07 · BUILD · Step 3 statistical core on synthetic data, 46 tests
+- **What:** the `stat_core` package (kept locally in `FInal Project/stat_core`, not yet in this repo). It contains:
+  - Ledoit-Wolf covariance;
+  - Student-t GJR-GARCH with a hand-written DCC;
+  - six hedge methods: none, static OLS, rolling OLS over 126 and 252 days, EWMA (λ = 0.94), GJR-DCC;
+  - Black-Litterman, checked against PyPortfolioOpt;
+  - a cvxpy optimizer with the IPS limits: 15% per name, 40% per subsector, 20% turnover, net oil and gas beta within ±0.2;
+  - independent rule checks;
+  - a stress runner with paired stationary-bootstrap intervals.
+  - All 46 tests passed, including that future data never changes a hedge ratio or weight.
+- **Why / thinking:** the statistical baseline is what the AI has to beat, so it was built first, and on synthetic data so no historical result could be seen before the parameters were frozen.
+- **Evidence:** `FInal Project/docs/Step3_Build_Notes.md`, `README_STEP3.md`; midpoint §8.
+- **Report:** Method.
+
+### 7 · 2026-11-07 · FINDING · Simple energy hedge is unstable out of sample
+- **What:** in the team's first hedge test (2018-01 to 2026-11), the equal-weight energy equities were hedged with the energy ETFs.
+  - Hedge effectiveness was 0.225 in sample but 0.082 out of sample, using a beta estimated on the first half.
+  - The equity–ETF correlation was higher in stress than in calm periods: 0.521 against 0.402, with p = 0.004. Stress means VIX above its 80th percentile.
+- **Why / thinking:** a fixed hedge ratio loses most of its value out of sample, and correlations jump in stress. This is the motivation for dynamic hedges and for testing stress periods separately.
+  - Hedge effectiveness (HE) is the share of variance the hedge removes: HE = 0.22 means 22% of the variance is gone.
+- **Evidence:** repo `README.md`, "Hedge test"; `src/portfolio/hedge.py`.
+- **Report:** Intro (motivation), Results.
+
+### 8 · 2026-11-07 · FINDING · Live news run: 65 records → 15 leads; syndication counted once
+- **What:** the GDELT + Gemini pipeline turned 65 records into 30 story clusters. Gemini assessed 24 of them, and 15 specific oil-event leads remained: 5 geopolitical, 4 production, 3 shipping, 2 refinery, 1 demand.
+  - One story appeared at 34 near-identical URLs and was treated as one piece of evidence.
+- **Why / thinking:** the number of times a story is reposted isn't independent confirmation. Grouping duplicates stops one widely copied story from looking important.
+  - The scores rank leads for research; they are not probabilities or return forecasts.
+- **Evidence:** midpoint §§5, 7; `src/research/`.
+- **Report:** Method, Results.
+
+### 9 · 2026-11-07 · DECISION · Hedge-ratio convention: h is notional per unit of equity capital
+- **What:** r_hedged = r_equity − h_oil × r_USO − h_gas × r_UNG − cost.
+  - h_oil = 0.4 means shorting USO worth 40% of equity capital, and beta is never multiplied in again.
+  - Cost is 5 bps on each change in target notional.
+  - A new hedge earns returns only after its next-close fill.
+  - Financing and margin are excluded.
+- **Why / thinking:** sizing the hedge directly avoids applying beta twice. Excluding financing applies equally to every method compared, so the comparison of variances stays fair.
+- **Evidence:** midpoint §8; `stat_core/backtest.py`.
+- **Report:** Method.
+
+### 10 · 2026-11-07 · DECISION · Add a statistical regime-flag arm to isolate the AI's effect
+- **What:** compare three arms: plain DCC, DCC with statistical regime flags, and DCC with agent flags.
+  - The statistical flags are high realized volatility, a correlation break, and a two-state Markov regime.
+  - Any flag can move h by at most ±25%.
+- **Why / thinking:** suppose "dynamic h + AI flags" beats "dynamic h". That alone can't separate "the AI helped" from "any regime adjustment helps". The statistical-flag arm separates them.
+- **Evidence:** midpoint §9.4.
+- **Note:** this arm is not yet in the workflow report's evaluation section. Changing that report needs Narender's approval.
+- **Report:** Evaluation.
+
+### 11 · 2026-11-14 · DECISION · Data from keyless public sources only
+- **What:** prices come from Yahoo (`yfinance`), energy data from EIA's public history spreadsheets, and macro series from FRED's public CSV downloads.
+- **Why / thinking:**
+  - Anyone can reproduce these without an account.
+  - It avoids using any one person's API keys.
+  - The rejected alternative was the EIA API v2 and the FRED API, both of which need keys. The original `pull_data.py` uses them.
+- **Evidence:** `config/data_sources.yaml`; `src/data/snapshot_pull.py`; `data/DATA_INDEX.md` (Sources).
+- **Report:** Data.
+
+### 12 · 2026-11-14 · DECISION · One shared universe, dated raw snapshots, `available_at` on every row
+- **What:**
+  - **Universe:** one pull covers the union of the Step 3 universe and the team's metals, agriculture and ETF tickers, plus SPY, XLE, the USL and UNL curve proxies and five front-month futures. That is 36 Yahoo tickers from 2006.
+  - **Raw files** are saved unchanged in `data/raw/<source>/<date>/` and never overwritten.
+  - **Processed files** are rebuilt from raw by a script.
+  - **Timing:** every time series carries `available_at`, the UTC moment it became public.
+- **Why / thinking:**
+  - One shared dataset stops duplicate pulls.
+  - Dated snapshots matter because Yahoo restates adjusted history.
+  - `available_at` turns "no look-ahead" into a filter anyone can apply: use a row only if `available_at <= decision time`.
+- **Evidence:** `data/DATA_INDEX.md`; `data/catalog.csv`; commit 7d63946.
+- **Report:** Data, Method.
+
+### 13 · 2026-11-14 · DECISION · Conservative release-time rule for EIA weekly reports
+- **What:**
+  - In a normal week, petroleum data for the week ending Friday is stamped the following Wednesday at 10:30 ET, and gas storage the following Thursday at 10:30 ET.
+  - In any week with a federal holiday Monday to Thursday, both are stamped Friday at 12:00 ET.
+- **Why / thinking:**
+  - EIA moves releases in holiday weeks.
+  - The rule never makes data available earlier than it really was in a normal or one-holiday week.
+  - Friday 12:00 is still before a Friday-close decision, so the safety margin costs nothing for weekly rebalancing.
+  - The rule doesn't capture unusual delays such as system outages.
+- **Evidence:** `src/data/build_processed.py` (`release_times`); `data/DATA_INDEX.md` (Timing rules).
+- **Report:** Data, Method.
+
+### 14 · 2026-11-14 · FINDING · EIA stopped publishing the NYMEX futures curve on 2024-04-05
+- **What:** EIA's daily NYMEX futures series have no data after 2024-04-05: contracts 1–4 for WTI and natural gas, plus RBOB and heating-oil contract 1. EIA spot prices continue to 2026-11-11.
+- **Why / thinking:**
+  - The term-structure view (contract 1 vs contract 2) has full history for all three stress windows.
+  - After April 2024 it needs a proxy. One option is the return gap between a 12-month fund and a front-month fund (USL vs USO, UNL vs UNG). The other is a licensed curve source.
+  - The 3-2-1 crack spread is built from EIA spot prices, so it runs to the present.
+- **Evidence:** `data/processed/_build_manifest.json` (`stale_series_over_30d`); `data/processed/eia/prices_daily.csv`.
+- **Report:** Data, Limitations.
+
+### 15 · 2026-11-14 · FINDING · Step 3 sample starts 2011-06-27, not 2010-01-04
+- **What:**
+  - MPC's history starts 2011-06-24, a week before its spin-off from Marathon Oil.
+  - `stat_core` requires a common, gap-free history, so the Step 3 return file starts at the first common return, 2011-06-27.
+  - The file has 3,870 rows to 2026-11-13.
+- **Why / thinking:** the config's `sample_start` of 2010-01-04 can't be met with MPC in the universe. It still doesn't hurt the stress test. The oil-crash window (from 2014-06-20) has 750 earlier rows; the static hedge needs 504, and the runner needs 514.
+- **Evidence:** `data/processed/step3/returns_step3.csv`; `data/processed/market/instrument_coverage.csv`.
+- **Report:** Data, Method.
+
+### 16 · 2026-11-14 · FINDING · Data quality: bad prints, real crash moves, spin-offs
+- **What:**
+  - **CPER bad prints.** CPER has two (2014-12-04: 13.05 between 19.52 and 19.56; 2015-02-02: 11.90 between 16.68 and 17.34). Both are set to missing in the processed files.
+  - **OXY.** OXY's −52% on 2020-03-09 is real. On the day the oil price war began, 16 tickers moved more than 10%, including DVN −37%, HAL −38% and USO −25%.
+  - **Spin-offs.** Yahoo records them as split factors: EQT 2018 (Equitrans) and CTVA 2026-10-01 (6.665, unconfirmed). For AA it joins the predecessor company's history to today's.
+  - **Holiday repeats.** 136 EIA daily rows fall on federal holidays and can repeat the previous day's value.
+  - **No second vendor.** The free Stooq CSV now needs JavaScript.
+- **Why / thinking:**
+  - `stat_core` refuses any daily move above 40% without a written explanation, so every large move is either explained, masked as a bad print, or listed for review.
+  - Same-day market context (SPY's return, and how many tickers moved more than 10%) separates news from bad data.
+  - Masking leaves gaps instead of inventing prices.
+- **Evidence:**
+  - `data/processed/market/jump_log.csv` (20 moves still `unreviewed`, none in the Step 3 universe);
+  - `config/data_sources.yaml` (`known_jumps`, `bad_prints`, `actions_to_check`).
+- **Report:** Data, Limitations.
+
+### 17 · 2026-11-14 · TEST · `stat_core` accepts the real Step 3 return file
+- **What:** with real data:
+  - `read_returns` loaded `returns_step3.csv` with 13 columns in config order;
+  - `history_asof` worked before the oil-crash window;
+  - `adjusted_prices_to_returns`, run on the processed adjusted prices, reproduced the file to within 1e-9 (CSV rounding), and its only flagged jump was the explained OXY move.
+  - Rows before / inside each window: oil crash 750 / 415; COVID 2,175 / 93; Ukraine 2022 2,684 / 215.
+- **Why / thinking:** this shows the data and the model agree on format, timing and jump rules before any results are computed. No hedge results were calculated.
+- **Evidence:** check run 2026-11-14 from `FInal Project/` using `stat_core.data` and `stat_core.timing`.
+- **Report:** Method (validation).
+
+### 18 · 2026-11-14 · TEST · Fresh clone of the pushed data matches every recorded hash
+- **What:**
+  - The first push let git turn LF into CRLF in Windows checkouts, which changes file bytes.
+  - A `.gitattributes` file now marks the data files as no-conversion.
+  - A fresh clone of branch `data/versioned-snapshot-2026-11-14` matched all 47 SHA-256 values in `data/catalog.csv` and every raw `_meta.json` entry.
+- **Why / thinking:** the hashes are how anyone proves a result was built from this exact data, so they have to survive a clone on any OS.
+- **Evidence:** commit ec53985.
+- **Report:** Data (reproducibility).
+
+### 19 · 2026-11-14 · DECISION · Historical stress test held until the config is frozen
+- **What:** the stress runner can now run on real data, but it hasn't been run.
+- **Why / thinking:**
+  - The parameters are still marked provisional: windows, estimation lengths, the ±25% band, cost and IPS limits.
+  - Our rule is to agree them, freeze them and hash the config before looking at any test-window result. Seeing results first and then tuning would make the comparison unfair.
+  - Next step: the team agrees the parameters, the config is frozen to `outputs/frozen_config.json`, then the runner is executed once.
+- **Evidence:** `stat_core/config.yaml` (marked PROVISIONAL); handoff §5.2; midpoint §9.3.
+- **Report:** Evaluation.
+
+### 20 · 2026-11-14 · ISSUE · Open items after the data snapshot
+- Merge branch `data/versioned-snapshot-2026-11-14` into `master`.
+- Choose the term-structure proxy for after 2024-04-05 (entry 14).
+- Review the 20 `unreviewed` moves and confirm CTVA's 2026-10-01 factor (entry 16).
+- `.env.example` in this repo appears to hold real FRED and EIA keys. The owner should revoke them, issue new ones, and keep keys only in `.env`, which git ignores.
+- Agree and freeze the Step 3 parameters, then run the stress test (entry 19).
+- The project deadline isn't recorded anywhere yet.
