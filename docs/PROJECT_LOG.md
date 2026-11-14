@@ -43,6 +43,9 @@ Entries are not edited after the fact. If something changes, add a new entry tha
 | 18 | 2026-11-14 | TEST | Fresh clone of the pushed data matches every recorded hash | Data |
 | 19 | 2026-11-14 | DECISION | Historical stress test held until the config is frozen | Evaluation |
 | 20 | 2026-11-14 | ISSUE | Open items after the data snapshot | — |
+| 21 | 2026-11-14 | FINDING | The research layer's views can't enter Step 3 yet: three view formats | Method, Limitations |
+| 22 | 2026-11-14 | FINDING | Where the Step 3 build differs from the workflow report | Method, Limitations |
+| 23 | 2026-11-14 | ISSUE | Status review against the architecture | Intro, Limitations |
 
 ---
 
@@ -246,3 +249,61 @@ Entries are not edited after the fact. If something changes, add a new entry tha
 - `.env.example` in this repo appears to hold real FRED and EIA keys. The owner should revoke them, issue new ones, and keep keys only in `.env`, which git ignores.
 - Agree and freeze the Step 3 parameters, then run the stress test (entry 19).
 - The project deadline isn't recorded anywhere yet.
+
+### 21 · 2026-11-14 · FINDING · The research layer's views can't enter Step 3 yet: three view formats
+- **What:** three different view formats exist:
+  - the workflow report's Table 1;
+  - the output of `src/research/views.py`;
+  - the `View` / `ViewSet` contract in `stat_core/interfaces.py`.
+- **Why `stat_core` would reject today's `views.py` output:**
+  1. It includes views on USO. The engine accepts views only on the 11 configured equities, and a test checks that a USO view is rejected. Oil exposure is meant to reach the portfolio through the hedge sleeve.
+  2. It has no `sample_std`. Its confidence is a heuristic between 0.2 and 0.6, not the spread of 5–10 repeated answers, because the agent calls the model once per batch.
+  3. Its horizon is 5 days, but the engine needs every view to match the decision horizon, which defaults to 21.
+  4. It has no `available_at` and no public time for each piece of evidence, only the time the file was written.
+  5. It has no pinned `model_id` or `model_training_cutoff`, which the engine requires for any LLM view.
+  6. It always sets `verified=False`, because the critic and evidence gate (`verify.py`) don't exist yet. That part is by design.
+- **One event counted eight times.** `views.py` turns one oil event into one absolute view per energy asset, up to 8, each equal to direction × severity × beta. Black-Litterman treats views with a diagonal Ω as independent, so the same forecast would be counted 8 times and pull the posterior too far.
+  - The fix is one view per event (for example a relative view, or a view on an oil-sensitive basket), or an Ω that records the correlation between the views.
+- **Why / thinking:** agreeing these formats is step 1 of the workflow report's build order, and it is still open. This list shows exactly what has to change on each side.
+- **Evidence:** `src/research/views.py`, `config/view_mapping.yaml`; `FInal Project/stat_core/interfaces.py`, `engine.py` line 50, `tests/test_interfaces.py`; workflow report Table 1.
+- **Report:** Method (interfaces), Limitations.
+
+### 22 · 2026-11-14 · FINDING · Where the Step 3 build differs from the workflow report
+- **Hedge design.**
+  - Report §5 (3d) regresses each stock on the market and the commodity, then adds up the weighted commodity betas.
+  - The build follows the handoff instead: one portfolio-level minimum-variance ratio per ETF.
+  - The version that controls for the market (SPY) isn't built. The report text and the code must agree before the write-up.
+- **Fills.** The report's Step 5 fills orders at the next open, but the build fills hedges at the next close. Adjusted open prices now exist (`data/processed/market/prices_adj_open.csv`), so next-open fills are possible.
+- **Rebalancing.** The report trades only when a weight drifts past a threshold or h leaves its band, plus event triggers. The engine instead proposes a portfolio at every decision date; drift thresholds and event triggers aren't implemented.
+- **Roll cost.** The report says to include roll cost in every hedge return. Using ETF returns already does that, so adding it again would count it twice. The wording should say so.
+- **Regime-flag calibration.** The handoff picks the flag direction and size on 2010–2013 data only. The Step 3 return file starts 2011-06-27 because of MPC, so that window shrinks to about 2.5 years unless the calibration uses a basket without MPC.
+- **Evidence:** workflow report §§5–6; `stat_core/hedges.py`, `backtest.py`, `engine.py`; handoff §5.5.
+- **Report:** Method, Limitations.
+
+### 23 · 2026-11-14 · ISSUE · Status review against the architecture
+- **Built and tested:**
+  - **Data:** the point-in-time data store (entries 11–18).
+  - **Research:** the GDELT news pipeline and a single crude-oil Gemini agent with self-audit (entry 8); the audit log.
+  - **Step 3 statistical core**, all on synthetic data: trust scores, Ledoit-Wolf and GJR-DCC risk, Black-Litterman, the six hedge methods, the constrained optimizer, the IPS checks and the stress runner. The tests were re-run today: 46 passed.
+- **Partly built:**
+  - **Specialists:** the crude specialist reads GDELT metadata only, makes one call per batch rather than N samples, and isn't triggered by events.
+  - **Statistical views:** only momentum. The inventory, storage, curve and crack-spread data now exist, but the views aren't built.
+  - **Regime flags:** volatility and correlation diagnostics exist. The Markov model isn't built, and the flag rules aren't calibrated.
+  - **Evaluation:** a hedge-only stress runner, not yet run.
+  - **EDGAR:** the index puller keeps the 8 latest filings per ticker, by filing date, not acceptance time.
+- **Not started:**
+  - **Step 1–2 agents:** the gas and equity specialists; the synthesis agent (the large model); an independent critic; the analyst evidence gate (`verify.py`).
+  - **Step 3 extras:** the explainer LLM.
+  - **Steps 4–5:** the PM gate and the simulated order handoff.
+  - **Backtesting:** a multi-period backtest that runs the full engine every week.
+  - **Evaluation extras:** process metrics, the recall test, seeds and ablations.
+  - **Data:** a historical GDELT pull covering the post-cutoff window.
+- **Biggest risks:**
+  - The interface formats aren't agreed (entry 21).
+  - The clean LLM test window is unknown, because no model ID or training cutoff is pinned. The config names `gemini-3.5-flash-lite`.
+  - `stat_core` isn't in this repo, while the README plans its own `optimizer.py`, `checks.py` and `backtest.py`, which risks duplicate work.
+  - Without historical news, LLM views can't be tested against returns.
+  - The deadline isn't recorded.
+- **Done since entry 20:** the data branch was merged in PR #1 (merge commit eaa7900), and the branch was deleted.
+- **Evidence:** this repo's README status table; `FInal Project/README_STEP3.md`; the code reviewed on 2026-11-14.
+- **Report:** Intro (progress), Limitations.
