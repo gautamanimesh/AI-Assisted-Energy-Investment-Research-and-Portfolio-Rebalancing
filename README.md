@@ -14,7 +14,8 @@ Current focus: the **energy** sleeves (stocks XOM, CVX, COP, OXY, EOG, SLB, HAL 
 | Views (events -> per-asset views) | Built, tested on simulated inputs | All views leave with `verified=False` |
 | Audit log | Built | One JSON line per run |
 | EIA and EDGAR | Pull code written | Not used in any result yet |
-| Hedging engine (`stat_core/`) | Built, 46 tests; hedge stress test run on real data | Optimizer, IPS checks, hedge models, Black-Litterman. Results in `results/stress_test_2026-11-14/` |
+| Hedging engine (`stat_core/`) | Built, 66 tests; hedge stress test run on real data | Optimizer, IPS checks, hedge models, Black-Litterman. Results in `results/stress_test_2026-11-14/` |
+| Statistical views (momentum, EIA) | Built, pre-registered; not yet evaluated | Four EIA rules in `stat_core/eia_views.yaml`: crude stocks, gas storage, WTI curve slope, crack spread. Command `python -m stat_core eia-views` |
 | Verify, PM gate, weekly full-engine backtest | Planned | See "To add" below |
 
 ## Folder layout
@@ -28,7 +29,7 @@ Current focus: the **energy** sleeves (stocks XOM, CVX, COP, OXY, EOG, SLB, HAL 
 | `data/DATA_INDEX.md` | **Start here for data.** What each file holds, when values became public, known issues |
 | `docs/PROJECT_LOG.md` | Dated log of decisions, findings and tests, with the reasoning; the source for the final report |
 | `stat_core/` | Hedging engine: risk models, hedge ratios, Black-Litterman, optimizer, IPS checks, stress test. See `stat_core/README.md` |
-| `tests/` | 46 pytest checks for `stat_core`, including that future data never changes a hedge ratio or weight |
+| `tests/` | 66 pytest checks for `stat_core`, including that future data never changes a hedge ratio, weight or view |
 | `docs/hedging_engine_interface.md` | Input formats the hedging engine accepts: returns, portfolio state, views |
 | `results/` | Finished results worth keeping, one folder per run with its own README |
 | `data/catalog.csv` | One row per data file: rows, date range, source URL, SHA-256 |
@@ -83,7 +84,7 @@ python -m src.data.build_processed    # processed files + data/catalog.csv
 Hedging engine (see `stat_core/README.md`):
 
 ```bash
-python -m pytest -q                   # 46 stat_core tests
+python -m pytest -q                   # 66 stat_core tests
 python -m stat_core stress --returns data/processed/hedging_engine/returns.csv --output outputs/stress_<date>
 ```
 

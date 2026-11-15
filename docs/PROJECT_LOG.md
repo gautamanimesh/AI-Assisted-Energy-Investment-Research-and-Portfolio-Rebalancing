@@ -54,6 +54,10 @@ Entries are not edited after the fact. If something changes, add a new entry tha
 | 29 | 2026-11-14 | BUILD | Hedging engine and stress-test results moved into this repo | Method |
 | 30 | 2026-11-14 | ISSUE | Exposed API keys removed from `.env.example`; the owner must revoke them | Governance |
 | 31 | 2026-11-15 | DECISION | Renamed the engine "the hedging engine" across the repo | Method |
+| 32 | 2026-11-15 | DECISION | Four EIA view rules, pre-registered before any real-data run | Method |
+| 33 | 2026-11-15 | DECISION | Revised before evaluation: EIA views carry only what the signal adds | Method, Limitations |
+| 34 | 2026-11-15 | BUILD | EIA views built, tested and run on real data | Method, Data, Limitations |
+| 35 | 2026-11-15 | FINDING | In daily units, tau = 0.05 leaves the Black-Litterman prior almost no weight | Method, Limitations |
 
 ---
 
@@ -464,3 +468,111 @@ Entries are not edited after the fact. If something changes, add a new entry tha
   - `results/stress_test_2026-11-14/frozen_config.json` still records the old path, because frozen records are never edited. Its README explains the rename.
   - Merge-commit messages and branch names already in git history (for example PR #3's branch `step3/stat-core-into-repo`) can't change without rewriting history.
 - **Report:** Method (naming only; no numbers change).
+
+### 32 · 2026-11-15 · DECISION · Four EIA view rules, pre-registered before any real-data run
+- **What:** four statistical views from the EIA data, written down in `stat_core/eia_views.yaml` and hashed (SHA-256 `29ee44d9551e5365913da41a44aae755f6963e3ba3741580414ecf4cf6fcc019`, 2026-11-15 19:09:41 UTC) before the code ran on real data. Entry 33 records the one change made afterwards.
+
+  | View | Signal | Long vs short (equal-weighted groups) | Expected sign |
+  |---|---|---|---|
+  | `eia_crude_inventory` | Commercial crude stocks (WCESTUS1), % vs the 5-year same-week mean | oil E&P vs refiners | − |
+  | `eia_gas_storage` | Lower-48 storage, % vs the 5-year same-week mean | gas E&P (EQT) vs oil E&P | − |
+  | `eia_wti_slope` | log(WTI contract 1 / contract 2), 7-day mean; positive = backwardation | oil E&P vs integrated | + |
+  | `eia_crack_spread` | 3-2-1 NYH crack, 7-day mean minus the same window in the prior 5 years | refiners vs integrated | + |
+
+  - **Size:** each Friday, an expanding-window regression of the group spread's 21-session return on the signal. The return window is sessions t+2 to t+22, after the next-close fill.
+    - Only pairs whose whole window had closed by the decision are used, and a rule needs 104 of them.
+  - **Dispersion:** `sample_std` is the Newey-West standard error (5 lags, scaled by n/(n−k)) of the fitted mean. That's the uncertainty of the mean forecast, as for momentum.
+  - **Release times:**
+    - weekly reports count from their `available_at`, and must be at most 14 days old;
+    - daily prices count only once published, at 17:00 ET.
+  - **Seasonal norms:** all five prior years are required.
+  - **Sign:** the regression picks it. The expected sign is recorded for comparison only.
+- **Why / thinking:**
+  - This is the fair "non-LLM views" arm (handoff §5.5). It mechanically uses the same EIA reports the LLM agents would read.
+  - One view per signal, on a group spread, avoids the problem in entry 21, where one piece of evidence became eight views that Black-Litterman counts as independent.
+  - Group spreads within energy keep the views about relative winners. Oil exposure itself stays with the hedge sleeve.
+- **Contract change:** the engine's views could only be one stock or one pair. They can now also be two equal-weighted groups (+1/m vs −1/n). Weights-like vectors are still rejected: long-only, unequal coefficients, zeros, or sides that don't total ±1. This is a **proposal the team has to accept**; see `docs/hedging_engine_interface.md`.
+- **Deliberately not done:**
+  - no significance filter, because Black-Litterman's Ω already discounts weak views;
+  - no natural-gas curve slope, because its contract 1 vs 2 spread is strongly seasonal;
+  - no slope proxy after 2024-04-05, because that choice is still open (entries 14, 20).
+- **Known limits:**
+  - The signals are persistent, so the slopes carry Stambaugh bias and the HAC standard errors may be too small.
+  - Ω is diagonal, but the crude, slope and crack spreads span only two directions: refiners − integrated equals (oil E&P − integrated) − (oil E&P − refiners).
+  - Weekly EIA values are the current vintage, not the first release.
+- **Evidence:** `stat_core/eia_views.yaml`, `stat_core/views_eia.py`; `HANDOFF_CODEX.md` §5.5.
+- **Report:** Method.
+
+### 33 · 2026-11-15 · DECISION · Revised before evaluation: EIA views carry only what the signal adds
+- **What was seen:** the first real-data run described the views, and they were mostly the regression's intercept, i.e. the spread's average return since 2011.
+  - The crack view was positive on every date (mean +1.41% per 21 days), because refiners beat the majors on average. The crude view averaged −1.76%.
+  - The latest slope t-stats were −0.13, 1.08 and 0.62.
+- **Change:**
+  - `include_intercept: false`. A view's size is now slope × (signal − its training mean), and `sample_std` is unchanged, so a neutral signal gives a neutral view, not a certain one.
+  - New hash: `e40ddc56ea3054e886c69b0f5b5027ae7e83d2053b95f3255df76bbaadae49cf` (19:20:05 UTC).
+  - The average view is now between −0.07% and +0.07%.
+- **Why / thinking:**
+  - The intercept isn't EIA information. Keeping it would make the EIA arm mostly a bet that past subsector winners keep winning, which overlaps with momentum.
+  - The change came after looking at in-sample fits and view sizes, but **before any view was compared with returns that came after it**. No out-of-sample number has been computed.
+  - This version is the one to evaluate. Any later change needs a new entry.
+- **Report:** Method, Limitations.
+
+### 34 · 2026-11-15 · BUILD · EIA views built, tested and run on real data
+- **Built:**
+  - `stat_core/views_eia.py` and the rules in `eia_views.yaml`;
+  - the command `python -m stat_core eia-views`. It writes `views.json` for `propose --views`, plus a detail record per rule, or a history for every Friday;
+  - `synthetic_eia` in `demo.py`;
+  - group views in `interfaces.py`.
+- **Tests:** 20 new, and all 66 pass. They cover:
+  - release times: Wednesday and Thursday 10:30 ET, and 17:00 ET daily prices;
+  - seasonal norms;
+  - fits that use only matured targets;
+  - Newey-West against statsmodels;
+  - one history pass equal to separate as-of calls;
+  - the contract, and a real `propose` run;
+  - a look-ahead test: changing returns, and EIA rows not yet public at the cutoff (including the report for the week that has just ended), changes no view and no weight.
+- **Real-data run** (2026-11-14 snapshot; 777 Friday closes, 2011-07-01 to 2026-11-13; 2,293 views; about 70 s):
+
+  | View | First view | Last view | Views |
+  |---|---|---|---|
+  | crude inventory | 2013-08-09 | 2026-11-13 | 669 |
+  | WTI slope | 2013-08-09 | 2024-04-05 | 537 |
+  | crack spread | 2014-03-07 | 2026-11-13 | 598 |
+  | gas storage | 2017-03-10 | 2026-11-13 | 489 |
+
+  - **Stress windows:**
+    - The oil crash has crude and slope views every Friday (81) and crack views on 62. It has no gas views: storage data start in 2010, so the 5-year norm plus 104 weeks of fits reach 2017.
+    - COVID and Ukraine have all four views every Friday.
+  - **Crack gaps:** the crack view is missing on 71 Fridays, 50 of them in May–July of 2012–2016. EIA's WTI spot series lacks 40 days in 2011, and the rule needs all five prior years.
+  - **Holiday check:**
+    - At Friday 2026-11-13, 16:00 ET, the views use the week ending 2026-11-06. Veterans Day moved that week's release to Friday 12:00 ET.
+    - At 11:59 ET the same day, they use the week ending 2026-10-30.
+  - **End to end:** the 2026-11-13 views go through `propose` on real data from cash. The status is `ready_for_risk_and_pm_review`, and all 8 checks pass.
+  - **How strong the fits are** (an in-sample description, not an evaluation):
+
+    | View | Median \|slope t\| | Dates with \|t\| > 1.96 | Slope has the expected sign |
+    |---|---|---|---|
+    | crack spread | 0.18 | 0% | 45% of dates |
+    | crude inventory | 0.51 | 6% | 65% |
+    | gas storage | 1.04 | 0% | 7% |
+    | WTI slope | 1.37 | 27% | 62% |
+
+    The gas fit mostly says a storage surplus helps EQT against the oil producers, the opposite of the expected sign.
+- **Report:** Method, Data, Limitations.
+
+### 35 · 2026-11-15 · FINDING · In daily units, tau = 0.05 leaves the Black-Litterman prior almost no weight
+- **What:** the engine runs Black-Litterman on daily returns. The weight a view gets is roughly PτΣPᵀ / (PτΣPᵀ + Ω). These figures are at 2026-11-13, with Ledoit-Wolf Σ on 252 days:
+
+  | Views | Weight, daily units (as the engine runs) | Weight, annual units, same τ |
+  |---|---|---|
+  | EIA | 0.987–0.997 | 0.23–0.53 |
+  | momentum | 0.919–0.926 | 0.04–0.05 |
+
+- **Why:**
+  - τΣ grows with the return period (×252 from daily to annual). Ω, the variance of a mean forecast, grows with its square (×252²).
+  - So τ = 0.05 in daily units acts like τ ≈ 12.6 in annual units. Equivalently, τ = 0.05 in annual units is about 0.0002 in daily units.
+  - The handoff's grid {0.01, 0.025, 0.05, 0.1} assumes annual-style units. In this engine every value on it gives the prior little weight, so expected returns follow the views almost one-for-one.
+- **Not changed:** `config.yaml`. τ plays no part in the frozen hedge test.
+- **Team decision:** choose τ on validation data with a grid that allows for daily units, or move Black-Litterman to annual units. Either must happen before the weekly full-engine backtest is frozen.
+- **Evidence:** computed 2026-11-15 from `eia-views` output for 2026-11-13 and `momentum_views` at the same date; `stat_core/meta_allocator.py` (`view_matrices`), `bl.py`.
+- **Report:** Method, Limitations.

@@ -8,6 +8,9 @@ from stat_core.meta_allocator import trust_scores
 from stat_core.interfaces import CalibrationOutcome
 from stat_core.regime import statistical_flags
 from stat_core.views_stat import momentum_views
+from stat_core.demo import synthetic_eia, synthetic_returns
+from stat_core.timing import weekly_decisions
+from stat_core.views_eia import eia_view_report
 
 
 @pytest.mark.parametrize("method", ["none", "static_ols", "rolling_ols_126", "rolling_ols_252", "ewma_094", "gjr_dcc"])
@@ -57,3 +60,29 @@ def test_regime_and_statistical_views_ignore_future(returns, config):
     altered.loc[altered.index > cutoff] = .40
     assert momentum_views(returns, cutoff, list(config.equities)) == momentum_views(altered, cutoff, list(config.equities))
     assert statistical_flags(returns, cutoff, "XOM") == statistical_flags(altered, cutoff, "XOM")
+
+
+def test_future_data_cannot_change_eia_views_or_weights(config):
+    returns = synthetic_returns(periods=900, config=config)
+    eia = synthetic_eia()
+    cutoff = weekly_decisions(returns.index)[-20]
+    altered_returns = returns.copy()
+    altered_returns.loc[altered_returns.index > cutoff] = .40
+    altered = {}
+    for name, frame in eia.items():
+        frame = frame.copy()
+        later = frame["available_at"] > cutoff
+        values = [c for c in frame if c not in ("period_end", "date", "available_at")]
+        frame.loc[later, values] = frame.loc[later, values] * 10
+        altered[name] = frame
+    # The report for the week ending on the cutoff Friday exists but is not public until the next Wednesday.
+    petroleum = eia["weekly_petroleum"]
+    assert ((petroleum["period_end"] <= cutoff.tz_convert(None)) & (petroleum["available_at"] > cutoff)).any()
+    baseline = eia_view_report(returns, eia, cutoff, config)
+    assert len(baseline[0].views) >= 2
+    assert baseline == eia_view_report(altered_returns, altered, cutoff, config)
+    current = {name: 0.0 for name in returns}
+    first = propose(returns, cutoff, current, config, view_set=baseline[0], initial_allocation=True)
+    second = propose(altered_returns, cutoff, current, config,
+                     view_set=eia_view_report(altered_returns, altered, cutoff, config)[0], initial_allocation=True)
+    assert first.equity_weights == second.equity_weights and first.hedge_ratios == second.hedge_ratios

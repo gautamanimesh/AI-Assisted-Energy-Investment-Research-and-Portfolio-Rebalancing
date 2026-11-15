@@ -28,6 +28,22 @@ def test_accepts_valid_relative_view():
     replace(sample_view(), assets={"XOM": 1, "CVX": -1}).validate("2026-11-07T00:00:00Z", ["XOM", "CVX"], 21)
 
 
+@pytest.mark.parametrize("assets", [{"XOM": .5, "CVX": .5, "COP": -1}, {"XOM": 1, "COP": -.5, "VLO": -.5}])
+def test_accepts_equal_weighted_group_views(assets):
+    replace(sample_view(), assets=assets).validate("2026-11-07T00:00:00Z", ["XOM", "CVX", "COP", "VLO"], 21)
+
+
+@pytest.mark.parametrize("assets", [
+    {"XOM": .5, "CVX": .5},                # long-only basket: looks like weights
+    {"XOM": .6, "CVX": .4, "COP": -1},     # unequal within a side
+    {"XOM": .5, "CVX": .5, "COP": -.5},    # short side does not total -1
+    {"XOM": 1, "CVX": 0, "COP": -1},       # zero coefficient
+])
+def test_rejects_group_views_that_carry_sizes(assets):
+    with pytest.raises(ValueError):
+        replace(sample_view(), assets=assets).validate("2026-11-07T00:00:00Z", ["XOM", "CVX", "COP", "VLO"], 21)
+
+
 def test_flags_alone_cannot_bypass_cutoff():
     with pytest.raises(ValueError):
         ViewSet("2020-01-01T00:00:00Z", regime_flags=["high_vol"], origin="llm").validate("2020-01-01T00:00:00Z", ["XOM"], 21)

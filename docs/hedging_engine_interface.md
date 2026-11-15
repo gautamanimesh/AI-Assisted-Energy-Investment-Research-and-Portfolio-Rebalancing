@@ -76,6 +76,17 @@ Absolute views have one +1 exposure. Relative views have +1 and -1, e.g.
 `{"XOM": 1.0, "CVX": -1.0}`. These coefficients define a research comparison,
 not allocation weights. The engine only supports views on configured equities.
 
+**Proposed addition (2026-11-15; the team still has to agree it):** a relative
+view may also compare two equal-weighted groups. Each long name gets +1/m and
+each short name -1/n, e.g. oil producers against refiners:
+`{"COP": 0.25, "EOG": 0.25, "OXY": 0.25, "DVN": 0.25, "VLO": -0.5, "MPC": -0.5}`.
+A pair is the case m = n = 1. Equal coefficients within each side carry group
+membership only, never sizes. Long-only groups, unequal coefficients, zeros and
+sides that don't total +1 and -1 are rejected. This lets one piece of evidence
+become ONE view on a group, rather than one view per stock that Black-Litterman
+would count as independent evidence (PROJECT_LOG entry 21). The EIA statistical
+views use it (entry 32).
+
 Both view and synthesis `origin` must be `statistical`, `human` or `llm`.
 Every LLM-origin object also requires a pinned `model_id` and timezone-aware
 `model_training_cutoff`; its timestamp must be later than that cutoff. This
