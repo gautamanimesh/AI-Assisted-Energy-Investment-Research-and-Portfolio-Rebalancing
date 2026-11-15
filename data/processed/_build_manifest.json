@@ -1,12 +1,12 @@
 {
-  "built_at_utc": "2026-11-14T17:54:03Z",
+  "built_at_utc": "2026-11-15T19:05:21Z",
   "raw_snapshots": {
     "yfinance": "data/raw/yfinance/2026-11-14",
     "eia": "data/raw/eia/2026-11-14",
     "fred": "data/raw/fred/2026-11-14"
   },
-  "script_sha256": "5c255cf6ef0aeb3ff470eb5f5d3e90a41cb41a84a3ef47b398f3adeb6c43c04d",
-  "registry_sha256": "4e22a1578a04c957aa9c4765ec444fed59e4ab2993b3790a39b7b17a70509549",
+  "script_sha256": "7ae4e8811e77749809c499e23a5d8565b13bf8cc450db51dbfec8e95c2c065de",
+  "registry_sha256": "97c4f65c1d86757d34099084bb27a291662a782e5dd1792496062f83e805d6ff",
   "checks": {
     "market": {
       "nyse_days": 5250,
@@ -17,7 +17,7 @@
       ],
       "unreviewed_jumps": 20
     },
-    "step3": {
+    "hedging_engine": {
       "rows": 3870,
       "first_return_date": "2011-06-27",
       "last_return_date": "2026-11-13",

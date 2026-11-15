@@ -24,8 +24,8 @@ yfinance:
     benchmarks: [SPY, XLE]
     futures_front_month: [CL=F, BZ=F, NG=F, RB=F, HO=F]   # continuous front month; rolls create jumps
 
-# Step 3 (stat_core) input: exactly the configured equities and hedges, same order as stat_core/config.yaml.
-step3_universe:
+# Hedging-engine (stat_core) input: exactly the configured equities and hedges, same order as stat_core/config.yaml.
+hedging_engine_universe:
   equities: [XOM, CVX, COP, EOG, OXY, DVN, EQT, SLB, HAL, VLO, MPC]
   hedges: [USO, UNG]
 

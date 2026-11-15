@@ -25,5 +25,5 @@ logs/*
 !/data/processed/market/
 !/data/processed/eia/
 !/data/processed/fred/
-!/data/processed/step3/
+!/data/processed/hedging_engine/
 .vscode/

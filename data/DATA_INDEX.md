@@ -10,7 +10,7 @@ Read this before downloading anything. It lists every dataset in `data/`, where 
 
 | I need… | Use | Notes |
 |---|---|---|
-| Daily returns for the Step 3 optimizer / hedge stress test | `processed/step3/returns_step3.csv` | Exact `stat_core` Input A: `available_at` + 11 equities + USO, UNG. No gaps, 2011-06-27 onward |
+| Daily returns for the hedging engine (optimizer, hedge stress test) | `processed/hedging_engine/returns.csv` | Exact `stat_core` Input A: `available_at` + 11 equities + USO, UNG. No gaps, 2011-06-27 onward |
 | Results of the frozen hedge stress test (not data) | `../results/stress_test_2026-11-14/` | Table, figures, every hedge path; see its README |
 | Daily returns for any ticker (energy, metals, agriculture, ETFs, SPY, XLE) | `processed/market/returns_daily.csv` | Simple returns from adjusted close. Empty before a ticker's first trade |
 | Adjusted prices (close or open) | `processed/market/prices_adj_close.csv`, `prices_adj_open.csv` | Open is on the same adjusted basis, for next-open fills |
@@ -86,7 +86,7 @@ The EIA holiday rule is deliberately late: it never makes data available earlier
 
 ## Processed files
 
-### `processed/step3/returns_step3.csv`
+### `processed/hedging_engine/returns.csv`
 - Columns: `available_at`, then XOM, CVX, COP, EOG, OXY, DVN, EQT, SLB, HAL, VLO, MPC, USO, UNG (same order as `stat_core/config.yaml`).
 - Decimal simple returns from adjusted close (0.01 = 1%). Starts at the first common return (2011-06-27; MPC began trading 2011-06-24). No missing values.
 - Checked with `stat_core`: `read_returns` loads it, `adjusted_prices_to_returns` reproduces it to within 1e-9 (CSV rounding to 10 significant digits), and every stress window has at least 750 prior rows (514 needed).
@@ -150,12 +150,12 @@ Long format: `series_id, name, unit, date, value, available_at`. Series: DTB3 (3
 - **USO, April 2020.** A 1-for-8 reverse split (2020-04-29, absorbed by the adjustment) and a move away from front-month-only futures. Expect a break in its relation to oil around then.
 - **CPER bad prints.** 2014-12-04 and 2015-02-02 are masked (set to missing). CPER traded thinly in its first years and has repeated closes.
 - **Spin-offs recorded as splits.** EQT 2018-11-13 (Equitrans, factor 1.837), AA 2016-11-01 (Yahoo joins the predecessor Alcoa Inc. history to today's AA), CTVA 2026-10-01 (factor 6.665, not yet confirmed). See `jump_log.csv`.
-- **MPC.** Yahoo's history starts 2011-06-24, a week before the 2011-07-01 spin-off from Marathon Oil (probably when-issued trading). The Step 3 file starts there.
+- **MPC.** Yahoo's history starts 2011-06-24, a week before the 2011-07-01 spin-off from Marathon Oil (probably when-issued trading). The hedging-engine return file starts there.
 - **XLE** split 2-for-1 on 2025-12-05; Yahoo's `close` is already split-adjusted.
 - **EIA daily prices on federal holidays.** 136 daily rows fall on federal holidays and can repeat the previous day (WTI spot is 89.62 on both 2026-11-10 and 2026-11-11).
 - **Weekly gas storage** begins 2010-01-01 (this series' start), so a 5-year seasonal norm is only complete from 2015.
 - **Yahoo continuous futures** jump at each roll. CL=F is negative on 2020-04-20 (−37.63), as the real May contract was.
-- **Unreviewed moves.** `jump_log.csv` holds 20 moves above 25% marked `unreviewed`. Most are on market-wide days (2008-10, 2020-03), as the same-day SPY column shows. Only moves above 40% in the Step 3 universe must be explained, and those are.
+- **Unreviewed moves.** `jump_log.csv` holds 20 moves above 25% marked `unreviewed`. Most are on market-wide days (2008-10, 2020-03), as the same-day SPY column shows. Only moves above 40% in the hedging-engine universe must be explained, and those are.
 - **No second price source.** The free Stooq CSV now requires JavaScript, so large moves were checked against same-day moves in other tickers, not against another vendor.
 
 ## Not here yet
@@ -220,7 +220,7 @@ Packages: `pandas`, `pyarrow`, `pyyaml`, `requests`, `yfinance`, `xlrd` (reads t
 | `data/processed/market/instrument_coverage.csv` | processed | 31 |  |  | Per ticker: group, first/last date, trading days, gaps |
 | `data/processed/market/jump_log.csv` | processed | 26 | 2008-10-02 | 2026-10-01 | Moves above the review threshold, masked bad prints and corporate actions to check |
 | `data/processed/market/futures_front_month_close.csv` | processed | 5,254 | 2006-01-03 | 2026-11-13 | Yahoo continuous front-month futures closes (CL, BZ, NG, RB, HO); roll jumps, CME calendar |
-| `data/processed/step3/returns_step3.csv` | processed | 3,870 | 2011-06-27 | 2026-11-13 | stat_core Input A: available_at + 11 equities + USO, UNG simple returns, no gaps |
+| `data/processed/hedging_engine/returns.csv` | processed | 3,870 | 2011-06-27 | 2026-11-13 | stat_core Input A: available_at + 11 equities + USO, UNG simple returns, no gaps |
 | `data/processed/eia/prices_daily.csv` | processed | 5,342 | 2006-01-03 | 2026-11-11 | EIA daily spot and NYMEX futures prices (futures end 2024-04-05) |
 | `data/processed/eia/derived_daily.csv` | processed | 5,262 | 2006-01-03 | 2026-11-11 | 3-2-1 NYH spot crack spread; WTI and NG contract 1 vs 2 slopes |
 | `data/processed/eia/weekly_petroleum.csv` | processed | 2,302 | 1982-08-20 | 2026-11-06 | Weekly Petroleum Status Report stocks, production, refinery use |

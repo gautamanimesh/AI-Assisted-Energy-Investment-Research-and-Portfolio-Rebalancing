@@ -1,4 +1,4 @@
-"""Step 3 entry point: validated as-of inputs -> formula-generated proposal."""
+"""Hedging-engine entry point: validated as-of inputs -> formula-generated proposal."""
 
 import numpy as np
 import pandas as pd

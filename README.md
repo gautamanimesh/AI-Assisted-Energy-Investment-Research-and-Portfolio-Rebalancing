@@ -14,7 +14,7 @@ Current focus: the **energy** sleeves (stocks XOM, CVX, COP, OXY, EOG, SLB, HAL 
 | Views (events -> per-asset views) | Built, tested on simulated inputs | All views leave with `verified=False` |
 | Audit log | Built | One JSON line per run |
 | EIA and EDGAR | Pull code written | Not used in any result yet |
-| Step 3 engine (`stat_core/`) | Built, 46 tests; hedge stress test run on real data | Optimizer, IPS checks, hedge models, Black-Litterman. Results in `results/stress_test_2026-11-14/` |
+| Hedging engine (`stat_core/`) | Built, 46 tests; hedge stress test run on real data | Optimizer, IPS checks, hedge models, Black-Litterman. Results in `results/stress_test_2026-11-14/` |
 | Verify, PM gate, weekly full-engine backtest | Planned | See "To add" below |
 
 ## Folder layout
@@ -27,13 +27,13 @@ Current focus: the **energy** sleeves (stocks XOM, CVX, COP, OXY, EOG, SLB, HAL 
 | `config/data_sources.yaml` | Registry of every versioned ticker and series (Yahoo, EIA, FRED), reviewed jumps and bad prints |
 | `data/DATA_INDEX.md` | **Start here for data.** What each file holds, when values became public, known issues |
 | `docs/PROJECT_LOG.md` | Dated log of decisions, findings and tests, with the reasoning; the source for the final report |
-| `stat_core/` | Step 3 engine: risk models, hedge ratios, Black-Litterman, optimizer, IPS checks, stress test. See `stat_core/README.md` |
+| `stat_core/` | Hedging engine: risk models, hedge ratios, Black-Litterman, optimizer, IPS checks, stress test. See `stat_core/README.md` |
 | `tests/` | 46 pytest checks for `stat_core`, including that future data never changes a hedge ratio or weight |
-| `docs/step3_interface.md` | Input formats Step 3 accepts: returns, portfolio state, views |
+| `docs/hedging_engine_interface.md` | Input formats the hedging engine accepts: returns, portfolio state, views |
 | `results/` | Finished results worth keeping, one folder per run with its own README |
 | `data/catalog.csv` | One row per data file: rows, date range, source URL, SHA-256 |
 | `src/data/snapshot_pull.py` | Keyless dated raw snapshots into `data/raw/<source>/<YYYY-MM-DD>/` (never overwrites) |
-| `src/data/build_processed.py` | Raw snapshots -> `data/processed/{market,eia,fred,step3}/` with `available_at` times, plus the catalog |
+| `src/data/build_processed.py` | Raw snapshots -> `data/processed/{market,eia,fred,hedging_engine}/` with `available_at` times, plus the catalog |
 | `src/data/pull_data.py` | Pulls prices, FRED, EIA, EDGAR index into `data/raw/` (`--only` to pull one source) |
 | `src/data/clean.py` | Raw -> `data/processed/` (returns, sleeve returns, aligned macro) |
 | `src/portfolio/hedge.py` | Hedge table and `docs/rolling_correlation.png` |
@@ -49,7 +49,7 @@ Current focus: the **energy** sleeves (stocks XOM, CVX, COP, OXY, EOG, SLB, HAL 
 
 To add: `config/ips.yaml`, `src/research/verify.py`, `src/portfolio/optimizer.py`, `src/risk/checks.py`, `src/governance/gate.py`, `src/evaluation/backtest.py`, `src/evaluation/security_tests.py`, `tests/`.
 
-Step 3's optimizer, IPS checks, hedge backtest and tests already exist in `stat_core/` and `tests/`. Build on those rather than starting new files.
+The hedging engine's optimizer, IPS checks, hedge backtest and tests already exist in `stat_core/` and `tests/`. Build on those rather than starting new files.
 
 ## Setup
 
@@ -80,11 +80,11 @@ python -m src.data.snapshot_pull      # dated raw snapshot: Yahoo prices, EIA, F
 python -m src.data.build_processed    # processed files + data/catalog.csv
 ```
 
-Step 3 engine (see `stat_core/README.md`):
+Hedging engine (see `stat_core/README.md`):
 
 ```bash
 python -m pytest -q                   # 46 stat_core tests
-python -m stat_core stress --returns data/processed/step3/returns_step3.csv --output outputs/stress_<date>
+python -m stat_core stress --returns data/processed/hedging_engine/returns.csv --output outputs/stress_<date>
 ```
 
 Original pipeline (local outputs, needs keys):

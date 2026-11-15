@@ -21,7 +21,7 @@ def save_json(path, value):
 
 
 def main():
-    parser = argparse.ArgumentParser(description="Offline Step 3 research and proposal engine")
+    parser = argparse.ArgumentParser(description="Offline hedging-engine research and proposal tool")
     parser.add_argument("command", choices=["demo", "propose", "stress"])
     parser.add_argument("--config")
     parser.add_argument("--returns", help="Wide CSV of decimal returns, with available_at timestamps")
