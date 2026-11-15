@@ -14,8 +14,10 @@ Current focus: the **energy** sleeves (stocks XOM, CVX, COP, OXY, EOG, SLB, HAL 
 | Views (events -> per-asset views) | Built, tested on simulated inputs | All views leave with `verified=False` |
 | Audit log | Built | One JSON line per run |
 | EIA and EDGAR | Pull code written | Not used in any result yet |
-| Hedging engine (`stat_core/`) | Built, 66 tests; hedge stress test run on real data | Optimizer, IPS checks, hedge models, Black-Litterman. Results in `results/stress_test_2026-11-14/` |
+| Hedging engine (`stat_core/`) | Built, 75 tests (with the agent); hedge stress test run on real data | Optimizer, IPS checks, hedge models, Black-Litterman. Results in `results/stress_test_2026-11-14/` |
 | Statistical views (momentum, EIA) | Built, pre-registered; not yet evaluated | Four EIA rules in `stat_core/eia_views.yaml`: crude stocks, gas storage, WTI curve slope, crack spread. Command `python -m stat_core eia-views` |
+| Crude-oil specialist agent (LLM) | Built, tested offline; no real model run yet | `src/research/crude_specialist.py`: 8 independent Gemini answers on a dated EIA evidence packet; a formula (`stat_core/views_llm.py`) turns the oil forecast into a group view. Needs a pinned model, its cutoff and `GEMINI_API_KEY` |
+| Gas specialist, synthesizer, critic | Planned | Design in `docs/PROJECT_LOG.md`, entry 36 |
 | Verify, PM gate, weekly full-engine backtest | Planned | See "To add" below |
 
 ## Folder layout
@@ -29,7 +31,7 @@ Current focus: the **energy** sleeves (stocks XOM, CVX, COP, OXY, EOG, SLB, HAL 
 | `data/DATA_INDEX.md` | **Start here for data.** What each file holds, when values became public, known issues |
 | `docs/PROJECT_LOG.md` | Dated log of decisions, findings and tests, with the reasoning; the source for the final report |
 | `stat_core/` | Hedging engine: risk models, hedge ratios, Black-Litterman, optimizer, IPS checks, stress test. See `stat_core/README.md` |
-| `tests/` | 66 pytest checks for `stat_core`, including that future data never changes a hedge ratio, weight or view |
+| `tests/` | 75 pytest checks for `stat_core` and the crude agent, including that future data never changes a hedge ratio, weight or view |
 | `docs/hedging_engine_interface.md` | Input formats the hedging engine accepts: returns, portfolio state, views |
 | `results/` | Finished results worth keeping, one folder per run with its own README |
 | `data/catalog.csv` | One row per data file: rows, date range, source URL, SHA-256 |
@@ -44,6 +46,7 @@ Current focus: the **energy** sleeves (stocks XOM, CVX, COP, OXY, EOG, SLB, HAL 
 | `src/research/news_rank.py` | Research-priority ranking, CSV/SQLite/brief export, charts |
 | `src/research/run_news.py` | Runs the whole news pipeline |
 | `src/research/views.py` | Ranked leads -> per-asset view records (`views.json`) |
+| `src/research/crude_specialist.py`, `config/crude_specialist.yaml` | Crude-oil specialist: evidence packet, N independent answers, checks, forecast; `--dry-run` calls no model |
 | `src/governance/audit_log.py` | Append-only JSONL audit trail (`logs/audit_log.jsonl`) |
 | `docs/midpoint_report.tex` | Midpoint checkpoint report |
 | `logs/` | Audit log and run outputs (not committed) |
@@ -84,7 +87,7 @@ python -m src.data.build_processed    # processed files + data/catalog.csv
 Hedging engine (see `stat_core/README.md`):
 
 ```bash
-python -m pytest -q                   # 66 stat_core tests
+python -m pytest -q                   # 75 tests (engine and crude agent)
 python -m stat_core stress --returns data/processed/hedging_engine/returns.csv --output outputs/stress_<date>
 ```
 
@@ -96,6 +99,13 @@ python -m src.data.clean          # returns + sleeve returns -> data/processed/
 python -m src.portfolio.hedge     # hedge table + docs/rolling_correlation.png
 python -m src.research.run_news   # GDELT -> agent -> ranking -> data/processed/news/
 python -m src.research.views      # ranked leads -> data/processed/views.json
+```
+
+Crude-oil specialist (see `config/crude_specialist.yaml`; real runs need the pinned model and `GEMINI_API_KEY` in `.env`):
+
+```bash
+python -m src.research.crude_specialist --decision-at 2026-11-13T21:00:00Z --dry-run --output outputs/crude_packet_<date>
+python -m src.research.crude_specialist --decision-at 2026-11-13T21:00:00Z --output outputs/crude_<date>
 ```
 
 Useful flags for `run_news`: `--rules-only` (no LLM), `--skip-fetch` (reuse saved data), `--no-plots`.

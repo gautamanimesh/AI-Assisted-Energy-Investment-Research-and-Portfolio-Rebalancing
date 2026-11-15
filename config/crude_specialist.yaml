@@ -1,0 +1,29 @@
+# Crude-oil specialist agent (LLM). Design: PROJECT_LOG entry 36.
+# PRE-REGISTER: freeze this file and the prompt in src/research/crude_specialist.py
+# before any post-cutoff evaluation. Real runs refuse until model_id and
+# model_training_cutoff are filled in. --smoke runs never produce views.
+
+agent_id: crude_specialist
+provider: gemini
+model_id: null                 # REQUIRED: the exact pinned model version from the provider, not an alias
+model_training_cutoff: null    # REQUIRED: its documented training cutoff, ISO 8601 with timezone
+
+samples: 8                     # independent calls per decision; no call sees another's answer
+temperature: 0.7               # non-zero, so the spread of answers measures uncertainty
+horizon_days: 21               # must equal the engine's forecast horizon
+min_valid_samples: 5           # fewer valid answers -> no view
+abstain_share: 0.5             # more than half the valid answers abstain -> no view
+max_abs_expected_pct: 40       # a 21-day WTI forecast beyond +-40% is treated as invalid
+max_drivers: 6                 # each driver cites one evidence ID from the packet
+event_flag_threshold: 0.5      # mean probability above this raises an llm_<event> regime flag
+
+# The formula that turns the oil forecast into an equity view (stat_core/views_llm.py):
+# Q = beta x forecast, beta = OLS beta of the group spread's daily return on the proxy ETF.
+view_group: {long: oil_ep, short: refiners}   # the same group view as eia_crude_inventory
+hedge_proxy: USO
+beta_window: 252
+
+packet:
+  weekly_reports: 8            # latest Weekly Petroleum Status Reports public at the decision
+  daily_window_days: 7         # a daily price older than this at the decision is left out
+  vol_sessions: 21             # USO realised-volatility window

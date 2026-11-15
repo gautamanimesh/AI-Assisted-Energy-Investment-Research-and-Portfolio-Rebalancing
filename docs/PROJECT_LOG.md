@@ -58,6 +58,8 @@ Entries are not edited after the fact. If something changes, add a new entry tha
 | 33 | 2026-11-15 | DECISION | Revised before evaluation: EIA views carry only what the signal adds | Method, Limitations |
 | 34 | 2026-11-15 | BUILD | EIA views built, tested and run on real data | Method, Data, Limitations |
 | 35 | 2026-11-15 | FINDING | In daily units, tau = 0.05 leaves the Black-Litterman prior almost no weight | Method, Limitations |
+| 36 | 2026-11-15 | DECISION | Agents: specialists plus a synthesizer; debate only as the critic | Method |
+| 37 | 2026-11-15 | BUILD | Crude-oil specialist agent built; no real model run yet | Method |
 
 ---
 
@@ -576,3 +578,56 @@ Entries are not edited after the fact. If something changes, add a new entry tha
 - **Team decision:** choose τ on validation data with a grid that allows for daily units, or move Black-Litterman to annual units. Either must happen before the weekly full-engine backtest is frozen.
 - **Evidence:** computed 2026-11-15 from `eia-views` output for 2026-11-13 and `momentum_views` at the same date; `stat_core/meta_allocator.py` (`view_matrices`), `bl.py`.
 - **Report:** Method, Limitations.
+
+### 36 · 2026-11-15 · DECISION · Agents: specialists plus a synthesizer; debate only as the critic
+- **What:** the owner asked which of two designs to build:
+  - (a) specialist agents, then a synthesizer once two exist;
+  - (b) two agents per commodity who debate, with their views then aggregated.
+
+  We chose (a). Each specialist answers **N times independently**, and every answer writes a bull case and a bear case before it forecasts. Debate is kept for the **critic**: a devil's advocate that checks each view's evidence and can pass, flag or drop it. It never averages. The first agent is the crude-oil specialist; gas comes next, then the synthesizer.
+- **Why / thinking:**
+  - **Ω is measured from disagreement.** Black-Litterman's Ω comes from the spread of independent answers. Agents that see each other's answers drift toward agreement, so the spread would shrink for social rather than evidential reasons, and the views would look too certain.
+  - **Assigned sides distort the average.** Averaging a bull and a bear assigned their sides gives a midpoint set by the prompt wording. Their spread measures the role, not uncertainty.
+  - **Testability.** Separate specialists allow ablations (drop the gas agent; drop the synthesizer). A debate loop doesn't.
+  - **The literature is thin.** The debate systems we reviewed (TradingAgents, RAPTOR) report one short bull window with no significance test, and FinCon dropped debate for cost. Comparing independent sampling with debate could become an extra test arm later.
+- **Crude specialist design:**
+  - **Inputs:** a dated evidence packet built by code, holding only items public at the Friday decision, each with an ID.
+  - **Question:** WTI's percentage change over the next 21 trading days, the probability it rises, and the probabilities of a supply shock, a demand shock and a volatility spike.
+  - **Sampling:** 8 samples. Their mean is the forecast and their spread feeds Ω.
+  - **Into the portfolio:** a formula, not the model, turns the oil forecast into the same "oil E&P vs refiners" group view the EIA crude rule uses: Q = β × forecast, with β the spread's trailing 252-day beta to USO. This compares the LLM and the statistical rule on the same target.
+  - **Trust:** the probability that WTI rises is scored against USO once the window closes, and feeds the trust score.
+  - **Pinning:** model ID, training cutoff and prompt version are pinned and hashed.
+- **Report:** Method.
+
+### 37 · 2026-11-15 · BUILD · Crude-oil specialist agent built; no real model run yet
+- **Built** (the design is in entry 36):
+  - `src/research/crude_specialist.py`: evidence packet, prompt `crude_specialist_v1`, answer schema, N independent calls, answer checks, aggregation, a Gemini client (the same `google-genai` route as `event_agent.py`), and a command with `--dry-run` and `--smoke`.
+  - `config/crude_specialist.yaml`: 8 samples at temperature 0.7. `model_id` and `model_training_cutoff` are deliberately left empty, so a real run refuses until they're pinned.
+  - `stat_core/views_llm.py`: the formula adapter. It holds Q = β × forecast and sample_std = |β| × answer spread, with β the trailing 252-day OLS beta of "oil E&P vs refiners" to USO. Event probabilities above 0.5 become `llm_*` flags. `matured_outcomes` scores the probability that WTI rises once each window closes.
+  - `stat_core/views_eia.py` gained a public `asof_frame`, so the packet uses the same as-of cut as the statistical views. Behaviour is unchanged.
+- **Evidence in packet v1:**
+  - the latest 8 EIA weekly reports: stocks, Cushing, products, production and refinery use, with weekly changes, plus % vs the 5-year same-week mean for the latest report (the same code as the EIA views);
+  - EIA daily WTI and Brent prices, the 3-2-1 crack and the WTI curve slope while it exists;
+  - USO's 21-session volatility.
+
+  It doesn't have EIA's weekly commentary text or news headlines, because neither is collected yet. The packet says so, and the prompt tells the model not to guess them.
+- **Tests:** 9 new, and all 75 pass. They use a deterministic stand-in model, so no network calls are made. They cover:
+  - the 10:30 ET release cut, and that Friday's 17:00 price is not yet public;
+  - no look-ahead: future returns and unreleased EIA rows change neither the packet, nor the answers, nor the view, nor the weights;
+  - rejected answers: citations that aren't in the packet, out-of-range numbers, broken JSON and provider errors;
+  - the abstain and too-few-answers rules;
+  - β against statsmodels;
+  - views refused without a pinned model, on or before its cutoff, or from a smoke run;
+  - outcomes only from closed windows;
+  - settings refused at temperature 0.
+- **Real-data checks** (no model called):
+  - **Dry run:** the 2026-11-13 packet has 12 items, each public by Friday 16:00 ET. Crude stocks are −4.47% vs the 5-year mean, matching the EIA view. The Columbus Day week's report is stamped Friday 12:00 ET.
+  - **Plumbing:** with the stand-in model, the full chain (packet → 8 answers → formula view → `propose`) returns `ready_for_risk_and_pm_review` with all checks passing, and the `llm_vol_spike` flag is logged without changing anything.
+  - **Schema:** `google-genai` 3.3.0 converts the answer schema with its field order intact (both cases before any number).
+- **Still needed before a real run:**
+  - a `GEMINI_API_KEY` in `.env`;
+  - the pinned model and its documented cutoff;
+  - EIA commentary text and historical headlines.
+
+  Until then the agent can only run with `--smoke`, which never makes views.
+- **Report:** Method.
