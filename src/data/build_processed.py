@@ -206,20 +206,20 @@ def build_market(reg, snap, cal, checks):
     checks["market"] = {"nyse_days": len(calendar), "tickers": len(listed), "masked_bad_prints": masked,
                         "unreviewed_jumps": int((jump_log.status == "unreviewed").sum())}
 
-    # ---- Step 3 input (stat_core Input A): only the configured 13, from their common start, no gaps.
-    universe = reg["step3_universe"]["equities"] + reg["step3_universe"]["hedges"]
-    step3 = returns[["available_at"] + universe].dropna(subset=universe, how="any")
-    first = step3.index[0]
+    # ---- Hedging-engine input (stat_core Input A): only the configured 13, from their common start, no gaps.
+    universe = reg["hedging_engine_universe"]["equities"] + reg["hedging_engine_universe"]["hedges"]
+    engine = returns[["available_at"] + universe].dropna(subset=universe, how="any")
+    first = engine.index[0]
     tail = returns.loc[first:, universe]
     if tail.isna().any().any():
-        raise ValueError("Step 3 universe has missing returns after its common start")
+        raise ValueError("Hedging-engine universe has missing returns after its common start")
     too_big = [f"{t}|{d}" for (d, t), v in tail.stack().items() if abs(v) > 0.40 and f"{t}|{d}" not in explained]
     if too_big:
-        raise ValueError(f"Unexplained |return| > 40% in Step 3 universe: {too_big}")
-    step3 = step3.reset_index(drop=True)
-    write_csv(step3, "step3/returns_step3.csv", index=False)
-    checks["step3"] = {"rows": len(step3), "first_return_date": first, "last_return_date": returns.index[-1],
-                       "columns": universe}
+        raise ValueError(f"Unexplained |return| > 40% in hedging-engine universe: {too_big}")
+    engine = engine.reset_index(drop=True)
+    write_csv(engine, "hedging_engine/returns.csv", index=False)
+    checks["hedging_engine"] = {"rows": len(engine), "first_return_date": first, "last_return_date": returns.index[-1],
+                                "columns": universe}
     return calendar
 
 
@@ -295,7 +295,7 @@ PROCESSED_INFO = {
     "market/instrument_coverage.csv": ("Per ticker: group, first/last date, trading days, gaps", "-", "-"),
     "market/jump_log.csv": ("Moves above the review threshold, masked bad prints and corporate actions to check", "date", "-"),
     "market/futures_front_month_close.csv": ("Yahoo continuous front-month futures closes (CL, BZ, NG, RB, HO); roll jumps, CME calendar", "date", "futures_close"),
-    "step3/returns_step3.csv": ("stat_core Input A: available_at + 11 equities + USO, UNG simple returns, no gaps", "available_at", "market_close"),
+    "hedging_engine/returns.csv": ("stat_core Input A: available_at + 11 equities + USO, UNG simple returns, no gaps", "available_at", "market_close"),
     "eia/prices_daily.csv": ("EIA daily spot and NYMEX futures prices (futures end 2024-04-05)", "date", "daily_price"),
     "eia/derived_daily.csv": ("3-2-1 NYH spot crack spread; WTI and NG contract 1 vs 2 slopes", "date", "daily_price"),
     "eia/weekly_petroleum.csv": ("Weekly Petroleum Status Report stocks, production, refinery use", "period_end", "eia_wpsr"),
@@ -369,7 +369,8 @@ def main():
     built_at = datetime.now(timezone.utc).isoformat(timespec="seconds").replace("+00:00", "Z")
     manifest = {"built_at_utc": built_at, "raw_snapshots": {k: v.relative_to(ROOT).as_posix() for k, v in snaps.items()},
                 "script_sha256": sha256(__file__), "registry_sha256": sha256(REGISTRY), "checks": checks}
-    (PROC / "_build_manifest.json").write_text(json.dumps(manifest, indent=2, default=str), encoding="utf-8")
+    # LF on every OS: processed/ is kept byte-exact in git.
+    (PROC / "_build_manifest.json").write_text(json.dumps(manifest, indent=2, default=str), encoding="utf-8", newline="\n")
     catalog = build_catalog(snaps, built_at)
     refresh_index_table(catalog)
     print(json.dumps(checks, indent=2, default=str))

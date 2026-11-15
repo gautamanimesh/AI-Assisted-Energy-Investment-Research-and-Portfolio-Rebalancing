@@ -1,4 +1,4 @@
-"""Provisional Step 2 -> 3 contract. No field accepts proposed portfolio weights."""
+"""Provisional research-to-engine view contract. No field accepts proposed portfolio weights."""
 
 from dataclasses import asdict, dataclass, field
 import math

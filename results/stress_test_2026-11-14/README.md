@@ -1,16 +1,16 @@
 # Historical hedge stress test, 14 Nov 2026
 
-This folder holds the frozen-config run of the Step 3 hedge stress test on real data. The reasoning and findings are in `docs/PROJECT_LOG.md`, entries 24–28.
+This folder holds the frozen-config run of the hedging engine's stress test on real data. The reasoning and findings are in `docs/PROJECT_LOG.md`, entries 24–28.
 
 ## What was run
 
-- **Data:** `data/processed/step3/returns_step3.csv` (SHA-256 `76eea7862b4985f479cbf7f8dc84842805b06207534be7bf41ea32f9a5419600`), built from the 2026-11-14 raw snapshots. It covers 3,870 days, from 2011-06-27 to 2026-11-13.
+- **Data:** `data/processed/hedging_engine/returns.csv` (SHA-256 `76eea7862b4985f479cbf7f8dc84842805b06207534be7bf41ea32f9a5419600`), built from the 2026-11-14 raw snapshots. It covers 3,870 days, from 2011-06-27 to 2026-11-13. The frozen record gives the path the file had when the test ran, `data/processed/step3/returns_step3.csv`. The file was renamed on 2026-11-15, and its bytes are unchanged.
 - **Config:** `stat_core/config.yaml`, frozen at 2026-11-14 18:48:37 UTC before any result existed. Its SHA-256 is `1b65d95cda502245db53ddb4abea9ede31d3ac61fb16bd0ea66d954d83c1b086`. The runner's own copy, `run/frozen_config.json`, carries the same hash.
 - **Sleeve:** the 11 equities in equal weights, rebalanced monthly, hedged with USO and UNG.
 - **Methods:** six hedge methods across three stress windows (oil crash 2014-06-20 to 2016-02-11; COVID 2020-02-19 to 2020-06-30; Ukraine 2022-02-24 to 2022-12-30).
 - **Trading:** decisions on Fridays, filled at the next close, with 5 bp per change in h.
 - **Intervals:** paired stationary bootstrap with mean block 20, 5,000 resamples and seed 8803.
-- **Command:** `python -m stat_core stress --returns <returns_step3.csv> --output <run folder>`. Runtime 1,137 s. No LLM was used.
+- **Command:** `python -m stat_core stress --returns data/processed/hedging_engine/returns.csv --output <run folder>`. Runtime 1,137 s. No LLM was used.
 
 ## Files
 

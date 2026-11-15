@@ -1,4 +1,4 @@
-# Step 3 build notes — 2026-11-07
+# Hedging-engine build notes — 2026-11-07
 
 Implemented the first offline statistical portfolio framework in `stat_core/`.
 It accepts timestamped return histories, current holdings and approved views,
@@ -27,7 +27,7 @@ Next: agree input fields/units, supply approved point-in-time data, validate
 provisional trust and flag rules on training data, then run the historical
 statistical tests. Additional economic views, Markov regimes, event/drift policies,
 LLM explanation, PM integration and a full share/financing ledger remain separate
-integration work. See `README_STEP3.md` for the exact scope and assumptions.
+integration work. The original build README (kept outside this repo) has the exact scope and assumptions.
 
 Existing report, workflow and handoff files were preserved. This session record
 is inside the project; the external study log was not changed.

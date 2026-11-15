@@ -1,4 +1,4 @@
-# Provisional Step 3 input and output contract, version 0.1
+# Provisional hedging-engine input and output contract, version 0.1
 
 This is an integration proposal for the team, not a revision of the approved
 workflow document. All examples are illustrative and all trading is simulated.

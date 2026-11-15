@@ -23,12 +23,12 @@ Entries are not edited after the fact. If something changes, add a new entry tha
 
 | # | Date | Type | Title | Report |
 |---|---|---|---|---|
-| 1 | 2026-10-15 | DECISION | Scope: two sleeves, Steps 1–3, simulated only | Intro |
+| 1 | 2026-10-15 | DECISION | Scope: two sleeves, research through portfolio construction, simulated only | Intro |
 | 2 | 2026-11-06 | DECISION | LLMs give views and flags; formulas set weights | Method, Governance |
 | 3 | 2026-11-06 | DECISION | Research question centred on hedge ratios, not LLM views alone | Intro |
 | 4 | 2026-11-06 | DECISION | LLM tests only after every model's training cutoff | Method, Limitations |
 | 5 | 2026-11-06 | BUILD | Instrument directory (23 instruments) | Data |
-| 6 | 2026-11-07 | BUILD | Step 3 statistical core on synthetic data, 46 tests | Method |
+| 6 | 2026-11-07 | BUILD | Hedging engine statistical core on synthetic data, 46 tests | Method |
 | 7 | 2026-11-07 | FINDING | Simple energy hedge is unstable out of sample | Intro, Results |
 | 8 | 2026-11-07 | FINDING | Live news run: 65 records → 15 leads; syndication counted once | Method, Results |
 | 9 | 2026-11-07 | DECISION | Hedge-ratio convention: h is notional per unit of equity capital | Method |
@@ -37,32 +37,33 @@ Entries are not edited after the fact. If something changes, add a new entry tha
 | 12 | 2026-11-14 | DECISION | One shared universe, dated raw snapshots, `available_at` on every row | Data, Method |
 | 13 | 2026-11-14 | DECISION | Conservative release-time rule for EIA weekly reports | Data, Method |
 | 14 | 2026-11-14 | FINDING | EIA stopped publishing the NYMEX futures curve on 2024-04-05 | Data, Limitations |
-| 15 | 2026-11-14 | FINDING | Step 3 sample starts 2011-06-27, not 2010-01-04 | Data, Method |
+| 15 | 2026-11-14 | FINDING | Hedging-engine sample starts 2011-06-27, not 2010-01-04 | Data, Method |
 | 16 | 2026-11-14 | FINDING | Data quality: bad prints, real crash moves, spin-offs | Data, Limitations |
-| 17 | 2026-11-14 | TEST | `stat_core` accepts the real Step 3 return file | Method |
+| 17 | 2026-11-14 | TEST | `stat_core` accepts the real hedging-engine return file | Method |
 | 18 | 2026-11-14 | TEST | Fresh clone of the pushed data matches every recorded hash | Data |
 | 19 | 2026-11-14 | DECISION | Historical stress test held until the config is frozen | Evaluation |
 | 20 | 2026-11-14 | ISSUE | Open items after the data snapshot | — |
-| 21 | 2026-11-14 | FINDING | The research layer's views can't enter Step 3 yet: three view formats | Method, Limitations |
-| 22 | 2026-11-14 | FINDING | Where the Step 3 build differs from the workflow report | Method, Limitations |
+| 21 | 2026-11-14 | FINDING | The research layer's views can't enter the hedging engine yet: three view formats | Method, Limitations |
+| 22 | 2026-11-14 | FINDING | Where the hedging-engine build differs from the workflow report | Method, Limitations |
 | 23 | 2026-11-14 | ISSUE | Status review against the architecture | Intro, Limitations |
 | 24 | 2026-11-14 | DECISION | Froze the hedge stress-test settings before running it | Method, Evaluation |
 | 25 | 2026-11-14 | TEST | Historical hedge stress test run on the frozen config | Method, Results |
 | 26 | 2026-11-14 | FINDING | Hedging works, but no dynamic method beat the static hedge | Results, Evaluation |
 | 27 | 2026-11-14 | FINDING | COVID broke the hedge; rolling regressions did significantly worse | Results, Limitations |
 | 28 | 2026-11-14 | FINDING | Lead to test: EWMA had the shallowest drawdowns | Results, Limitations |
-| 29 | 2026-11-14 | BUILD | Step 3 engine and stress-test results moved into this repo | Method |
+| 29 | 2026-11-14 | BUILD | Hedging engine and stress-test results moved into this repo | Method |
 | 30 | 2026-11-14 | ISSUE | Exposed API keys removed from `.env.example`; the owner must revoke them | Governance |
+| 31 | 2026-11-15 | DECISION | Renamed the engine "the hedging engine" across the repo | Method |
 
 ---
 
 ## Entries
 
-### 1 · 2026-10-15 · DECISION · Scope: two sleeves, Steps 1–3, simulated only
+### 1 · 2026-10-15 · DECISION · Scope: two sleeves, research through portfolio construction, simulated only
 - **What:** Asset Management track, "AI-Assisted Energy Investment Research and Portfolio Rebalancing". There are two sleeves:
   - energy equities (integrated majors, exploration and production, services);
   - commodity-linked ETFs (USO for oil, UNG for gas).
-  - Steps 1–3 are in scope: research and data, ideas and signals, portfolio construction. Steps 4–5 (risk checks, PM approval) are safeguards.
+  - The first three workflow stages are in scope: research and data, ideas and signals, portfolio construction and hedging. Risk checks and PM approval are safeguards.
   - Every trade is simulated.
 - **Why / thinking:** the equity sleeve and the commodity sleeve share oil and gas exposure. That lets us ask whether one can hedge the other, rather than assuming a stable relationship.
 - **Evidence:** `ai_for_finance_proposal.pdf` (team proposal); midpoint report §1.
@@ -103,7 +104,7 @@ Entries are not edited after the fact. If something changes, add a new entry tha
 - **Evidence:** `data/raw/commodity_instrument_directory.csv` and `.json`, commit 6de8727.
 - **Report:** Data.
 
-### 6 · 2026-11-07 · BUILD · Step 3 statistical core on synthetic data, 46 tests
+### 6 · 2026-11-07 · BUILD · Hedging engine statistical core on synthetic data, 46 tests
 - **What:** the `stat_core` package (kept locally in `FInal Project/stat_core`, not yet in this repo). It contains:
   - Ledoit-Wolf covariance;
   - Student-t GJR-GARCH with a hand-written DCC;
@@ -114,7 +115,7 @@ Entries are not edited after the fact. If something changes, add a new entry tha
   - a stress runner with paired stationary-bootstrap intervals.
   - All 46 tests passed, including that future data never changes a hedge ratio or weight.
 - **Why / thinking:** the statistical baseline is what the AI has to beat, so it was built first, and on synthetic data so no historical result could be seen before the parameters were frozen.
-- **Evidence:** `FInal Project/docs/Step3_Build_Notes.md`, `README_STEP3.md`; midpoint §8.
+- **Evidence:** the original build notes and build README in the owner's local project folder (the notes are copied here as `docs/hedging_engine_build_notes.md`); midpoint §8.
 - **Report:** Method.
 
 ### 7 · 2026-11-07 · FINDING · Simple energy hedge is unstable out of sample
@@ -164,7 +165,7 @@ Entries are not edited after the fact. If something changes, add a new entry tha
 
 ### 12 · 2026-11-14 · DECISION · One shared universe, dated raw snapshots, `available_at` on every row
 - **What:**
-  - **Universe:** one pull covers the union of the Step 3 universe and the team's metals, agriculture and ETF tickers, plus SPY, XLE, the USL and UNL curve proxies and five front-month futures. That is 36 Yahoo tickers from 2006.
+  - **Universe:** one pull covers the union of the hedging-engine universe and the team's metals, agriculture and ETF tickers, plus SPY, XLE, the USL and UNL curve proxies and five front-month futures. That is 36 Yahoo tickers from 2006.
   - **Raw files** are saved unchanged in `data/raw/<source>/<date>/` and never overwritten.
   - **Processed files** are rebuilt from raw by a script.
   - **Timing:** every time series carries `available_at`, the UTC moment it became public.
@@ -196,13 +197,13 @@ Entries are not edited after the fact. If something changes, add a new entry tha
 - **Evidence:** `data/processed/_build_manifest.json` (`stale_series_over_30d`); `data/processed/eia/prices_daily.csv`.
 - **Report:** Data, Limitations.
 
-### 15 · 2026-11-14 · FINDING · Step 3 sample starts 2011-06-27, not 2010-01-04
+### 15 · 2026-11-14 · FINDING · Hedging-engine sample starts 2011-06-27, not 2010-01-04
 - **What:**
   - MPC's history starts 2011-06-24, a week before its spin-off from Marathon Oil.
-  - `stat_core` requires a common, gap-free history, so the Step 3 return file starts at the first common return, 2011-06-27.
+  - `stat_core` requires a common, gap-free history, so the hedging-engine return file starts at the first common return, 2011-06-27.
   - The file has 3,870 rows to 2026-11-13.
 - **Why / thinking:** the config's `sample_start` of 2010-01-04 can't be met with MPC in the universe. It still doesn't hurt the stress test. The oil-crash window (from 2014-06-20) has 750 earlier rows; the static hedge needs 504, and the runner needs 514.
-- **Evidence:** `data/processed/step3/returns_step3.csv`; `data/processed/market/instrument_coverage.csv`.
+- **Evidence:** `data/processed/hedging_engine/returns.csv`; `data/processed/market/instrument_coverage.csv`.
 - **Report:** Data, Method.
 
 ### 16 · 2026-11-14 · FINDING · Data quality: bad prints, real crash moves, spin-offs
@@ -217,13 +218,13 @@ Entries are not edited after the fact. If something changes, add a new entry tha
   - Same-day market context (SPY's return, and how many tickers moved more than 10%) separates news from bad data.
   - Masking leaves gaps instead of inventing prices.
 - **Evidence:**
-  - `data/processed/market/jump_log.csv` (20 moves still `unreviewed`, none in the Step 3 universe);
+  - `data/processed/market/jump_log.csv` (20 moves still `unreviewed`, none in the hedging-engine universe);
   - `config/data_sources.yaml` (`known_jumps`, `bad_prints`, `actions_to_check`).
 - **Report:** Data, Limitations.
 
-### 17 · 2026-11-14 · TEST · `stat_core` accepts the real Step 3 return file
+### 17 · 2026-11-14 · TEST · `stat_core` accepts the real hedging-engine return file
 - **What:** with real data:
-  - `read_returns` loaded `returns_step3.csv` with 13 columns in config order;
+  - `read_returns` loaded `data/processed/hedging_engine/returns.csv` with 13 columns in config order;
   - `history_asof` worked before the oil-crash window;
   - `adjusted_prices_to_returns`, run on the processed adjusted prices, reproduced the file to within 1e-9 (CSV rounding), and its only flagged jump was the explained OXY move.
   - Rows before / inside each window: oil crash 750 / 415; COVID 2,175 / 93; Ukraine 2022 2,684 / 215.
@@ -254,10 +255,10 @@ Entries are not edited after the fact. If something changes, add a new entry tha
 - Choose the term-structure proxy for after 2024-04-05 (entry 14).
 - Review the 20 `unreviewed` moves and confirm CTVA's 2026-10-01 factor (entry 16).
 - `.env.example` in this repo appears to hold real FRED and EIA keys. The owner should revoke them, issue new ones, and keep keys only in `.env`, which git ignores.
-- Agree and freeze the Step 3 parameters, then run the stress test (entry 19).
+- Agree and freeze the hedging-engine parameters, then run the stress test (entry 19).
 - The project deadline isn't recorded anywhere yet.
 
-### 21 · 2026-11-14 · FINDING · The research layer's views can't enter Step 3 yet: three view formats
+### 21 · 2026-11-14 · FINDING · The research layer's views can't enter the hedging engine yet: three view formats
 - **What:** three different view formats exist:
   - the workflow report's Table 1;
   - the output of `src/research/views.py`;
@@ -275,7 +276,7 @@ Entries are not edited after the fact. If something changes, add a new entry tha
 - **Evidence:** `src/research/views.py`, `config/view_mapping.yaml`; `FInal Project/stat_core/interfaces.py`, `engine.py` line 50, `tests/test_interfaces.py`; workflow report Table 1.
 - **Report:** Method (interfaces), Limitations.
 
-### 22 · 2026-11-14 · FINDING · Where the Step 3 build differs from the workflow report
+### 22 · 2026-11-14 · FINDING · Where the hedging-engine build differs from the workflow report
 - **Hedge design.**
   - Report §5 (3d) regresses each stock on the market and the commodity, then adds up the weighted commodity betas.
   - The build follows the handoff instead: one portfolio-level minimum-variance ratio per ETF.
@@ -283,7 +284,7 @@ Entries are not edited after the fact. If something changes, add a new entry tha
 - **Fills.** The report's Step 5 fills orders at the next open, but the build fills hedges at the next close. Adjusted open prices now exist (`data/processed/market/prices_adj_open.csv`), so next-open fills are possible.
 - **Rebalancing.** The report trades only when a weight drifts past a threshold or h leaves its band, plus event triggers. The engine instead proposes a portfolio at every decision date; drift thresholds and event triggers aren't implemented.
 - **Roll cost.** The report says to include roll cost in every hedge return. Using ETF returns already does that, so adding it again would count it twice. The wording should say so.
-- **Regime-flag calibration.** The handoff picks the flag direction and size on 2010–2013 data only. The Step 3 return file starts 2011-06-27 because of MPC, so that window shrinks to about 2.5 years unless the calibration uses a basket without MPC.
+- **Regime-flag calibration.** The handoff picks the flag direction and size on 2010–2013 data only. The hedging-engine return file starts 2011-06-27 because of MPC, so that window shrinks to about 2.5 years unless the calibration uses a basket without MPC.
 - **Evidence:** workflow report §§5–6; `stat_core/hedges.py`, `backtest.py`, `engine.py`; handoff §5.5.
 - **Report:** Method, Limitations.
 
@@ -291,7 +292,7 @@ Entries are not edited after the fact. If something changes, add a new entry tha
 - **Built and tested:**
   - **Data:** the point-in-time data store (entries 11–18).
   - **Research:** the GDELT news pipeline and a single crude-oil Gemini agent with self-audit (entry 8); the audit log.
-  - **Step 3 statistical core**, all on synthetic data: trust scores, Ledoit-Wolf and GJR-DCC risk, Black-Litterman, the six hedge methods, the constrained optimizer, the IPS checks and the stress runner. The tests were re-run today: 46 passed.
+  - **Hedging engine statistical core**, all on synthetic data: trust scores, Ledoit-Wolf and GJR-DCC risk, Black-Litterman, the six hedge methods, the constrained optimizer, the IPS checks and the stress runner. The tests were re-run today: 46 passed.
 - **Partly built:**
   - **Specialists:** the crude specialist reads GDELT metadata only, makes one call per batch rather than N samples, and isn't triggered by events.
   - **Statistical views:** only momentum. The inventory, storage, curve and crack-spread data now exist, but the views aren't built.
@@ -300,7 +301,7 @@ Entries are not edited after the fact. If something changes, add a new entry tha
   - **EDGAR:** the index puller keeps the 8 latest filings per ticker, by filing date, not acceptance time.
 - **Not started:**
   - **Step 1–2 agents:** the gas and equity specialists; the synthesis agent (the large model); an independent critic; the analyst evidence gate (`verify.py`).
-  - **Step 3 extras:** the explainer LLM.
+  - **Hedging-engine extras:** the explainer LLM.
   - **Steps 4–5:** the PM gate and the simulated order handoff.
   - **Backtesting:** a multi-period backtest that runs the full engine every week.
   - **Evaluation extras:** process metrics, the recall test, seeds and ablations.
@@ -312,13 +313,13 @@ Entries are not edited after the fact. If something changes, add a new entry tha
   - Without historical news, LLM views can't be tested against returns.
   - The deadline isn't recorded.
 - **Done since entry 20:** the data branch was merged in PR #1 (merge commit eaa7900), and the branch was deleted.
-- **Evidence:** this repo's README status table; `FInal Project/README_STEP3.md`; the code reviewed on 2026-11-14.
+- **Evidence:** this repo's README status table; the original build README in the owner's local folder; the code reviewed on 2026-11-14.
 - **Report:** Intro (progress), Limitations.
 
 ### 24 · 2026-11-14 · DECISION · Froze the hedge stress-test settings before running it
-- **What:** the Step 3 config was frozen at 2026-11-14 18:48:37 UTC, before any historical hedge result was computed.
+- **What:** the hedging-engine config was frozen at 2026-11-14 18:48:37 UTC, before any historical hedge result was computed.
   - **Config SHA-256:** `1b65d95cda502245db53ddb4abea9ede31d3ac61fb16bd0ea66d954d83c1b086`.
-  - **Data SHA-256:** `76eea7862b4985f479cbf7f8dc84842805b06207534be7bf41ea32f9a5419600`. This is `data/processed/step3/returns_step3.csv`, built from the 2026-11-14 raw snapshots.
+  - **Data SHA-256:** `76eea7862b4985f479cbf7f8dc84842805b06207534be7bf41ea32f9a5419600`. This is `data/processed/hedging_engine/returns.csv`, built from the 2026-11-14 raw snapshots.
   - **Settings the test uses:** the three stress windows; a 504-day static window; 126- and 252-day rolling windows; EWMA λ = 0.94; GJR-DCC with a 126-day minimum history; 5 bp cost on each change in hedge ratio; and a stationary bootstrap with mean block 20, 5,000 resamples and seed 8803.
   - **Universe:** the 11 equities plus USO and UNG.
 - **Why / thinking:**
@@ -330,7 +331,7 @@ Entries are not edited after the fact. If something changes, add a new entry tha
 
 ### 25 · 2026-11-14 · TEST · Historical hedge stress test run on the frozen config
 - **What was run:**
-  - **Data:** `returns_step3.csv`, 3,870 days from 2011-06-27 to 2026-11-13.
+  - **Data:** `data/processed/hedging_engine/returns.csv`, 3,870 days from 2011-06-27 to 2026-11-13.
   - **Sleeve:** the 11 equities in equal weights, rebalanced monthly.
   - **Methods and windows:** six hedge methods across the three stress windows.
   - **Trading:** decisions every Friday, filled at the next close, with a 5 bp cost on each change.
@@ -340,7 +341,7 @@ Entries are not edited after the fact. If something changes, add a new entry tha
   - Its own `frozen_config.json` has the same hash as the freeze record, `1b65d95c…` (entry 24).
   - No LLM was used.
 - **Evidence:**
-  - Command, run from `FInal Project/`: `.venv/Scripts/python.exe -m stat_core stress --returns team_repo/data/processed/step3/returns_step3.csv --output outputs/stress_historical_2026-11-14`.
+  - Command, run from `FInal Project/`: `.venv/Scripts/python.exe -m stat_core stress --returns team_repo/data/processed/hedging_engine/returns.csv --output outputs/stress_historical_2026-11-14`.
   - Outputs: 57 files in that folder (hedge paths, daily returns, results, assumptions); `outputs/tables/hedge_stress_results.csv`; and the figures `outputs/figures/stress_hedge_ratios.png` and `stress_cumulative.png`, made by `_work/make_stress_figures.py`.
 - **Report:** Method, Results.
 
@@ -370,7 +371,7 @@ Entries are not edited after the fact. If something changes, add a new entry tha
   - In windows like these, resizing the hedge, by statistics or by AI flags, has almost nothing to gain on average. A flag can help only by changing the hedge at the right moments inside a break (entry 27).
   - These windows sit before every model's training cutoff. The test after the cutoff will show little unless it contains a stress episode, and the write-up should say so in advance.
   - The evaluation plan builds the AI arm on top of the dynamic hedge, which treats dynamic h as the stronger benchmark. In these windows it is not, so the AI arm should also be compared with the static hedge.
-- **Evidence:** `FInal Project/outputs/tables/hedge_stress_results.csv`; the ceiling and correlations were computed from `returns_step3.csv` on 2026-11-14; section 9 of the Step 3 concepts packet.
+- **Evidence:** `FInal Project/outputs/tables/hedge_stress_results.csv`; the ceiling and correlations were computed from `data/processed/hedging_engine/returns.csv` on 2026-11-14; section 9 of the concepts packet.
 - **Report:** Results, Evaluation.
 
 ### 27 · 2026-11-14 · FINDING · COVID broke the hedge; rolling regressions did significantly worse
@@ -402,21 +403,21 @@ Entries are not edited after the fact. If something changes, add a new entry tha
 - **Evidence:** `FInal Project/outputs/tables/hedge_stress_results.csv`; the `*_returns.csv` files in the run folder.
 - **Report:** Results (as a lead), Limitations.
 
-### 29 · 2026-11-14 · BUILD · Step 3 engine and stress-test results moved into this repo
+### 29 · 2026-11-14 · BUILD · Hedging engine and stress-test results moved into this repo
 - **What was added:**
   - `stat_core/`: 20 files, byte-identical to the local copy, plus a new README with repo paths.
   - `tests/`: the 46 tests. One line in `conftest.py` now creates `outputs/` before using it for scratch files, because that folder is git-ignored and missing from a fresh clone.
-  - `pytest.ini`, plus `docs/step3_interface.md` and `docs/step3_build_notes.md`.
+  - `pytest.ini`, plus `docs/hedging_engine_interface.md` and `docs/hedging_engine_build_notes.md`.
   - `results/stress_test_2026-11-14/`: the freeze record, the results table, the 57-file run folder, both figures, `make_figures.py` and a README.
 - **Supporting changes:**
   - `requirements.txt` gains `arch` and `PyPortfolioOpt`.
   - `outputs/` is now git-ignored.
   - `results/` is kept byte-exact.
-  - The repo README notes that Step 3's optimizer, IPS checks and backtest already exist.
+  - The repo README notes that the hedging engine's optimizer, IPS checks and backtest already exist.
 - **Why / thinking:**
   - The README planned a separate optimizer, risk checks and backtest, so keeping the engine outside the repo risked duplicate work (entry 23).
   - The evidence for entries 24–28 was only on one laptop, so nobody else could check it.
-  - The Step 3 input file already lives in this repo, so the stress test now runs from one place: `python -m stat_core stress --returns data/processed/step3/returns_step3.csv`.
+  - The engine's input file already lives in this repo, so the stress test now runs from one place: `python -m stat_core stress --returns data/processed/hedging_engine/returns.csv`.
 - **Checks:**
   - All 46 tests pass from the repo root (`python -m pytest -q`).
   - `make_figures.py` rebuilds both figures from `run/`.
@@ -442,3 +443,24 @@ Entries are not edited after the fact. If something changes, add a new entry tha
   - The person who owns the keys should revoke both (at fred.stlouisfed.org and eia.gov/opendata) and issue new ones.
   - New keys go only in `.env`, which is git-ignored.
 - **Report:** Governance.
+
+### 31 · 2026-11-15 · DECISION · Renamed the engine "the hedging engine" across the repo
+- **What:** at the owner's request, the repo no longer names the engine after the workflow report's step number. The prose, the three paths and the config key now say "hedging engine":
+
+  | Before | Now |
+  |---|---|
+  | `data/processed/step3/returns_step3.csv` | `data/processed/hedging_engine/returns.csv` |
+  | `docs/step3_interface.md` | `docs/hedging_engine_interface.md` |
+  | `docs/step3_build_notes.md` | `docs/hedging_engine_build_notes.md` |
+  | `step3_universe` in `config/data_sources.yaml` | `hedging_engine_universe` |
+
+  - Earlier entries in this log were updated to the new names and paths.
+  - The Python package keeps its name, `stat_core`, so imports and commands are unchanged.
+- **Checks:**
+  - `src/data/build_processed.py` was rerun from the same raw snapshots, and every processed data file came out byte-identical.
+  - All 47 catalog rows keep their row counts and SHA-256 hashes. The return file's hash is still `76eea786…`.
+  - Only paths, the catalog's area label and build times changed.
+- **Not changed:**
+  - `results/stress_test_2026-11-14/frozen_config.json` still records the old path, because frozen records are never edited. Its README explains the rename.
+  - Merge-commit messages and branch names already in git history (for example PR #3's branch `step3/stat-core-into-repo`) can't change without rewriting history.
+- **Report:** Method (naming only; no numbers change).

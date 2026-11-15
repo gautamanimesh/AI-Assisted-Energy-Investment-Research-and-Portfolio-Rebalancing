@@ -1,6 +1,6 @@
-# Step 3: portfolio construction and hedging (`stat_core`)
+# Hedging engine (`stat_core`)
 
-The Step 3 engine. It takes market-return histories, current positions and approved research views, and produces a **proposal for risk and PM review**: equity weights, USO/UNG hedge ratios, trades, estimated costs, residual commodity exposure and a pass/fail result for every rule. It does not call an LLM, approve a trade or connect to a broker.
+The portfolio-construction and hedging engine. It takes market-return histories, current positions and approved research views, and produces a **proposal for risk and PM review**: equity weights, USO/UNG hedge ratios, trades, estimated costs, residual commodity exposure and a pass/fail result for every rule. It does not call an LLM, approve a trade or connect to a broker.
 
 **LLMs give views and flags; formulas set the weights.** An input that tries to supply a portfolio weight is rejected.
 
@@ -16,7 +16,7 @@ From the repo root:
 pip install -r requirements.txt
 python -m pytest -q                                   # 46 tests in tests/
 python -m stat_core demo --output outputs/demo_example
-python -m stat_core stress --returns data/processed/step3/returns_step3.csv --output outputs/stress_<date>
+python -m stat_core stress --returns data/processed/hedging_engine/returns.csv --output outputs/stress_<date>
 ```
 
 **Outputs:** every output directory must be new, and runs never overwrite. `outputs/` is git-ignored. A result worth keeping gets copied into `results/<name>/` with its own README.
@@ -63,7 +63,7 @@ flowchart TD
 | `bl.py` | Black-Litterman posterior, tested against PyPortfolioOpt |
 | `optimizer.py` | CVXPY allocation with name caps, subsector caps, total turnover and residual commodity-beta limits |
 | `ips_checks.py` | Independent checks of the optimizer's result, including hedge bands |
-| `engine.py` | The complete Step 3 proposal function |
+| `engine.py` | The complete proposal function |
 | `views_stat.py`, `regime.py` | 12-1 momentum views; causal volatility and correlation flags |
 | `backtest.py`, `evaluate.py`, `stress.py` | Monthly equal-weight sleeve, next-close hedge simulation, HE/drawdown/costs, paired stationary bootstrap, stress runner |
 | `demo.py`, `__main__.py` | Synthetic data and command-line entry points |
@@ -76,8 +76,8 @@ The tests in `tests/` cover:
 
 ## Input contract
 
-The input formats (returns, portfolio state and the view set) are described in [`docs/step3_interface.md`](../docs/step3_interface.md). In short:
-- **Returns:** a wide CSV of daily simple returns with a timezone-aware `available_at` column. `data/processed/step3/returns_step3.csv` is already in this format.
+The input formats (returns, portfolio state and the view set) are described in [`docs/hedging_engine_interface.md`](../docs/hedging_engine_interface.md). In short:
+- **Returns:** a wide CSV of daily simple returns with a timezone-aware `available_at` column. `data/processed/hedging_engine/returns.csv` is already in this format.
 - **Views:** each view needs a pick vector over the 11 equities, a cumulative excess-return forecast, the spread of repeated answers, one shared horizon, an availability time, evidence IDs with their public times, and a gate result.
 - **LLM views** also need a pinned model ID and a training cutoff earlier than the view.
 
