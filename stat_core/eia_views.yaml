@@ -1,0 +1,77 @@
+# EIA statistical views: the non-LLM views arm for Black-Litterman.
+# PRE-REGISTERED 2026-11-15, before any view built from these rules was compared
+# with realised returns. Revised once the same day, also before any such
+# comparison: include_intercept was added (PROJECT_LOG entry 33). After evaluation
+# starts, any change needs a new PROJECT_LOG entry and produces a new hash
+# (views_eia.spec_hash).
+#
+# Every rule makes at most ONE view: a relative view between two equal-weighted
+# groups of the configured equities (groups are the subsector labels in
+# config.yaml). An expanding-window predictive regression of the group spread's
+# forward return on the signal gives the view's size: slope x (signal - its
+# training mean). Its dispersion (sample_std) is the HAC standard error of the
+# full fitted mean at today's signal. The regression, not this file, picks the
+# sign; expected_sign is documentation only.
+
+horizon_days: 21            # must equal the engine's forecast horizon
+include_intercept: false    # false: leave out the spread's training-sample average return, which is
+                            # not EIA information (it would make each view mostly "what this spread
+                            # did on average since 2011" and overlap the momentum views)
+execution_lag_sessions: 1   # target starts after the next-close fill: sessions t+2 .. t+22
+min_training_weeks: 104     # matured weekly (signal, target) pairs needed before a view is made
+hac_lags: 5                 # Newey-West lags: ceil(21 / 5) for 21-session targets sampled weekly
+seasonal_years: 5           # seasonal norm = mean of the same week in each of the prior 5 years
+max_report_age_days: 14     # weekly report: its period must end within 14 days of the decision
+daily_window_days: 7        # daily series: mean over the 7 calendar days ending at the decision
+daily_min_values: 3         # ... and at least 3 published values in that window
+
+views:
+  eia_crude_inventory:
+    file: weekly_petroleum
+    column: crude_stocks_ex_spr
+    series_id: WCESTUS1
+    transform: weekly_pct_dev_seasonal   # % above (+) or below (-) the 5-year same-week mean
+    unit: percent
+    long: oil_ep
+    short: refiners
+    expected_sign: negative
+    rationale: >-
+      High commercial crude stocks mean a looser oil market and weaker crude prices.
+      Oil producers sell crude; refiners buy it, so producers should lag refiners.
+  eia_gas_storage:
+    file: weekly_gas_storage
+    column: gas_storage_lower48
+    series_id: NW2_EPG0_SWO_R48_BCF
+    transform: weekly_pct_dev_seasonal
+    unit: percent
+    long: gas_ep
+    short: oil_ep
+    expected_sign: negative
+    rationale: >-
+      A storage surplus means weaker Henry Hub prices, which hurt the gas producer
+      more than the oil producers.
+  eia_wti_slope:
+    file: derived_daily
+    column: wti_log_c1_over_c2
+    series_id: RCLC1/RCLC2
+    transform: daily_level            # log(contract 1 / contract 2); positive = backwardation
+    unit: log ratio
+    long: oil_ep
+    short: integrated
+    expected_sign: positive
+    rationale: >-
+      Backwardation signals a tight prompt market. Pure producers carry more oil
+      exposure than the integrated majors. EIA stopped publishing the curve on
+      2024-04-05, so this rule makes no view after that until the team picks a proxy.
+  eia_crack_spread:
+    file: derived_daily
+    column: crack_321_nyh_spot
+    series_id: 3-2-1 NYH spot (RWTC, EER_EPMRU_PF4_Y35NY_DPG, EER_EPD2DXL0_PF4_Y35NY_DPG)
+    transform: daily_dev_seasonal     # USD/bbl above (+) or below (-) the 5-year same-week mean
+    unit: USD/bbl
+    long: refiners
+    short: integrated
+    expected_sign: positive
+    rationale: >-
+      A wide 3-2-1 crack spread is a high refining margin, which matters more to
+      the pure refiners than to the integrated majors.

@@ -22,17 +22,38 @@ def save_json(path, value):
 
 def main():
     parser = argparse.ArgumentParser(description="Offline hedging-engine research and proposal tool")
-    parser.add_argument("command", choices=["demo", "propose", "stress"])
+    parser.add_argument("command", choices=["demo", "propose", "stress", "eia-views"])
     parser.add_argument("--config")
     parser.add_argument("--returns", help="Wide CSV of decimal returns, with available_at timestamps")
     parser.add_argument("--state", help="JSON: decision_at, current_positions and optional engine arguments")
     parser.add_argument("--views", help="Approved ViewSet JSON")
+    parser.add_argument("--eia", default="data/processed/eia", help="eia-views: folder of processed EIA files")
+    parser.add_argument("--eia-rules", help="eia-views: rules file (default stat_core/eia_views.yaml)")
+    parser.add_argument("--decision-at", help="eia-views: one timezone-aware decision time; omit for every Friday close")
     parser.add_argument("--output", help="New output directory (never overwrites)")
     args = parser.parse_args()
     config = load_config(args.config)
     suffix = datetime.now(timezone.utc).strftime("%Y%m%dT%H%M%S%fZ")
     output = Path(args.output or f"outputs/{args.command}_{suffix}")
-    if args.command == "stress":
+    if args.command == "eia-views":
+        if not args.returns:
+            parser.error("eia-views requires --returns")
+        from .views_eia import eia_view_history, eia_view_report, freeze_spec, load_eia, load_spec
+        spec = load_spec(args.eia_rules)
+        returns, eia = read_returns(args.returns), load_eia(args.eia)
+        output.mkdir(parents=True, exist_ok=False)
+        freeze_spec(spec, output / "frozen_eia_views.json")
+        if args.decision_at:
+            view_set, details = eia_view_report(returns, eia, args.decision_at, config, spec)
+            save_json(output / "views.json", asdict(view_set))  # input for: propose --views
+            save_json(output / "details.json", details)
+            print(f"{len(view_set.views)} EIA views at {view_set.available_at}")
+        else:
+            history = eia_view_history(returns, eia, config, spec)
+            with (output / "views_history.csv").open("x", encoding="utf-8", newline="") as target:
+                history.to_csv(target, index=False)
+            print(f"{int((history.status == 'view').sum())} views over {history.decision_at.nunique()} Friday decisions")
+    elif args.command == "stress":
         if not args.returns:
             parser.error("stress requires --returns")
         from .stress import run_stress

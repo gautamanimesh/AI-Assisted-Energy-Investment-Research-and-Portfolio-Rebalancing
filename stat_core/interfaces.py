@@ -26,10 +26,15 @@ class View:
         if not self.view_id or not self.agent_id or not self.assets or set(self.assets) - set(allowed):
             raise ValueError("View has missing identity or unsupported alpha assets")
         coeff = np.array(list(self.assets.values()), dtype=float)
+        long, short = coeff[coeff > 0], coeff[coeff < 0]
         absolute = len(coeff) == 1 and np.allclose(coeff, [1.0])
-        relative = len(coeff) == 2 and np.allclose(sorted(coeff), [-1.0, 1.0])
+        # Relative: one equal-weighted group against another, +1/m on each long name and
+        # -1/n on each short name; a pair is m = n = 1. Equal weights within each side
+        # mean the coefficients carry group membership only, never position sizes.
+        relative = (len(long) and len(short) and len(long) + len(short) == len(coeff)
+                    and np.allclose(long, 1 / len(long)) and np.allclose(short, -1 / len(short)))
         if not (absolute or relative):
-            raise ValueError("P must be an absolute (+1) or relative (+1,-1) view, not weights")
+            raise ValueError("P must be an absolute (+1) view or equal-weighted groups (+1/m vs -1/n), not weights")
         if not isinstance(self.horizon_days, int) or self.horizon_days != horizon:
             raise ValueError("View horizons must match the requested forecast horizon")
         if not all(math.isfinite(x) for x in (self.expected_return, self.sample_std)) or self.sample_std < 0:

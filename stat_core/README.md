@@ -4,9 +4,10 @@ The portfolio-construction and hedging engine. It takes market-return histories,
 
 **LLMs give views and flags; formulas set the weights.** An input that tries to supply a portfolio weight is rejected.
 
-Status on 2026-11-14:
-- 46 tests pass.
+Status on 2026-11-15:
+- 66 tests pass.
 - The historical hedge stress test has been run on a frozen config. Its results are in [`results/stress_test_2026-11-14/`](../results/stress_test_2026-11-14/), and the reasoning is in `docs/PROJECT_LOG.md`, entries 24–28.
+- Statistical views from the EIA data are built and pre-registered (`views_eia.py`, `eia_views.yaml`; log entries 32–35). They haven't been evaluated against returns yet.
 
 ## Run it
 
@@ -14,9 +15,11 @@ From the repo root:
 
 ```bash
 pip install -r requirements.txt
-python -m pytest -q                                   # 46 tests in tests/
+python -m pytest -q                                   # 66 tests in tests/
 python -m stat_core demo --output outputs/demo_example
 python -m stat_core stress --returns data/processed/hedging_engine/returns.csv --output outputs/stress_<date>
+python -m stat_core eia-views --returns data/processed/hedging_engine/returns.csv --decision-at 2026-11-13T21:00:00Z --output outputs/eia_views_<date>
+python -m stat_core eia-views --returns data/processed/hedging_engine/returns.csv --output outputs/eia_views_history_<date>
 ```
 
 **Outputs:** every output directory must be new, and runs never overwrite. `outputs/` is git-ignored. A result worth keeping gets copied into `results/<name>/` with its own README.
@@ -28,6 +31,20 @@ python -m stat_core propose --returns outputs/demo_example/input_returns.csv --s
 ```
 
 **Views:** leave out `--views` to use the reference prior with no views. Pass `--config path/to/config.yaml` to use another agreed configuration.
+
+**EIA views:** `eia-views` with `--decision-at` writes `views.json`, which `propose --views` accepts, plus `details.json`, with one record per rule saying whether a view was made and why not. Without `--decision-at` it writes `views_history.csv` for every Friday close. Either way it first writes `frozen_eia_views.json`, the rules with their SHA-256. The four rules are in `eia_views.yaml`:
+
+| View | Signal (EIA) | Long vs short (equal-weighted groups) |
+|---|---|---|
+| `eia_crude_inventory` | Commercial crude stocks, % vs the 5-year same-week mean | oil E&P vs refiners |
+| `eia_gas_storage` | Lower-48 gas storage, % vs the 5-year same-week mean | gas E&P vs oil E&P |
+| `eia_wti_slope` | log(WTI contract 1 / contract 2); stops 2024-04-05 with the EIA curve | oil E&P vs integrated |
+| `eia_crack_spread` | 3-2-1 NYH crack, USD/bbl vs the same week in the prior 5 years | refiners vs integrated |
+
+- Each rule makes at most one view.
+- The size of a view is slope × (signal − its training mean). The slope comes from an expanding-window regression of the spread's 21-session return after the next-close fill, fitted only on windows that had closed by the decision.
+- `sample_std` is the Newey-West standard error of the fitted mean.
+- A rule makes no view until it has 104 weeks of such pairs, or when its signal is missing or stale.
 
 **Stress test:** the stress command freezes the config **before** calculating anything. It then runs all six hedge methods and writes the hedge histories, `hedge_stress_results.csv` and paired 95% intervals from 5,000 stationary-bootstrap resamples.
 - GJR-DCC refits monthly on an expanding window, so the full run takes about 20 minutes.
@@ -47,7 +64,7 @@ flowchart TD
     E --> H["Constrained optimizer<br/>OUTPUT: equity weights and hedge notionals"]
     G --> H
     H --> I["Independent IPS checks<br/>OUTPUT: pass/fail reasons, trades and costs"]
-    I --> J["OUTPUT: auditable proposal JSON<br/>awaits Step 4 and PM review"]
+    I --> J["OUTPUT: auditable proposal JSON<br/>awaits risk and PM review"]
 ```
 
 ## Modules
@@ -65,26 +82,34 @@ flowchart TD
 | `ips_checks.py` | Independent checks of the optimizer's result, including hedge bands |
 | `engine.py` | The complete proposal function |
 | `views_stat.py`, `regime.py` | 12-1 momentum views; causal volatility and correlation flags |
+| `views_eia.py`, `eia_views.yaml` | Pre-registered EIA views: release-time signals, matured-target regressions, Newey-West dispersion |
 | `backtest.py`, `evaluate.py`, `stress.py` | Monthly equal-weight sleeve, next-close hedge simulation, HE/drawdown/costs, paired stationary bootstrap, stress runner |
 | `demo.py`, `__main__.py` | Synthetic data and command-line entry points |
 
 The tests in `tests/` cover:
-- **No look-ahead:** future data must never change any hedge ratio or weight.
+- **No look-ahead:** future data must never change any hedge ratio or weight. That includes EIA reports whose week has ended but that aren't yet public.
 - **Exact checks:** OLS equals statsmodels; in-sample HE equals R²; Black-Litterman's limits hold and match PyPortfolioOpt.
 - **Integration:** GJR-DCC runs end to end.
 - **Failures and inputs:** infeasible constraints, evidence gates, next-close timing, and data validation.
+- **EIA views:**
+  - release times: Wednesday and Thursday 10:30 ET, the holiday shift, and 17:00 ET daily prices;
+  - seasonal norms;
+  - fits use only matured targets;
+  - Newey-West matches statsmodels;
+  - one history pass equals separate as-of calls.
 
 ## Input contract
 
 The input formats (returns, portfolio state and the view set) are described in [`docs/hedging_engine_interface.md`](../docs/hedging_engine_interface.md). In short:
 - **Returns:** a wide CSV of daily simple returns with a timezone-aware `available_at` column. `data/processed/hedging_engine/returns.csv` is already in this format.
-- **Views:** each view needs a pick vector over the 11 equities, a cumulative excess-return forecast, the spread of repeated answers, one shared horizon, an availability time, evidence IDs with their public times, and a gate result.
+- **Views:** each view needs a pick vector over the 11 equities (one stock at +1, or two equal-weighted groups at +1/m and −1/n), a cumulative excess-return forecast, the spread of repeated answers, one shared horizon, an availability time, evidence IDs with their public times, and a gate result.
 - **LLM views** also need a pinned model ID and a training cutoff earlier than the view.
 
 ## Conventions and limits
 
 - **Universe:** the 11 equities plus USO and UNG, as in `config.yaml`. Other instruments can be configured, but the evidence and factor rules must then agree.
 - **Units:** all forecasts and covariances passed to Black-Litterman are daily. A view forecasts the cumulative excess return over one explicit horizon; the engine divides the mean and its spread by that horizon, and rejects mixed horizons.
+- **τ depends on the units.** In daily units, τ = 0.05 gives the prior very little weight. Black-Litterman put about 99% of the weight on each EIA view and about 92% on each momentum view, against 23–53% and about 5% in annual units (log entry 35). Choose τ on validation data with this in mind.
 - **Reference prior:** without dated market-cap weights the prior uses equal weights, and is labelled a reference prior rather than a market equilibrium.
 - **Trust:** a provisional bounded score built from Brier score and hit rate. New agents start at 1.0, and only outcomes that matured before the decision count.
 - **No views on the hedge ETFs.** Commodity views must reach the portfolio through equity views or an agreed hedge flag.
@@ -104,12 +129,12 @@ The input formats (returns, portfolio state and the view set) are described in [
 
 ## Still to build
 
-- Statistical views from the EIA data (inventories, storage, curve slope, crack spread).
+- A curve proxy so the WTI-slope view continues after 2024-04-05 (team decision).
 - A weekly backtest of the whole engine.
 - Calibrated flag rules and the Markov regime model.
 - Rebalancing on drift or events.
 - The explainer LLM.
-- The PM workflow (Steps 4–5).
+- The PM workflow (risk gate, PM approval, simulated orders).
 - A full share and financing ledger.
 
 The research side must deliver views in the contract above. `docs/PROJECT_LOG.md`, entry 21, lists what `src/research/views.py` would need to change.
