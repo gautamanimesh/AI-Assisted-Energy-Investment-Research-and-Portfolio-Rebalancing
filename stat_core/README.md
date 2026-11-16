@@ -5,7 +5,7 @@ The portfolio-construction and hedging engine. It takes market-return histories,
 **LLMs give views and flags; formulas set the weights.** An input that tries to supply a portfolio weight is rejected.
 
 Status on 2026-11-15:
-- 114 tests pass, including the agents' and their model clients'.
+- 120 tests pass, including the agents' and their model clients'.
 - The historical hedge stress test has been run on a frozen config. Its results are in [`results/stress_test_2026-11-14/`](../results/stress_test_2026-11-14/), and the reasoning is in `docs/PROJECT_LOG.md`, entries 24–28.
 - Statistical views from the EIA data are built and pre-registered (`views_eia.py`, `eia_views.yaml`; log entries 32–35). They haven't been evaluated against returns yet.
 
@@ -15,7 +15,7 @@ From the repo root:
 
 ```bash
 pip install -r requirements.txt
-python -m pytest -q                                   # 114 tests in tests/
+python -m pytest -q                                   # 120 tests in tests/
 python -m stat_core demo --output outputs/demo_example
 python -m stat_core stress --returns data/processed/hedging_engine/returns.csv --output outputs/stress_<date>
 python -m stat_core eia-views --returns data/processed/hedging_engine/returns.csv --decision-at 2026-11-13T21:00:00Z --output outputs/eia_views_<date>

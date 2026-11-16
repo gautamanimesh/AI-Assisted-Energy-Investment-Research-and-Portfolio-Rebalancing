@@ -63,6 +63,7 @@ Entries are not edited after the fact. If something changes, add a new entry tha
 | 38 | 2026-11-15 | DECISION | Agents can use any provider; the model is chosen by training cutoff first | Method, Limitations |
 | 39 | 2026-11-15 | BUILD | Synthesis agent built; it needs a second specialist to matter | Method |
 | 40 | 2026-11-15 | BUILD | Critic agent, final view set and pipeline command; no verdict means no views | Method, Evaluation, Limitations |
+| 41 | 2026-11-16 | BUILD | Natural-gas specialist built; the synthesizer now has two commodities | Method, Data |
 
 ---
 
@@ -789,3 +790,48 @@ Entries are not edited after the fact. If something changes, add a new entry tha
   - the human-in-the-loop arm, where an analyst reviews the critic's output;
   - the specialists-only vs full-pipeline comparison, as an ablation.
 - **Report:** Method, Evaluation (arms), Limitations.
+
+### 41 · 2026-11-16 · BUILD · Natural-gas specialist built; the synthesizer now has two commodities
+- **Built:**
+  - `src/research/gas_specialist.py` and its settings, `config/gas_specialist.yaml`.
+  - `src/research/specialist.py`: what every commodity specialist shares (the answer schema, the checks, aggregation, the run, the command and the packet helpers).
+    - The crude specialist now uses it.
+    - Its prompt hash (`17f22a83…`), its schema and its 2026-11-13 packet are unchanged; the packet was compared with the one built before either refactor.
+  - **Pipeline:** both specialists now run, independently, before the synthesizer. All four agents must be pinned, and the views carry all four model IDs and the latest cutoff.
+- **Gas packet v1** (each item with an ID and its public time):
+  - **Storage:** the latest 8 EIA Weekly Natural Gas Storage Reports, each with Lower-48 working gas and the week's net injection (+) or withdrawal (−). The latest report also gets two seasonal comparisons:
+    - its level against the 5-year same-week mean (the same calculation as the `eia_gas_storage` view);
+    - its net change against the 5-year mean change for that week, which is how traders read the report.
+  - **Prices:** EIA's Henry Hub spot (RNGWHHD) with its 5- and 21-observation changes, plus the gas curve slope while EIA published it (to 2024-04-05).
+  - **Volatility:** UNG over the last 21 sessions.
+  - **Not in the packet:** weather and degree days, LNG export and feedgas flows, production data and news. The packet lists them as missing.
+- **The same rules as crude:**
+  - 8 independent answers, each with a bull and a bear case first;
+  - every citation must be in the packet;
+  - forecasts must stay within ±60% (gas moves more than oil).
+  - The formula view is "gas E&P (EQT) vs oil E&P", via the spread's 252-day beta to UNG. That's the same group view as the `eia_gas_storage` rule, so the LLM and the statistical rule can be compared like for like.
+- **Pre-registration:** the prompt is `gas_specialist_v1`, hash `afb08f0f…`. Both specialists' prompt hashes are now pinned in a test, so editing a prompt fails until it gets a new version and a log entry.
+- **Real data** (no model called):
+  - **The 2026-11-13 gas packet** has 10 items, all public by Friday 16:00 ET.
+    - The latest report is for the week ending 2026-11-06, released Friday at 12:00 ET because of Veterans Day. It shows 3,862 Bcf, an injection of +61 Bcf.
+    - That level is 2.2% above the 5-year same-week mean; the EIA view computes 2.207, the same.
+    - The injection is 27.8 Bcf above the 5-year average for that week.
+    - Henry Hub was $3.00 on 2026-11-11. UNG volatility was 45.4%. There is no gas curve slope after 2024.
+  - **The full pipeline with stand-in models:**
+    - both specialists gave usable forecasts;
+    - synthesis had WTI and Henry Hub in scope, and reported the link `heating_demand`;
+    - the critic passed both views;
+    - the result was two views, "oil producers vs refiners" and "EQT vs oil producers";
+    - the engine returned `ready_for_risk_and_pm_review`.
+- **Tests:** 6 new, and all 120 pass. They cover:
+  - the Thursday 10:30 ET release cut;
+  - both seasonal comparisons, on constructed data;
+  - the net-change comparison needing all 5 prior years;
+  - the packet listing what it lacks and holding no unpublished price;
+  - the formula view via UNG;
+  - no look-ahead through the view;
+  - the pinned prompt hashes;
+  - refusal without a pinned model.
+
+  The pipeline tests now cover both specialists: the link is reported, and when the critic drops WTI, the Henry Hub view remains.
+- **Report:** Method, Data.

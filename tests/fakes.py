@@ -15,8 +15,11 @@ def _rng(prompt, calls):
 
 def prices_daily(start="2015-01-02", end="2026-12-31", seed=1):
     days = pd.bdate_range(start, end)
-    wti = 60 * np.exp(np.cumsum(np.random.default_rng(seed).normal(0, .02, len(days))))
-    return pd.DataFrame({"date": days, "available_at": new_york(days, 17), "wti_spot": wti, "brent_spot": wti * 1.05})
+    rng = np.random.default_rng(seed)
+    wti = 60 * np.exp(np.cumsum(rng.normal(0, .02, len(days))))
+    henry_hub = 3 * np.exp(np.cumsum(rng.normal(0, .04, len(days))))
+    return pd.DataFrame({"date": days, "available_at": new_york(days, 17), "wti_spot": wti, "brent_spot": wti * 1.05,
+                         "henry_hub_spot": henry_hub})
 
 
 class Scripted:

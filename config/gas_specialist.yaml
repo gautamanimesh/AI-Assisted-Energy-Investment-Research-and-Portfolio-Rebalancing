@@ -1,0 +1,32 @@
+# Natural-gas specialist agent (LLM). Design: PROJECT_LOG entries 36 and 41.
+# PRE-REGISTER: freeze this file and the prompt in src/research/gas_specialist.py
+# before any post-cutoff evaluation. Real runs refuse until provider, model_id and
+# model_training_cutoff are filled in. --smoke runs never produce views.
+
+agent_id: gas_specialist
+# Choose the model by its documented TRAINING-DATA cutoff first (PROJECT_LOG entry 38).
+provider: null                 # REQUIRED: gemini or anthropic
+model_id: null                 # REQUIRED: the exact pinned model ID
+model_training_cutoff: null    # REQUIRED: documented training-data cutoff, end of the stated month, with timezone
+
+samples: 8                     # independent calls per decision; no call sees another's answer
+temperature: null              # null = the provider's default sampling (Claude rejects any temperature)
+effort: null                   # Claude only; null = the model's default
+max_tokens: 16000
+horizon_days: 21               # must equal the engine's forecast horizon
+min_valid_samples: 5           # fewer valid answers -> no view
+abstain_share: 0.5             # more than half the valid answers abstain -> no view
+max_abs_expected_pct: 60       # gas moves more than oil; a 21-day forecast beyond +-60% is invalid
+max_drivers: 6                 # each driver cites one evidence ID from the packet
+event_flag_threshold: 0.5      # mean probability above this raises an llm_<event> regime flag
+
+# The formula that turns the gas forecast into an equity view (stat_core/views_llm.py):
+# Q = beta x forecast, beta = OLS beta of the group spread's daily return on UNG.
+view_group: {long: gas_ep, short: oil_ep}     # the same group view as eia_gas_storage
+hedge_proxy: UNG
+beta_window: 252
+
+packet:
+  weekly_reports: 8            # latest Weekly Natural Gas Storage Reports public at the decision
+  daily_window_days: 7         # a daily price older than this at the decision is left out
+  vol_sessions: 21             # UNG realised-volatility window

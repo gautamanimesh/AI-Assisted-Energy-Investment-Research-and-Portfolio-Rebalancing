@@ -31,7 +31,7 @@ commodities:
     group: {long: oil_ep, short: refiners}
     proxy: USO
   henry_hub:
-    specialist: gas_specialist   # not built yet; until it is, henry_hub is out of scope
+    specialist: gas_specialist
     group: {long: gas_ep, short: oil_ep}
     proxy: UNG
 beta_window: 252

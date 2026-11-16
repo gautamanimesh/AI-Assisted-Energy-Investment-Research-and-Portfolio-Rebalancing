@@ -17,8 +17,8 @@ from src.research.synthesizer import load_settings as load_synthesizer_settings
 STAMP = "2026-01-09T21:00:00+00:00"
 EVIDENCE = "EIA:WPSR:2026-01-02"
 PUBLIC = "2026-01-07T15:30:00+00:00"
-PINS = {"crude_specialist": ("crude-001", "2024-01-31T23:59:59Z"), "synthesizer": ("synth-001", "2024-03-31T23:59:59Z"),
-        "critic": ("critic-001", "2024-02-29T23:59:59Z")}
+PINS = {"crude_specialist": ("crude-001", "2024-01-31T23:59:59Z"), "gas_specialist": ("gas-001", "2024-01-31T23:59:59Z"),
+        "synthesizer": ("synth-001", "2024-03-31T23:59:59Z"), "critic": ("critic-001", "2024-02-29T23:59:59Z")}
 
 
 def forecast(stamp=STAMP):
@@ -125,7 +125,7 @@ def test_final_views_follow_the_verdicts_and_fail_closed(returns, settings):
     assert gas.assets == basket(config, {"long": "gas_ep", "short": "oil_ep"})
     assert passed.disagreement == .3 and passed.regime_flags == ["llm_vol_spike"]
     assert passed.model_training_cutoff == utc("2024-03-31T23:59:59Z").isoformat()  # the latest cutoff of the three
-    assert all(name in passed.model_id for name in ("crude-001", "synth-001", "critic-001"))
+    assert all(name in passed.model_id for name in ("crude-001", "gas-001", "synth-001", "critic-001"))
     dropped = unified_view_set(synth, critic_result("drop", "pass"), returns, config, **kwargs)
     assert [v.agent_id for v in dropped.views] == ["synthesis_henry_hub"]
     closed = unified_view_set(synth, critic_result("pass", "pass", status="too_few_valid"), returns, config, **kwargs)
@@ -144,7 +144,8 @@ def pinned_settings():
 
 
 def stand_ins(critic_verdicts=None):
-    return {"crude_specialist": FakeCrude(), "synthesizer": FakeSynthesizer(), "critic": FakeCritic(critic_verdicts)}
+    return {"crude_specialist": FakeCrude(), "gas_specialist": FakeCrude(), "synthesizer": FakeSynthesizer(),
+            "critic": FakeCritic(critic_verdicts)}
 
 
 def test_pipeline_end_to_end_ignores_future_data(returns):
@@ -153,7 +154,9 @@ def test_pipeline_end_to_end_ignores_future_data(returns):
     cutoff = weekly_decisions(returns.index)[-15]
     first = run_pipeline(returns, eia, cutoff, stand_ins(), settings, config)
     assert first["clean_test"] and first["synthesizer"]["result"]["status"] == "ok"
-    assert [v.agent_id for v in first["view_set"].views] == ["synthesis_wti"]  # gas isn't built, so wti only
+    assert first["synthesizer"]["result"]["in_scope"] == ["wti", "henry_hub"]
+    assert [l["mechanism"] for l in first["synthesizer"]["result"]["links"]] == ["heating_demand"]
+    assert [v.agent_id for v in first["view_set"].views] == ["synthesis_wti", "synthesis_henry_hub"]
     altered_returns = returns.copy()
     altered_returns.loc[altered_returns.index > cutoff] = .40
     altered = {}
@@ -165,6 +168,8 @@ def test_pipeline_end_to_end_ignores_future_data(returns):
         altered[name] = frame
     second = run_pipeline(altered_returns, altered, cutoff, stand_ins(), settings, config)
     assert second["view_set"] == first["view_set"]
+    for stage in ("crude_specialist", "gas_specialist"):
+        assert second[stage]["packet"] == first[stage]["packet"] and second[stage]["forecast"] == first[stage]["forecast"]
     for stage in ("synthesizer", "critic"):
         assert second[stage]["result"] == first[stage]["result"]
     current = {name: 0.0 for name in returns}
@@ -185,4 +190,4 @@ def test_pipeline_writes_no_views_unless_the_decision_is_a_clean_test(returns):
     with pytest.raises(ValueError):
         run_pipeline(returns, eia, stamp, stand_ins(), unpinned, config)
     dropped = run_pipeline(returns, eia, stamp, stand_ins({"wti": "drop"}), settings, config)
-    assert dropped["view_set"].views == []
+    assert [v.agent_id for v in dropped["view_set"].views] == ["synthesis_henry_hub"]
