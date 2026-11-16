@@ -19,19 +19,19 @@ see ``llm_clients.py``. Design and reasons: docs/PROJECT_LOG.md, entries 36 and 
 import argparse
 import json
 import math
-from datetime import datetime
-from hashlib import sha256
 from pathlib import Path
 from typing import Literal
 
 import numpy as np
 import pandas as pd
 import yaml
-from pydantic import BaseModel, ValidationError
+from pydantic import BaseModel
 
 from stat_core.timing import history_asof, utc
 from stat_core.views_eia import asof_frame, load_spec, rule_signals
-from .llm_clients import PROVIDERS, make_client
+from .agent_common import (answer_status, clean_test, client_for, json_hash, pinned, require_pinned, sample, screen,
+                           settings_hash, summarize_drivers, text_hash, validate_settings, write_json, write_jsonl)
+from .llm_clients import PROVIDERS
 
 ROOT = Path(__file__).resolve().parents[2]
 SETTINGS = ROOT / "config" / "crude_specialist.yaml"
@@ -83,40 +83,15 @@ Be calibrated. The packet gives USO's typical 21-session move: most forecasts sh
 # ---------------------------------------------------------------- settings
 
 def load_settings(path=None):
-    settings = yaml.safe_load(Path(path or SETTINGS).read_text(encoding="utf-8"))
-    missing = [key for key in REQUIRED if key not in settings]
-    if missing:
-        raise ValueError(f"Crude specialist settings miss {missing}")
-    if not 2 <= settings["min_valid_samples"] <= settings["samples"]:
-        raise ValueError("Need 2 <= min_valid_samples <= samples (a spread needs two answers)")
-    if not 0 <= settings["abstain_share"] < 1 or not 0 < settings["event_flag_threshold"] < 1:
-        raise ValueError("abstain_share and event_flag_threshold must be in [0, 1)")
-    if settings["provider"] is not None and settings["provider"] not in PROVIDERS:
-        raise ValueError(f"provider must be one of {PROVIDERS}, or null until the team chooses")
-    settings.setdefault("temperature", None)  # None = the provider's default sampling
-    settings.setdefault("effort", None)       # Claude only; None = the model's default
-    settings.setdefault("max_tokens", 16000)
-    if settings["temperature"] is not None and settings["temperature"] <= 0:
-        raise ValueError("Temperature must be above zero, or every answer is the same and the spread means nothing")
-    cutoff = settings.get("model_training_cutoff")
-    if isinstance(cutoff, datetime):  # YAML reads ISO times as datetimes
-        settings["model_training_cutoff"] = cutoff.isoformat()
-    if settings.get("model_training_cutoff"):
-        utc(settings["model_training_cutoff"])  # must carry a timezone
+    settings = validate_settings(yaml.safe_load(Path(path or SETTINGS).read_text(encoding="utf-8")), REQUIRED,
+                                 "Crude specialist")
+    if not 0 < settings["event_flag_threshold"] < 1:
+        raise ValueError("event_flag_threshold must be in (0, 1)")
     return settings
 
 
-def settings_hash(settings):
-    return sha256(json.dumps(settings, sort_keys=True, default=str).encode()).hexdigest()
-
-
 def prompt_hash():
-    return sha256((PROMPT_VERSION + "\n" + INSTRUCTIONS).encode()).hexdigest()
-
-
-def pinned(settings):
-    """True only when the provider, the exact model version and its documented cutoff are all recorded."""
-    return all(bool(settings.get(key)) for key in ("provider", "model_id", "model_training_cutoff"))
+    return text_hash(PROMPT_VERSION, INSTRUCTIONS)
 
 
 # ---------------------------------------------------------------- evidence packet
@@ -228,7 +203,7 @@ def render_prompt(packet):
 
 
 def packet_hash(packet):
-    return sha256(json.dumps(packet, sort_keys=True).encode()).hexdigest()
+    return json_hash(packet)
 
 
 # ---------------------------------------------------------------- answers
@@ -278,67 +253,37 @@ def check_answer(answer, packet_ids, settings):
 
 
 def run_samples(client, prompt, n):
-    """N independent calls of the same prompt. Failures are recorded, never retried silently.
-
-    (The provider SDKs themselves retry rate limits and server errors a couple of times.)
-    """
-    samples = []
-    for index in range(n):
-        record = {"index": index, "raw": None, "answer": None, "error": None}
-        try:
-            record["raw"] = client.answer(prompt)
-            record["answer"] = CrudeAnswer.model_validate_json(record["raw"]).model_dump()
-        except ValidationError as error:
-            record["error"] = f"answer does not match the schema ({error.error_count()} problems)"
-        except Exception as error:  # refusals, cut-off replies, provider, network or quota errors
-            record["error"] = f"{type(error).__name__}: {error}"[:500]
-        samples.append(record)
-    return samples
+    """N independent calls of the same prompt (see agent_common.sample)."""
+    return sample(client, prompt, n, CrudeAnswer)
 
 
 def aggregate(samples, packet, settings, model_id=None, model_training_cutoff=None):
     """Drop unusable answers; the mean of the rest is the forecast and their spread its uncertainty."""
     public = {item["id"]: item["available_at"] for item in packet["items"]}
-    valid, rejected = [], []
-    for record in samples:
-        if record["answer"] is None:
-            rejected.append({"index": record["index"], "problems": [record["error"]]})
-            continue
-        answer = CrudeAnswer(**record["answer"])
-        problems = check_answer(answer, public, settings)
-        if problems:
-            rejected.append({"index": record["index"], "problems": problems})
-        else:
-            valid.append(answer)
+    valid, rejected = screen(samples, CrudeAnswer, lambda answer: check_answer(answer, public, settings))
     used = [answer for answer in valid if not answer.abstain]
-    forecast = {"agent_id": settings["agent_id"], "decision_at": packet["decision_at"], "model_id": model_id,
-                "model_training_cutoff": model_training_cutoff, "prompt_version": PROMPT_VERSION,
+    forecast = {"agent_id": settings["agent_id"], "commodity": "wti", "decision_at": packet["decision_at"],
+                "model_id": model_id, "model_training_cutoff": model_training_cutoff, "prompt_version": PROMPT_VERSION,
                 "prompt_sha256": prompt_hash(), "packet_sha256": packet_hash(packet), "n_requested": len(samples),
-                "n_valid": len(valid), "n_abstain": len(valid) - len(used), "rejected": rejected, "status": None,
+                "n_valid": len(valid), "n_abstain": len(valid) - len(used), "rejected": rejected,
+                "status": answer_status(len(valid), len(used), settings),
                 "wti_21d_mean_pct": None, "wti_21d_std_pct": None, "prob_up": None, "share_up": None,
-                "event_probabilities": None, "evidence": {}}
-    if len(valid) < settings["min_valid_samples"]:
-        forecast["status"] = "too_few_valid"
-    elif (len(valid) - len(used)) / len(valid) > settings["abstain_share"]:
-        forecast["status"] = "abstain"
-    elif len(used) < 2:
-        forecast["status"] = "too_few_valid"
-    else:
+                "event_probabilities": None, "evidence": {}, "drivers": []}
+    if forecast["status"] == "ok":
         pct = np.array([answer.expected_pct for answer in used])
         events = [answer.event_probabilities.model_dump() for answer in used]
-        cited = sorted({driver.evidence_id for answer in used for driver in answer.drivers})
-        forecast.update(status="ok", wti_21d_mean_pct=float(pct.mean()), wti_21d_std_pct=float(pct.std(ddof=1)),
+        drivers = summarize_drivers(used, public)
+        forecast.update(wti_21d_mean_pct=float(pct.mean()), wti_21d_std_pct=float(pct.std(ddof=1)),
                         prob_up=float(np.mean([answer.prob_up for answer in used])), share_up=float(np.mean(pct > 0)),
                         event_probabilities={key: float(np.mean([e[key] for e in events])) for key in events[0]},
-                        evidence={evidence_id: public[evidence_id] for evidence_id in cited})
+                        evidence={d["evidence_id"]: d["available_at"] for d in sorted(drivers, key=lambda d: d["evidence_id"])},
+                        drivers=drivers)
     return forecast
 
 
 def run_agent(returns, eia, decision_at, client, settings, smoke=False):
     """Packet -> N answers -> forecast. Real runs need a pinned model; smoke runs only test the plumbing."""
-    if not smoke and not pinned(settings):
-        raise ValueError("Pin model_id and model_training_cutoff in config/crude_specialist.yaml before a real run "
-                         "(use --smoke to test the plumbing; smoke runs never become views)")
+    require_pinned(settings, "crude specialist (config/crude_specialist.yaml)", smoke)
     packet = build_packet(returns, eia, decision_at, settings)
     prompt = render_prompt(packet)
     samples = run_samples(client, prompt, settings["samples"])
@@ -346,18 +291,12 @@ def run_agent(returns, eia, decision_at, client, settings, smoke=False):
                          settings.get("model_training_cutoff"))
     forecast.update(provider=getattr(client, "provider", settings.get("provider")),
                     temperature=settings.get("temperature"), effort=settings.get("effort"))
-    clean = pinned(settings) and utc(decision_at) > utc(settings["model_training_cutoff"])
     # A decision on or before the cutoff can only ever be an upper bound: the model may remember the outcome.
-    forecast.update(smoke=smoke, clean_test=bool(clean and not smoke))
+    forecast.update(smoke=smoke, clean_test=clean_test([settings], decision_at, smoke))
     return packet, prompt, samples, forecast
 
 
 # ---------------------------------------------------------------- command line
-
-def _write_json(path, value):
-    with Path(path).open("x", encoding="utf-8") as target:
-        json.dump(value, target, indent=2, allow_nan=False, default=str)
-
 
 def main():
     parser = argparse.ArgumentParser(description="Crude-oil specialist agent: evidence packet -> N answers -> forecast")
@@ -379,14 +318,14 @@ def main():
     output = Path(args.output)
     output.mkdir(parents=True, exist_ok=False)
     packet = build_packet(returns, eia, args.decision_at, settings)
-    _write_json(output / "packet.json", packet)
+    write_json(output / "packet.json", packet)
     with (output / "prompt.txt").open("x", encoding="utf-8") as target:
         target.write(render_prompt(packet))
     manifest = {"settings": settings, "settings_sha256": settings_hash(settings), "prompt_version": PROMPT_VERSION,
                 "prompt_sha256": prompt_hash(), "packet_sha256": packet_hash(packet), "dry_run": args.dry_run,
                 "smoke": args.smoke}
     if args.dry_run:
-        _write_json(output / "run_manifest.json", manifest)
+        write_json(output / "run_manifest.json", manifest)
         print(f"Packet with {len(packet['items'])} items written; no model was called. Output: {output.resolve()}")
         return
     try:
@@ -398,21 +337,18 @@ def main():
     model = settings.get("model_id") or (args.model if args.smoke else None)
     if not provider or not model:
         parser.error("No provider or model: pin them in the settings, or pass --provider and --model with --smoke")
-    client = make_client(provider, model, CrudeAnswer, temperature=settings["temperature"], effort=settings["effort"],
-                         max_tokens=settings["max_tokens"])
+    client = client_for(settings, CrudeAnswer, provider, model)
     _, _, samples, forecast = run_agent(returns, eia, args.decision_at, client, settings, smoke=args.smoke)
-    with (output / "samples.jsonl").open("x", encoding="utf-8") as target:
-        for record in samples:
-            target.write(json.dumps(record, default=str) + "\n")
-    _write_json(output / "forecast.json", forecast)
+    write_jsonl(output / "samples.jsonl", samples)
+    write_json(output / "forecast.json", forecast)
     if forecast["status"] == "ok" and forecast["clean_test"]:
         from dataclasses import asdict
         from stat_core.views_llm import specialist_view_set
         view_set = specialist_view_set(forecast, returns, load_config(), group=settings["view_group"],
                                        proxy=settings["hedge_proxy"], window=settings["beta_window"],
                                        flag_threshold=settings["event_flag_threshold"], horizon_days=settings["horizon_days"])
-        _write_json(output / "views.json", asdict(view_set))  # input for: python -m stat_core propose --views
-    _write_json(output / "run_manifest.json", manifest)
+        write_json(output / "views.json", asdict(view_set))  # input for: python -m stat_core propose --views
+    write_json(output / "run_manifest.json", manifest)
     print(f"Status {forecast['status']}: {forecast['n_valid']}/{forecast['n_requested']} valid answers; "
           f"clean_test={forecast['clean_test']}. Output: {output.resolve()}")
 

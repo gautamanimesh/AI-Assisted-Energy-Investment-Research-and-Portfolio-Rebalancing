@@ -1,0 +1,37 @@
+# Synthesis agent (LLM). Design: PROJECT_LOG entries 36 and 39.
+# PRE-REGISTER: freeze this file, the mechanism map and the prompt in
+# src/research/synthesizer.py before any post-cutoff evaluation. Real runs refuse until
+# the provider, model_id and model_training_cutoff are filled in. The workflow report
+# puts the synthesizer on the larger model; its cutoff counts for the clean test window too.
+
+agent_id: synthesizer
+provider: null                 # REQUIRED: gemini or anthropic
+model_id: null                 # REQUIRED: the exact pinned model ID
+model_training_cutoff: null    # REQUIRED: documented training-data cutoff, end of the stated month, with timezone
+
+samples: 8                     # independent calls per decision
+temperature: null              # null = the provider's default sampling (Claude rejects any temperature)
+effort: null                   # Claude only; null = the model's default
+max_tokens: 16000
+horizon_days: 21               # must equal the engine's forecast horizon
+min_valid_samples: 5
+abstain_share: 0.5
+max_abs_expected_pct: 40       # a reconciled 21-day forecast beyond +-40% is invalid
+max_links: 4
+link_report_share: 0.5         # a link is reported if at least half the valid answers propose it
+regime_flag_threshold: 0.5     # mean probability above this raises an llm_<regime> flag
+regimes: [supply_shock, demand_shock, vol_spike, regional_gas_decoupling]
+mechanism_map: config/mechanism_map.yaml
+
+# Each commodity's forecast becomes ONE equity group view by formula (stat_core/views_llm.py):
+# Q = beta x forecast, beta = OLS beta of the group spread's daily return on the proxy ETF.
+commodities:
+  wti:
+    specialist: crude_specialist
+    group: {long: oil_ep, short: refiners}
+    proxy: USO
+  henry_hub:
+    specialist: gas_specialist   # not built yet; until it is, henry_hub is out of scope
+    group: {long: gas_ep, short: oil_ep}
+    proxy: UNG
+beta_window: 252

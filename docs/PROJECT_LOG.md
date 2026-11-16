@@ -61,6 +61,7 @@ Entries are not edited after the fact. If something changes, add a new entry tha
 | 36 | 2026-11-15 | DECISION | Agents: specialists plus a synthesizer; debate only as the critic | Method |
 | 37 | 2026-11-15 | BUILD | Crude-oil specialist agent built; no real model run yet | Method |
 | 38 | 2026-11-15 | DECISION | Agents can use any provider; the model is chosen by training cutoff first | Method, Limitations |
+| 39 | 2026-11-15 | BUILD | Synthesis agent built; it needs a second specialist to matter | Method |
 
 ---
 
@@ -669,3 +670,53 @@ Entries are not edited after the fact. If something changes, add a new entry tha
   - both providers feeding the same checks.
 - **Also:** `google-genai` 3.3.0 and `anthropic` 2.8.0 are now installed in the local venv. Both were already listed in `requirements.txt`.
 - **Report:** Method (model choice and the clean window), Limitations.
+
+### 39 · 2026-11-15 · BUILD · Synthesis agent built; it needs a second specialist to matter
+- **Built:**
+  - `src/research/synthesizer.py`, with its settings in `config/synthesizer.yaml` and the mechanism map in `config/mechanism_map.yaml`.
+  - The shared agent machinery moved into `src/research/agent_common.py`: settings checks, pinning, independent sampling, the answer-status rule and the evidence summaries. The crude specialist now uses it, and its prompt hash is unchanged (`17f22a83…`).
+- **How it works:**
+  - **Input.** Each usable specialist forecast (mean, spread, probability up, event probabilities) plus a summary of the evidence it cited: the IDs with their public times, how many answers cited each one and in which direction, and example claims. The mechanism map is included too.
+    - A commodity is in scope only if its specialist gave a usable forecast.
+    - With nothing in scope, the model isn't called.
+  - **Answers.** 8 independent answers. Each writes its reconciliation and links before any number, then gives:
+    - a forecast and a probability up for each in-scope commodity;
+    - a conflict score from 0 to 1;
+    - the probabilities of four regimes: supply shock, demand shock, volatility spike and regional gas decoupling.
+  - **Code checks.**
+    - Exactly the in-scope commodities, each once, with sane numbers.
+    - Every link must:
+      - name a mechanism in the map that acts within 21 days;
+      - point at an in-scope commodity;
+      - have the direction the map implies (effect = the map's sign × the move in the source);
+      - cite evidence the synthesizer was given.
+  - **Aggregation.**
+    - The mean of the valid answers is the reconciled forecast.
+    - Its uncertainty is sqrt(sd_specialist² + sd_synthesizer²).
+    - The mean conflict score becomes the view set's disagreement.
+    - A link is reported if at least half the answers propose it.
+- **Mechanism map v1:**
+
+  | Mechanism | From → to | Sign | Within 21 days? |
+  |---|---|---|---|
+  | `heating_demand` | Henry Hub → WTI | + | yes |
+  | `crack_spread_runs` | refined products → WTI | + | yes |
+  | `lng_arbitrage` | global gas → Henry Hub | + | yes |
+  | `associated_gas` | WTI → Henry Hub | − | no (6–9 months), so excluded |
+  | `refinery_fuel` | Henry Hub → refiner margins | − | not a commodity in scope, so it can't change a forecast |
+
+- **Why / thinking:**
+  - **Combined uncertainty.** The synthesizer sees only the specialists' summaries. If it simply copied a specialist's mean, its own spread would be near zero, and the view would look far more certain than the evidence behind it. Adding the variances keeps both sources of uncertainty.
+  - **One horizon.** The workflow's "split horizons" job doesn't fit the engine's single-horizon rule (entry 22). So the synthesizer restates everything at 21 days, and the map says which effects are too slow.
+  - **No views from thin air.** Only commodities with a specialist forecast can be forecast. The synthesizer can't invent a gas view from crude evidence alone.
+  - **Direction check.** Code, not the model, decides whether a link contradicts the map's sign.
+  - **Limited for now.** Until the gas specialist exists, only WTI is in scope, and the link job has nothing to link.
+- **Tests:** 15 new. They cover:
+  - which specialists are in scope;
+  - 11 kinds of rule-breaking answer;
+  - the combined-uncertainty arithmetic;
+  - the link-reporting share;
+  - no model call when nothing is in scope;
+  - the pinning requirement;
+  - field order.
+- **Report:** Method.
