@@ -14,9 +14,9 @@ Current focus: the **energy** sleeves (stocks XOM, CVX, COP, OXY, EOG, SLB, HAL 
 | Views (events -> per-asset views) | Built, tested on simulated inputs | All views leave with `verified=False` |
 | Audit log | Built | One JSON line per run |
 | EIA and EDGAR | Pull code written | Not used in any result yet |
-| Hedging engine (`stat_core/`) | Built, 75 tests (with the agent); hedge stress test run on real data | Optimizer, IPS checks, hedge models, Black-Litterman. Results in `results/stress_test_2026-11-14/` |
+| Hedging engine (`stat_core/`) | Built, 84 tests (with the agent); hedge stress test run on real data | Optimizer, IPS checks, hedge models, Black-Litterman. Results in `results/stress_test_2026-11-14/` |
 | Statistical views (momentum, EIA) | Built, pre-registered; not yet evaluated | Four EIA rules in `stat_core/eia_views.yaml`: crude stocks, gas storage, WTI curve slope, crack spread. Command `python -m stat_core eia-views` |
-| Crude-oil specialist agent (LLM) | Built, tested offline; no real model run yet | `src/research/crude_specialist.py`: 8 independent Gemini answers on a dated EIA evidence packet; a formula (`stat_core/views_llm.py`) turns the oil forecast into a group view. Needs a pinned model, its cutoff and `GEMINI_API_KEY` |
+| Crude-oil specialist agent (LLM) | Built, tested offline; no real model run yet | `src/research/crude_specialist.py`: 8 independent answers on a dated EIA evidence packet, from Gemini or Claude (`src/research/llm_clients.py`); a formula (`stat_core/views_llm.py`) turns the oil forecast into a group view. Needs the provider, a pinned model, its training cutoff and that provider's key |
 | Gas specialist, synthesizer, critic | Planned | Design in `docs/PROJECT_LOG.md`, entry 36 |
 | Verify, PM gate, weekly full-engine backtest | Planned | See "To add" below |
 
@@ -31,7 +31,7 @@ Current focus: the **energy** sleeves (stocks XOM, CVX, COP, OXY, EOG, SLB, HAL 
 | `data/DATA_INDEX.md` | **Start here for data.** What each file holds, when values became public, known issues |
 | `docs/PROJECT_LOG.md` | Dated log of decisions, findings and tests, with the reasoning; the source for the final report |
 | `stat_core/` | Hedging engine: risk models, hedge ratios, Black-Litterman, optimizer, IPS checks, stress test. See `stat_core/README.md` |
-| `tests/` | 75 pytest checks for `stat_core` and the crude agent, including that future data never changes a hedge ratio, weight or view |
+| `tests/` | 84 pytest checks for `stat_core`, the crude agent and its model clients, including that future data never changes a hedge ratio, weight or view |
 | `docs/hedging_engine_interface.md` | Input formats the hedging engine accepts: returns, portfolio state, views |
 | `results/` | Finished results worth keeping, one folder per run with its own README |
 | `data/catalog.csv` | One row per data file: rows, date range, source URL, SHA-256 |
@@ -47,6 +47,7 @@ Current focus: the **energy** sleeves (stocks XOM, CVX, COP, OXY, EOG, SLB, HAL 
 | `src/research/run_news.py` | Runs the whole news pipeline |
 | `src/research/views.py` | Ranked leads -> per-asset view records (`views.json`) |
 | `src/research/crude_specialist.py`, `config/crude_specialist.yaml` | Crude-oil specialist: evidence packet, N independent answers, checks, forecast; `--dry-run` calls no model |
+| `src/research/llm_clients.py` | Provider-neutral model clients (Gemini, Claude): one `answer(prompt)` method returning JSON text |
 | `src/governance/audit_log.py` | Append-only JSONL audit trail (`logs/audit_log.jsonl`) |
 | `docs/midpoint_report.tex` | Midpoint checkpoint report |
 | `logs/` | Audit log and run outputs (not committed) |
@@ -70,8 +71,8 @@ Keys in `.env` (no quotes, no spaces around `=`):
 | `FRED_API_KEY` | `pull_data.py` | fred.stlouisfed.org (free) |
 | `EIA_API_KEY` | `pull_data.py` | eia.gov/opendata (free) |
 | `SEC_USER_AGENT` | `pull_data.py` | Your name and email, e.g. `Jane Doe jane@school.edu` |
-| `GEMINI_API_KEY` | `event_agent.py` | Google AI Studio (free tier) |
-| `ANTHROPIC_API_KEY` | not used yet | |
+| `GEMINI_API_KEY` | `event_agent.py`; `crude_specialist.py` with `provider: gemini` | Google AI Studio (free tier) |
+| `ANTHROPIC_API_KEY` | `crude_specialist.py` with `provider: anthropic` | platform.claude.com (paid); or sign in with `ant auth login` |
 
 If the FRED key is not found, install `python-dotenv` and check that `.env` is in the project root.
 
@@ -87,7 +88,7 @@ python -m src.data.build_processed    # processed files + data/catalog.csv
 Hedging engine (see `stat_core/README.md`):
 
 ```bash
-python -m pytest -q                   # 75 tests (engine and crude agent)
+python -m pytest -q                   # 84 tests (engine, crude agent, model clients)
 python -m stat_core stress --returns data/processed/hedging_engine/returns.csv --output outputs/stress_<date>
 ```
 
@@ -101,7 +102,7 @@ python -m src.research.run_news   # GDELT -> agent -> ranking -> data/processed/
 python -m src.research.views      # ranked leads -> data/processed/views.json
 ```
 
-Crude-oil specialist (see `config/crude_specialist.yaml`; real runs need the pinned model and `GEMINI_API_KEY` in `.env`):
+Crude-oil specialist (see `config/crude_specialist.yaml`; real runs need the provider, the pinned model and its key in `.env`):
 
 ```bash
 python -m src.research.crude_specialist --decision-at 2026-11-13T21:00:00Z --dry-run --output outputs/crude_packet_<date>

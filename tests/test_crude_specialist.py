@@ -16,7 +16,7 @@ from stat_core.views_llm import matured_outcomes, specialist_view_set, spread_be
 from src.research.crude_specialist import (CrudeAnswer, aggregate, build_packet, check_answer, load_settings,
                                            prompt_hash, render_prompt, run_agent, run_samples)
 
-PINNED = {"model_id": "test-model-001", "model_training_cutoff": "2024-01-31T23:59:59Z"}
+PINNED = {"provider": "gemini", "model_id": "test-model-001", "model_training_cutoff": "2024-01-31T23:59:59Z"}
 
 
 class FakeModel:
@@ -27,7 +27,7 @@ class FakeModel:
     def __init__(self, abstain=False):
         self.calls, self.abstain = 0, abstain
 
-    def answer(self, prompt, temperature):
+    def answer(self, prompt):
         rng = np.random.default_rng(int(sha256(prompt.encode()).hexdigest()[:8], 16) + self.calls)
         self.calls += 1
         ids = re.findall(r'"id": "([^"]+)"', prompt)
@@ -44,7 +44,7 @@ class Scripted:
     def __init__(self, replies):
         self.replies = list(replies)
 
-    def answer(self, prompt, temperature):
+    def answer(self, prompt):
         reply = self.replies.pop(0)
         if isinstance(reply, Exception):
             raise reply
@@ -120,7 +120,7 @@ def test_unusable_answers_are_dropped_with_reasons(settings):
     packet = {"decision_at": "2026-01-09T21:00:00+00:00", "items": [{"id": "EIA:RWTC:x", "available_at": "2026-01-08T22:00:00+00:00"}]}
     replies = [answer(-1), answer(1), answer(0.5), answer(-2), answer(0),
                answer(evidence="EIA:NOT_IN_PACKET"), answer(expected=90), "not json", RuntimeError("quota")]
-    samples = run_samples(Scripted(replies), "prompt", len(replies), .7)
+    samples = run_samples(Scripted(replies), "prompt", len(replies))
     forecast = aggregate(samples, packet, settings)
     assert forecast["status"] == "ok" and forecast["n_valid"] == 5 and len(forecast["rejected"]) == 4
     problems = " ".join(p for r in forecast["rejected"] for p in r["problems"])
@@ -133,8 +133,8 @@ def test_unusable_answers_are_dropped_with_reasons(settings):
 
 def test_abstaining_or_too_few_answers_give_no_forecast(settings):
     packet = {"decision_at": "2026-01-09T21:00:00+00:00", "items": [{"id": "EIA:RWTC:x", "available_at": "2026-01-08T22:00:00+00:00"}]}
-    abstained = aggregate(run_samples(Scripted([answer(abstain=True)] * 5 + [answer()] * 3), "p", 8, .7), packet, settings)
-    too_few = aggregate(run_samples(Scripted([answer()] * 4 + ["bad"] * 4), "p", 8, .7), packet, settings)
+    abstained = aggregate(run_samples(Scripted([answer(abstain=True)] * 5 + [answer()] * 3), "p", 8), packet, settings)
+    too_few = aggregate(run_samples(Scripted([answer()] * 4 + ["bad"] * 4), "p", 8), packet, settings)
     assert abstained["status"] == "abstain" and too_few["status"] == "too_few_valid"
     assert abstained["wti_21d_mean_pct"] is None and too_few["evidence"] == {}
 
@@ -181,7 +181,7 @@ def test_real_runs_refuse_an_unpinned_model_and_label_pre_cutoff_runs(returns, e
         run_agent(returns, eia, stamp, FakeModel(), unpinned)
     smoke = run_agent(returns, eia, stamp, FakeModel(), unpinned, smoke=True)[3]
     assert smoke["smoke"] and not smoke["clean_test"]
-    early = {**unpinned, "model_id": "m", "model_training_cutoff": "2030-01-01T00:00:00Z"}
+    early = {**unpinned, "provider": "gemini", "model_id": "m", "model_training_cutoff": "2030-01-01T00:00:00Z"}
     assert run_agent(returns, eia, stamp, FakeModel(), early)[3]["clean_test"] is False
 
 

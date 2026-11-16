@@ -60,6 +60,7 @@ Entries are not edited after the fact. If something changes, add a new entry tha
 | 35 | 2026-11-15 | FINDING | In daily units, tau = 0.05 leaves the Black-Litterman prior almost no weight | Method, Limitations |
 | 36 | 2026-11-15 | DECISION | Agents: specialists plus a synthesizer; debate only as the critic | Method |
 | 37 | 2026-11-15 | BUILD | Crude-oil specialist agent built; no real model run yet | Method |
+| 38 | 2026-11-15 | DECISION | Agents can use any provider; the model is chosen by training cutoff first | Method, Limitations |
 
 ---
 
@@ -631,3 +632,40 @@ Entries are not edited after the fact. If something changes, add a new entry tha
 
   Until then the agent can only run with `--smoke`, which never makes views.
 - **Report:** Method.
+
+### 38 · 2026-11-15 · DECISION · Agents can use any provider; the model is chosen by training cutoff first
+- **What:**
+  - **Not tied to Gemini.** The crude agent no longer depends on Gemini. `src/research/llm_clients.py` has one client per provider (Gemini and Claude), each with a single method that returns the reply as JSON text. The answer schema is our own pydantic model, and our checks validate every reply the same way whichever provider sent it.
+  - **Settings:** `provider`, `model_id` and `model_training_cutoff` are all required and left empty for the team to fill in. `temperature: null` means each provider's default sampling, which varies from call to call.
+  - **Claude specifics** (from the Claude API reference and SDK 2.8.0):
+    - structured output goes through `output_config.format`, using the SDK's `transform_schema` on our model;
+    - **no temperature**: it was removed in API version 2026-10-21, and the client refuses one rather than drop it silently;
+    - the stop reason is checked first, so refusals, cut-off replies and replies from any model other than the pinned one become rejected samples;
+    - **no server-side fallbacks**, because a fallback model would have a different training cutoff.
+- **Training cutoffs of the Claude models** (from the model pages on platform.claude.com, read 2026-11-15):
+  - **Counting rule:** a Friday counts once it is after the cutoff (the end of the stated month, plus any margin) and its 21-session window has closed by the last data date, 2026-11-13. The last such Friday is 2026-10-09.
+  - **Which cutoff:** the training-data cutoff is the one that matters for look-ahead. The "reliable knowledge" cutoff is earlier (for Opus 4.6 it's May 2025).
+
+  | Model (pinned API ID) | Training-data cutoff | Clean scoreable Fridays (no margin / 1-month margin) | Availability |
+  |---|---|---|---|
+  | Sonnet 4.5 (`claude-sonnet-4-5-20250929`) | Jul 2025 | 60 / 55 | deprecated; retires 2026-11-30 |
+  | Haiku 4.5 (`claude-haiku-4-5-20251001`) | Jul 2025 | 60 / 55 | active (legacy); retirement no sooner than 2026-10-15 |
+  | Opus 4.5 (`claude-opus-4-5-20251101`) | Aug 2025 | 55 / 51 | active (legacy); no sooner than 2026-11-24 |
+  | Opus 4.6 (`claude-opus-4-6`) | Aug 2025 | 55 / 51 | active (legacy); no sooner than 2027-02-05 |
+  | Sonnet 4.6 (`claude-sonnet-4-6`), Opus 4.8 (`claude-opus-4-8`) | Jan 2026 | 33 / 29 | to 2027 |
+  | Fable 5.2, Opus 5.5, Sonnet 5.5, Haiku 5.5 | Jun 2026 | 14 / 11 | to 2027 |
+
+- **Why / thinking:**
+  - The clean test window is the binding constraint. The newest models leave 11–14 scoreable Fridays, too few for a test of forecasting skill.
+  - Among the early-cutoff models, Opus 4.6 is the strongest one guaranteed to stay available beyond the project (no retirement before February 2027). Opus 4.5 and Haiku 4.5 can be retired at 60 days' notice, and Sonnet 4.5 retires on 2026-11-30.
+  - **Proposal for the team to decide:** Opus 4.6 as the specialists' model, with Haiku 4.5 as a cheaper small-model comparison. With both, the clean window starts after August 2025, which leaves 51 scoreable Fridays with a one-month margin.
+  - Gemini models' cutoffs weren't checked. If the team picks Gemini, the documented training cutoff must be recorded the same way.
+- **Tests:** 9 new, and all 84 pass. They run against stand-in SDK objects, with nothing sent over the network. They cover:
+  - the shape of the Claude request: our schema with its field order kept, structured output, and no temperature;
+  - effort sent only when set;
+  - refused, cut-off, wrong-model and empty replies rejected;
+  - temperature refused for Claude;
+  - the Gemini schema with an optional temperature;
+  - both providers feeding the same checks.
+- **Also:** `google-genai` 3.3.0 and `anthropic` 2.8.0 are now installed in the local venv. Both were already listed in `requirements.txt`.
+- **Report:** Method (model choice and the clean window), Limitations.

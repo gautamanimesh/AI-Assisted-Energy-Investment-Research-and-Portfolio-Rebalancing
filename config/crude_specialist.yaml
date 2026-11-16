@@ -4,12 +4,19 @@
 # model_training_cutoff are filled in. --smoke runs never produce views.
 
 agent_id: crude_specialist
-provider: gemini
-model_id: null                 # REQUIRED: the exact pinned model version from the provider, not an alias
-model_training_cutoff: null    # REQUIRED: its documented training cutoff, ISO 8601 with timezone
+# Choose the model by its documented TRAINING-DATA cutoff first: the clean test window
+# starts after it (PROJECT_LOG entry 38 has the Claude cutoffs and retirement dates).
+provider: null                 # REQUIRED: gemini or anthropic
+model_id: null                 # REQUIRED: the exact pinned model ID. Before the 4.6 generation, Claude
+                               # aliases point to dated IDs: use the dated one (e.g. claude-opus-4-5-20251101)
+model_training_cutoff: null    # REQUIRED: its documented training-data cutoff, ISO 8601 with timezone,
+                               # taken as the END of the stated month (e.g. 2025-08-31T23:59:59Z for "Aug 2025")
 
 samples: 8                     # independent calls per decision; no call sees another's answer
-temperature: 0.7               # non-zero, so the spread of answers measures uncertainty
+temperature: null              # null = the provider's default sampling (random, so answers differ).
+                               # Claude models reject any temperature; Gemini accepts one.
+effort: null                   # Claude only (Opus 4.5 and the 4.6+ models); null = the model's default
+max_tokens: 16000
 horizon_days: 21               # must equal the engine's forecast horizon
 min_valid_samples: 5           # fewer valid answers -> no view
 abstain_share: 0.5             # more than half the valid answers abstain -> no view

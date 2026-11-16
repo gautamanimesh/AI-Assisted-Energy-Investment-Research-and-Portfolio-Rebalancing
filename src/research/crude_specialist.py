@@ -11,14 +11,14 @@ At one decision time t:
 4. ``stat_core.views_llm`` turns that oil forecast into an engine view by formula.
 
 The model is never shown a portfolio and never proposes a weight or a size.
-Design and reasons: docs/PROJECT_LOG.md, entry 36.
+The provider (Gemini or Claude) and the pinned model come from the settings file;
+see ``llm_clients.py``. Design and reasons: docs/PROJECT_LOG.md, entries 36 and 38.
 
     python -m src.research.crude_specialist --decision-at 2026-11-13T21:00:00Z --dry-run --output outputs/crude_packet_2026-11-13
 """
 import argparse
 import json
 import math
-import os
 from datetime import datetime
 from hashlib import sha256
 from pathlib import Path
@@ -31,6 +31,7 @@ from pydantic import BaseModel, ValidationError
 
 from stat_core.timing import history_asof, utc
 from stat_core.views_eia import asof_frame, load_spec, rule_signals
+from .llm_clients import PROVIDERS, make_client
 
 ROOT = Path(__file__).resolve().parents[2]
 SETTINGS = ROOT / "config" / "crude_specialist.yaml"
@@ -52,7 +53,7 @@ DAILY = {  # (file, column) -> (ID, unit, how changes are measured)
     ("derived_daily", "crack_321_nyh_spot"): ("CRACK321_NYH", "USD/bbl", "level"),
     ("derived_daily", "wti_log_c1_over_c2"): ("WTI_C1_C2_LOG", "log ratio, positive = backwardation", "level"),
 }
-REQUIRED = ("agent_id", "provider", "samples", "temperature", "horizon_days", "min_valid_samples", "abstain_share",
+REQUIRED = ("agent_id", "provider", "samples", "horizon_days", "min_valid_samples", "abstain_share",
             "max_abs_expected_pct", "max_drivers", "event_flag_threshold", "view_group", "hedge_proxy",
             "beta_window", "packet")
 
@@ -90,7 +91,12 @@ def load_settings(path=None):
         raise ValueError("Need 2 <= min_valid_samples <= samples (a spread needs two answers)")
     if not 0 <= settings["abstain_share"] < 1 or not 0 < settings["event_flag_threshold"] < 1:
         raise ValueError("abstain_share and event_flag_threshold must be in [0, 1)")
-    if settings["temperature"] <= 0:
+    if settings["provider"] is not None and settings["provider"] not in PROVIDERS:
+        raise ValueError(f"provider must be one of {PROVIDERS}, or null until the team chooses")
+    settings.setdefault("temperature", None)  # None = the provider's default sampling
+    settings.setdefault("effort", None)       # Claude only; None = the model's default
+    settings.setdefault("max_tokens", 16000)
+    if settings["temperature"] is not None and settings["temperature"] <= 0:
         raise ValueError("Temperature must be above zero, or every answer is the same and the spread means nothing")
     cutoff = settings.get("model_training_cutoff")
     if isinstance(cutoff, datetime):  # YAML reads ISO times as datetimes
@@ -109,8 +115,8 @@ def prompt_hash():
 
 
 def pinned(settings):
-    """True only when the exact model version and its documented cutoff are both recorded."""
-    return bool(settings.get("model_id")) and bool(settings.get("model_training_cutoff"))
+    """True only when the provider, the exact model version and its documented cutoff are all recorded."""
+    return all(bool(settings.get(key)) for key in ("provider", "model_id", "model_training_cutoff"))
 
 
 # ---------------------------------------------------------------- evidence packet
@@ -271,34 +277,20 @@ def check_answer(answer, packet_ids, settings):
     return problems
 
 
-class GeminiClient:
-    """Google Gemini through google-genai, as in event_agent.py. Every call is a fresh request."""
+def run_samples(client, prompt, n):
+    """N independent calls of the same prompt. Failures are recorded, never retried silently.
 
-    def __init__(self, model_id, api_key=None):
-        from google import genai  # pip install google-genai
-        from google.genai import types
-        key = api_key or os.getenv("GEMINI_API_KEY")
-        if not key:
-            raise RuntimeError("GEMINI_API_KEY is not set. Put it in .env (git-ignored), never in a tracked file.")
-        self.model_id, self.types, self.client = model_id, types, genai.Client(api_key=key)
-
-    def answer(self, prompt, temperature):
-        config = self.types.GenerateContentConfig(response_mime_type="application/json", response_schema=CrudeAnswer,
-                                                  temperature=temperature)
-        return self.client.models.generate_content(model=self.model_id, contents=prompt, config=config).text
-
-
-def run_samples(client, prompt, n, temperature):
-    """N independent calls of the same prompt. Failures are recorded, never retried silently."""
+    (The provider SDKs themselves retry rate limits and server errors a couple of times.)
+    """
     samples = []
     for index in range(n):
         record = {"index": index, "raw": None, "answer": None, "error": None}
         try:
-            record["raw"] = client.answer(prompt, temperature)
+            record["raw"] = client.answer(prompt)
             record["answer"] = CrudeAnswer.model_validate_json(record["raw"]).model_dump()
         except ValidationError as error:
             record["error"] = f"answer does not match the schema ({error.error_count()} problems)"
-        except Exception as error:  # provider, network or quota errors
+        except Exception as error:  # refusals, cut-off replies, provider, network or quota errors
             record["error"] = f"{type(error).__name__}: {error}"[:500]
         samples.append(record)
     return samples
@@ -349,9 +341,11 @@ def run_agent(returns, eia, decision_at, client, settings, smoke=False):
                          "(use --smoke to test the plumbing; smoke runs never become views)")
     packet = build_packet(returns, eia, decision_at, settings)
     prompt = render_prompt(packet)
-    samples = run_samples(client, prompt, settings["samples"], settings["temperature"])
+    samples = run_samples(client, prompt, settings["samples"])
     forecast = aggregate(samples, packet, settings, settings.get("model_id") or getattr(client, "model_id", None),
                          settings.get("model_training_cutoff"))
+    forecast.update(provider=getattr(client, "provider", settings.get("provider")),
+                    temperature=settings.get("temperature"), effort=settings.get("effort"))
     clean = pinned(settings) and utc(decision_at) > utc(settings["model_training_cutoff"])
     # A decision on or before the cutoff can only ever be an upper bound: the model may remember the outcome.
     forecast.update(smoke=smoke, clean_test=bool(clean and not smoke))
@@ -374,6 +368,7 @@ def main():
     parser.add_argument("--settings", help="Settings file (default config/crude_specialist.yaml)")
     parser.add_argument("--dry-run", action="store_true", help="Write the packet and prompt only; no model call")
     parser.add_argument("--smoke", action="store_true", help="Call the model without a pinned cutoff; never makes views")
+    parser.add_argument("--provider", choices=PROVIDERS, help="Provider for --smoke runs only (real runs use the settings)")
     parser.add_argument("--model", help="Model for --smoke runs only (real runs use the pinned model_id)")
     args = parser.parse_args()
 
@@ -399,10 +394,13 @@ def main():
         load_dotenv(ROOT / ".env")
     except ImportError:
         pass
+    provider = settings.get("provider") or (args.provider if args.smoke else None)
     model = settings.get("model_id") or (args.model if args.smoke else None)
-    if not model:
-        parser.error("No model: pin model_id in the settings, or pass --model with --smoke")
-    _, _, samples, forecast = run_agent(returns, eia, args.decision_at, GeminiClient(model), settings, smoke=args.smoke)
+    if not provider or not model:
+        parser.error("No provider or model: pin them in the settings, or pass --provider and --model with --smoke")
+    client = make_client(provider, model, CrudeAnswer, temperature=settings["temperature"], effort=settings["effort"],
+                         max_tokens=settings["max_tokens"])
+    _, _, samples, forecast = run_agent(returns, eia, args.decision_at, client, settings, smoke=args.smoke)
     with (output / "samples.jsonl").open("x", encoding="utf-8") as target:
         for record in samples:
             target.write(json.dumps(record, default=str) + "\n")
