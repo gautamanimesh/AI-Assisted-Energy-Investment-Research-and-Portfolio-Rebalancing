@@ -14,10 +14,11 @@ Current focus: the **energy** sleeves (stocks XOM, CVX, COP, OXY, EOG, SLB, HAL 
 | Views (events -> per-asset views) | Built, tested on simulated inputs | All views leave with `verified=False` |
 | Audit log | Built | One JSON line per run |
 | EIA and EDGAR | Pull code written | Not used in any result yet |
-| Hedging engine (`stat_core/`) | Built, 84 tests (with the agent); hedge stress test run on real data | Optimizer, IPS checks, hedge models, Black-Litterman. Results in `results/stress_test_2026-11-14/` |
+| Hedging engine (`stat_core/`) | Built, 114 tests (with the agents); hedge stress test run on real data | Optimizer, IPS checks, hedge models, Black-Litterman. Results in `results/stress_test_2026-11-14/` |
 | Statistical views (momentum, EIA) | Built, pre-registered; not yet evaluated | Four EIA rules in `stat_core/eia_views.yaml`: crude stocks, gas storage, WTI curve slope, crack spread. Command `python -m stat_core eia-views` |
 | Crude-oil specialist agent (LLM) | Built, tested offline; no real model run yet | `src/research/crude_specialist.py`: 8 independent answers on a dated EIA evidence packet, from Gemini or Claude (`src/research/llm_clients.py`); a formula (`stat_core/views_llm.py`) turns the oil forecast into a group view. Needs the provider, a pinned model, its training cutoff and that provider's key |
-| Gas specialist, synthesizer, critic | Planned | Design in `docs/PROJECT_LOG.md`, entry 36 |
+| Synthesizer and critic (LLM) | Built, tested offline; no real model run yet | `src/research/synthesizer.py` reconciles the specialists using `config/mechanism_map.yaml`; `src/research/critic.py` passes, flags or drops each view and never changes a number; `python -m src.research.pipeline` runs the chain. Log entries 39–40 |
+| Gas specialist | Planned | Until it exists the synthesizer reconciles WTI only |
 | Verify, PM gate, weekly full-engine backtest | Planned | See "To add" below |
 
 ## Folder layout
@@ -31,7 +32,7 @@ Current focus: the **energy** sleeves (stocks XOM, CVX, COP, OXY, EOG, SLB, HAL 
 | `data/DATA_INDEX.md` | **Start here for data.** What each file holds, when values became public, known issues |
 | `docs/PROJECT_LOG.md` | Dated log of decisions, findings and tests, with the reasoning; the source for the final report |
 | `stat_core/` | Hedging engine: risk models, hedge ratios, Black-Litterman, optimizer, IPS checks, stress test. See `stat_core/README.md` |
-| `tests/` | 84 pytest checks for `stat_core`, the crude agent and its model clients, including that future data never changes a hedge ratio, weight or view |
+| `tests/` | 114 pytest checks for `stat_core`, the agents and their model clients, including that future data never changes a hedge ratio, weight or view |
 | `docs/hedging_engine_interface.md` | Input formats the hedging engine accepts: returns, portfolio state, views |
 | `results/` | Finished results worth keeping, one folder per run with its own README |
 | `data/catalog.csv` | One row per data file: rows, date range, source URL, SHA-256 |
@@ -48,6 +49,10 @@ Current focus: the **energy** sleeves (stocks XOM, CVX, COP, OXY, EOG, SLB, HAL 
 | `src/research/views.py` | Ranked leads -> per-asset view records (`views.json`) |
 | `src/research/crude_specialist.py`, `config/crude_specialist.yaml` | Crude-oil specialist: evidence packet, N independent answers, checks, forecast; `--dry-run` calls no model |
 | `src/research/llm_clients.py` | Provider-neutral model clients (Gemini, Claude): one `answer(prompt)` method returning JSON text |
+| `src/research/agent_common.py` | What every agent shares: settings checks, model pinning, independent sampling, answer-status rule |
+| `src/research/synthesizer.py`, `config/synthesizer.yaml`, `config/mechanism_map.yaml` | Synthesis agent and the cross-commodity mechanisms it may use |
+| `src/research/critic.py`, `config/critic.yaml` | Critic agent: devil's advocate with a pass / flag / drop verdict per view |
+| `src/research/pipeline.py` | Runs specialists -> synthesizer -> critic -> engine views at one decision |
 | `src/governance/audit_log.py` | Append-only JSONL audit trail (`logs/audit_log.jsonl`) |
 | `docs/midpoint_report.tex` | Midpoint checkpoint report |
 | `logs/` | Audit log and run outputs (not committed) |
@@ -88,7 +93,7 @@ python -m src.data.build_processed    # processed files + data/catalog.csv
 Hedging engine (see `stat_core/README.md`):
 
 ```bash
-python -m pytest -q                   # 84 tests (engine, crude agent, model clients)
+python -m pytest -q                   # 114 tests (engine, agents, model clients)
 python -m stat_core stress --returns data/processed/hedging_engine/returns.csv --output outputs/stress_<date>
 ```
 
@@ -107,6 +112,7 @@ Crude-oil specialist (see `config/crude_specialist.yaml`; real runs need the pro
 ```bash
 python -m src.research.crude_specialist --decision-at 2026-11-13T21:00:00Z --dry-run --output outputs/crude_packet_<date>
 python -m src.research.crude_specialist --decision-at 2026-11-13T21:00:00Z --output outputs/crude_<date>
+python -m src.research.pipeline --decision-at 2026-11-13T21:00:00Z --output outputs/pipeline_<date>   # all agents pinned
 ```
 
 Useful flags for `run_news`: `--rules-only` (no LLM), `--skip-fetch` (reuse saved data), `--no-plots`.

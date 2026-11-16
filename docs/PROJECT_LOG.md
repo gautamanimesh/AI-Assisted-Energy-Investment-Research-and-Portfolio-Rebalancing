@@ -62,6 +62,7 @@ Entries are not edited after the fact. If something changes, add a new entry tha
 | 37 | 2026-11-15 | BUILD | Crude-oil specialist agent built; no real model run yet | Method |
 | 38 | 2026-11-15 | DECISION | Agents can use any provider; the model is chosen by training cutoff first | Method, Limitations |
 | 39 | 2026-11-15 | BUILD | Synthesis agent built; it needs a second specialist to matter | Method |
+| 40 | 2026-11-15 | BUILD | Critic agent, final view set and pipeline command; no verdict means no views | Method, Evaluation, Limitations |
 
 ---
 
@@ -720,3 +721,71 @@ Entries are not edited after the fact. If something changes, add a new entry tha
   - the pinning requirement;
   - field order.
 - **Report:** Method.
+
+### 40 · 2026-11-15 · BUILD · Critic agent, final view set and pipeline command; no verdict means no views
+- **Built:**
+  - `src/research/critic.py`, with its settings in `config/critic.yaml`;
+  - `unified_view_set` in `stat_core/views_llm.py`;
+  - the command `python -m src.research.pipeline`.
+- **How the critic works:**
+  - **Input for each view:**
+    - the reconciled forecast and its uncertainty;
+    - the specialist's forecast;
+    - the claims, with the evidence IDs they cite;
+    - **the evidence items themselves**, taken from the specialists' packets, with their public times;
+    - the links the view relies on.
+  - **Code checks first.** If any cited evidence is missing from the packets, or became public after the decision, the view is dropped whatever the model says.
+  - **Five independent critiques.** For each view, a critique gives:
+    - the strongest objection;
+    - evidence that doesn't support its claim;
+    - numbers that don't match their evidence item;
+    - unsupported links;
+    - a verdict of pass, flag or drop.
+
+    The objection comes before the verdict. A critique that names evidence or links the view doesn't use is rejected.
+  - **Decision rule.** Drop if more than half the valid critiques say drop. Otherwise flag if more than half say flag or drop. Otherwise pass. With fewer than 3 valid critiques there is no verdict.
+- **The final view set (a formula, not a model):**
+  - **What each verdict does:**
+    - a dropped view is removed;
+    - a flagged view keeps its forecast, with its uncertainty × 1.5;
+    - a passed view is unchanged;
+    - with no verdict, there are no views and no flags.
+  - **How a view is sized:** Q = β × the reconciled forecast. WTI maps to "oil E&P vs refiners" via USO; Henry Hub maps to "gas E&P vs oil E&P" via UNG.
+  - **Disagreement:** the synthesizer's conflict score becomes the disagreement, which scales the uncertainty by (1 + d).
+  - **Model record:** the views carry all three model IDs and **the latest of the three training cutoffs**.
+- **The pipeline command:**
+  - It runs crude specialist → synthesizer → critic → views, and writes every intermediate record to a new folder.
+  - Real runs refuse until all three agents are pinned.
+  - Views are written only if the decision is after the latest cutoff. `--smoke` never writes views.
+- **Why / thinking:**
+  - **The critic can't move a forecast.** It never averages or changes a forecast (entry 36). Its only levers are dropping a view or widening its uncertainty, so it can never make a view more confident or shift its size.
+  - **It fails closed.** The workflow says a view the critic can't trace never reaches the portfolio. If the critic itself fails, nothing passes.
+  - **The latest cutoff.** The clean-test rule must cover every model that touched a view.
+  - **Preset values.** The 1.5 multiplier and the majority rule are set in advance, not tuned. They must be frozen with the prompts before evaluation.
+- **Checks:**
+  - **Tests:** 15 new, and all 114 pass. They cover:
+    - the critic's input carrying the evidence items;
+    - code dropping views with missing or late evidence;
+    - four cases of the majority rule;
+    - five kinds of bad critique rejected;
+    - too few critiques giving no verdict;
+    - the final view arithmetic for pass, flag and drop across both groups;
+    - failing closed;
+    - the latest cutoff and the combined model ID;
+    - end to end with stand-in models, future data changing no view and no weight;
+    - no views unless the decision is a clean test;
+    - smoke runs never producing views;
+    - a critic drop leaving no view.
+  - **Real data** (stand-in models, 2026-11-13):
+    - the crude forecast was usable;
+    - synthesis succeeded, on WTI only, and noted that gas is missing;
+    - the critic passed the view;
+    - the result was one view, `synthesis_wti`, plus the flag `llm_vol_spike`;
+    - the engine returned `ready_for_risk_and_pm_review`.
+- **Still to do:**
+  - the gas specialist, which is what makes synthesis meaningful;
+  - pinning the models;
+  - collecting text evidence;
+  - the human-in-the-loop arm, where an analyst reviews the critic's output;
+  - the specialists-only vs full-pipeline comparison, as an ablation.
+- **Report:** Method, Evaluation (arms), Limitations.

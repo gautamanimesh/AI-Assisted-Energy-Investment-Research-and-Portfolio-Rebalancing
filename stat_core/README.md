@@ -5,7 +5,7 @@ The portfolio-construction and hedging engine. It takes market-return histories,
 **LLMs give views and flags; formulas set the weights.** An input that tries to supply a portfolio weight is rejected.
 
 Status on 2026-11-15:
-- 84 tests pass, including the crude agent's and its model clients'.
+- 114 tests pass, including the agents' and their model clients'.
 - The historical hedge stress test has been run on a frozen config. Its results are in [`results/stress_test_2026-11-14/`](../results/stress_test_2026-11-14/), and the reasoning is in `docs/PROJECT_LOG.md`, entries 24–28.
 - Statistical views from the EIA data are built and pre-registered (`views_eia.py`, `eia_views.yaml`; log entries 32–35). They haven't been evaluated against returns yet.
 
@@ -15,7 +15,7 @@ From the repo root:
 
 ```bash
 pip install -r requirements.txt
-python -m pytest -q                                   # 84 tests in tests/
+python -m pytest -q                                   # 114 tests in tests/
 python -m stat_core demo --output outputs/demo_example
 python -m stat_core stress --returns data/processed/hedging_engine/returns.csv --output outputs/stress_<date>
 python -m stat_core eia-views --returns data/processed/hedging_engine/returns.csv --decision-at 2026-11-13T21:00:00Z --output outputs/eia_views_<date>
@@ -83,7 +83,7 @@ flowchart TD
 | `engine.py` | The complete proposal function |
 | `views_stat.py`, `regime.py` | 12-1 momentum views; causal volatility and correlation flags |
 | `views_eia.py`, `eia_views.yaml` | Pre-registered EIA views: release-time signals, matured-target regressions, Newey-West dispersion |
-| `views_llm.py` | Formula adapter for LLM specialists: commodity forecast -> one group view (Q = β × forecast), `llm_*` flags, matured outcomes for trust |
+| `views_llm.py` | Formula adapter for the LLM agents: commodity forecast -> one group view (Q = β × forecast); `unified_view_set` applies the critic's verdicts (drop / widen / pass, fails closed); `llm_*` flags; matured outcomes for trust |
 | `backtest.py`, `evaluate.py`, `stress.py` | Monthly equal-weight sleeve, next-close hedge simulation, HE/drawdown/costs, paired stationary bootstrap, stress runner |
 | `demo.py`, `__main__.py` | Synthetic data and command-line entry points |
 

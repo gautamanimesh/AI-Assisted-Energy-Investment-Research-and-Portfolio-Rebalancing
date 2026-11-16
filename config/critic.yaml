@@ -1,0 +1,19 @@
+# Critic agent (LLM): a devil's advocate that passes, flags or drops each view.
+# Design: PROJECT_LOG entries 36 and 40. PRE-REGISTER this file and the prompt in
+# src/research/critic.py before any post-cutoff evaluation. Real runs refuse until the
+# provider, model_id and model_training_cutoff are filled in; its cutoff counts too.
+
+agent_id: critic
+provider: null                 # REQUIRED: gemini or anthropic
+model_id: null                 # REQUIRED: the exact pinned model ID
+model_training_cutoff: null    # REQUIRED: documented training-data cutoff, end of the stated month, with timezone
+
+samples: 5                     # independent critiques per decision
+temperature: null              # null = the provider's default sampling (Claude rejects any temperature)
+effort: null
+max_tokens: 16000
+min_valid_samples: 3           # fewer valid critiques -> no verdict -> no view passes (fails closed)
+abstain_share: 0               # the critic cannot abstain; it must give a verdict on every view
+majority: 0.5                  # drop if MORE than this share of valid critiques say drop;
+                               # otherwise flag if more than this share say flag or drop; otherwise pass
+flag_std_multiplier: 1.5       # a flagged view keeps its forecast, with 1.5x its uncertainty. Never below 1.
