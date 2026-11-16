@@ -95,9 +95,17 @@ def load_eia(directory):
     return {name: pd.read_csv(directory / f"{name}.csv") for name in FILES}
 
 
-def _asof_frame(frame, name, cutoff):
+def asof_frame(frame, cutoff, period, name="EIA"):
+    """Any EIA-style file (a period column plus available_at) cut to rows public by the cutoff.
+
+    Public so other readers (e.g. the LLM agents' evidence packets) use exactly this cut.
+    """
+    return _asof_frame(frame, name, utc(cutoff), period)
+
+
+def _asof_frame(frame, name, cutoff, period=None):
     """Parse times, cut to rows public by the cutoff, THEN check what is left."""
-    period = FILES[name]
+    period = period or FILES[name]
     frame = frame.copy()
     stamps = pd.to_datetime(frame["available_at"], format="ISO8601") if frame["available_at"].dtype == object else frame["available_at"]
     if getattr(stamps.dt, "tz", None) is None:
