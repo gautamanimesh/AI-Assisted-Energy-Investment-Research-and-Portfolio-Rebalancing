@@ -64,6 +64,9 @@ Entries are not edited after the fact. If something changes, add a new entry tha
 | 39 | 2026-11-15 | BUILD | Synthesis agent built; it needs a second specialist to matter | Method |
 | 40 | 2026-11-15 | BUILD | Critic agent, final view set and pipeline command; no verdict means no views | Method, Evaluation, Limitations |
 | 41 | 2026-11-16 | BUILD | Natural-gas specialist built; the synthesizer now has two commodities | Method, Data |
+| 42 | 2026-11-30 | BUILD | Experiments built and pre-registered: flag rules, hedge experiment, full-engine backtest, agent replay | Method |
+| 43 | 2026-11-30 | DECISION | Flag rule fitted on 2011–2013; the AI gets the question the hedge depends on | Method, Limitations |
+| 44 | 2026-11-30 | TEST | Statistical flag rule on the stress windows: small gains everywhere, none significant | Results, Limitations |
 
 ---
 
@@ -835,3 +838,76 @@ Entries are not edited after the fact. If something changes, add a new entry tha
 
   The pipeline tests now cover both specialists: the link is reported, and when the critic drops WTI, the Henry Hub view remains.
 - **Report:** Method, Data.
+
+### 42 · 2026-11-30 · BUILD · Experiments built and pre-registered: flag rules, hedge experiment, full-engine backtest, agent replay
+- **What:** everything the evaluation needs that doesn't wait for a model or new data. The rules are in `stat_core/experiments.yaml`, hashed before any real-data run (`f8f41002…`, 2026-12-01 03:23:58 UTC; revised once, see entry 43).
+  - **Flag rules** (`stat_core/flags.py`). At each Friday close, the statistical flags (`high_vol`, `oil_correlation_drop`, from `regime.py`) are computed for the equal-weight sleeve against USO. The rule is h_adj = clip(h_dyn × (1 + Σk), 0.75 h_dyn, 1.25 h_dyn), with the same k for both ETFs.
+    - k is chosen from {−0.25, −0.125, 0, 0.125, 0.25} on the training window only (2011-06-27 to 2013-12-31), by the highest after-cost hedge effectiveness of the GJR-DCC hedge.
+    - Ties go to the smaller |k|.
+    - An AI flag inherits the rule of the statistical flag it maps to, so the AI and statistical arms differ only in who raises the flag.
+  - **Weekly hedge experiment** (`stat_core/hedge_experiment.py`).
+    - **Arms:** none, static OLS, dynamic (GJR-DCC), dynamic + statistical flags, and dynamic + AI flags. All use the equal-weight sleeve, Friday decisions, next-close fills and 5 bp per unit change in h.
+    - **Inference:** each arm gets a paired stationary-bootstrap interval, plus differences against static and against plain dynamic.
+    - **Missing AI flags:** a missing AI date raises an error, so an unfinished replay can't pass as "the AI raised no flags".
+  - **Weekly full-engine backtest** (`stat_core/engine_backtest.py`).
+    - **Each week:** the real `propose()` runs every Friday on a book that drifts with the market. Trades fill at the next close, with costs on both sleeves. A proposal that fails a check, or that the optimizer can't solve, is not traded, and the reason is logged.
+    - **Arms:** views can be none, momentum, EIA or AI; flags can be none, statistical or AI.
+    - **Output:** the sleeve's and the hedged book's daily returns, a decision log, and a summary (return, volatility, drawdown, hedge effectiveness, turnover, cost).
+  - **Agent replay and scoring** (`src/research/replay.py`).
+    - **Replay:** runs the full pipeline for each Friday into `<root>/<date>`. Each date is written as `.partial` and renamed only when complete, so a crash never leaves a half-written date, and finished dates are skipped, so a long replay can resume.
+    - **Collect:** writes `ai_flags.json`, the input for the hedge experiment.
+    - **Score:** each forecast's probability of a rise against the proxy ETF (USO or UNG) over the same 21 sessions, as a Brier score and hit rate. The same outcomes feed the engine's trust scores.
+  - **Commands:** `python -m stat_core calibrate-flags | hedge-experiment | engine-backtest`, and `python -m src.research.replay`.
+- **Tests:** 8 new, and all 128 pass. They cover:
+  - a zero rule changing nothing, and the band clipping 1.5× to 1.25×;
+  - calibration reading only the training window (changing later data changes nothing);
+  - the AI-flag coverage check;
+  - no AI flags raised giving exactly the dynamic result;
+  - the hedge experiment ignoring data after its window;
+  - the engine backtest investing only after the first next-close fill, and ignoring future data;
+  - flag rules reaching the engine through the view set;
+  - replay resuming, refusing a half-written date, collecting flags, and Brier scores checked by hand.
+- **Not run yet:**
+  - the full-engine backtest on real data, which needs τ chosen first (entry 35);
+  - the AI arms, which need pinned models and an API key.
+- **Report:** Method (evaluation design).
+
+### 43 · 2026-11-30 · DECISION · Flag rule fitted on 2011–2013; the AI gets the question the hedge depends on
+- **What the fit found** (training window only, 104 weekly decisions from 2011-12-27):
+  - `high_vol` **never fired**. In 2012–2013, volatility never rose above its earlier 80th percentile, so its k stays at 0 by the tie rule.
+  - `oil_correlation_drop` fired at 66% of decisions. Its k = **−0.125**: hedge 12.5% less when the sleeve's 63-day correlation with USO is below its 1-year mean. Hedge effectiveness rose from 0.326 to 0.331 in-sample.
+  - That direction makes economic sense: a weaker link to oil calls for a smaller minimum-variance hedge.
+- **The problem it exposed:** the only AI flag mapped to a statistical rule was `llm_vol_spike` → `high_vol`, which inherits k = 0. As designed, the AI flags would change nothing, and the AI arm would be identical to plain dynamic hedging.
+- **Change, made before any AI output existed:**
+  - The synthesizer now also gives the probability of `oil_equity_decoupling`: US energy stocks moving apart from oil over the next 21 trading days.
+  - The prompt is now `synthesizer_v2` (hash `1743e0e3…`).
+  - The new flag `llm_oil_equity_decoupling` maps to the `oil_correlation_drop` rule.
+  - The revised experiment rules are hashed as `9a51aafc…`, and the rule was refitted under them; the statistical result doesn't depend on the mapping.
+- **Why / thinking:**
+  - The research question is whether the AI's regime judgement improves the hedge. It must be asked about the regime the hedge ratio depends on.
+  - The change was made after seeing only training-window fits, never a test result. As with entry 33, it is logged as a revision before evaluation.
+- **Limits:**
+  - 104 decisions is a small training sample, and the in-sample gain is small (+0.005 HE).
+  - A volatility rule can't be fitted from 2012–2013. If the team wants one, it needs a different, pre-stated training window.
+- **Report:** Method, Limitations.
+
+### 44 · 2026-11-30 · TEST · Statistical flag rule on the stress windows: small gains everywhere, none significant
+- **What was run:** the weekly hedge experiment, out of sample, on the three stress windows, with the rule frozen in entry 43 (`oil_correlation_drop` k = −0.125; `high_vol` k = 0). It used the same returns file and the same engine config as the stress test (config hash `1b65d95c…`, unchanged), under experiment rules `9a51aafc…`. The AI arm wasn't run: it needs the agent replay. The results are frozen in `results/hedge_experiment_stress_2026-11-30/`, and the rule in `results/flag_rules_2026-11-30/`.
+- **Result** (hedge effectiveness; 95% paired stationary-bootstrap intervals):
+
+  | Window | Static | Dynamic (GJR-DCC) | Dynamic + flags | Flags − dynamic | Flags − static |
+  |---|---|---|---|---|---|
+  | Oil crash 2014–16 | 0.468 | 0.471 | 0.472 | +0.001 [−0.000, +0.003] | +0.003 [−0.020, +0.038] |
+  | COVID 2020 | 0.293 | 0.298 | 0.311 | +0.013 [−0.012, +0.052] | +0.018 [−0.081, +0.081] |
+  | Ukraine 2022 | 0.472 | 0.458 | 0.459 | +0.001 [−0.013, +0.020] | −0.013 [−0.051, +0.018] |
+
+  - The rule improved the dynamic hedge in all three windows, but every interval contains zero.
+  - The largest gain was in COVID, where the correlation flag was raised in 61% of weeks and the sleeve's link to oil broke most (entry 27). That is the regime the rule targets.
+  - Drawdowns barely moved: −16.8% for both in the oil crash, −25.9% for both in COVID, and −16.3% against −16.5% in Ukraine. Turnover and cost fell slightly, because the rule shrinks the hedge.
+  - Static and dynamic HE match the frozen stress test exactly (for example 0.468435 and 0.470827 in the oil crash), so the new experiment code reproduces the engine.
+- **Why it matters:** this is the statistical benchmark the AI arm has to beat. The AI's flag inherits the same k, so the test is whether the AI raises `llm_oil_equity_decoupling` in better weeks than the 63-day correlation rule does. With gains this small, the AI arm can't show a significant edge in these windows unless its timing is much better.
+- **Limits:**
+  - `high_vol` fired in 51%, 100% and 21% of the weeks in these windows, but it never fired in 2012–2013, so it carries no rule (entry 43). These results say nothing about a volatility rule.
+  - The windows are short; COVID has 18 weekly decisions.
+  - One rule was tested, fitted on 104 weeks, on a coarse k grid.
+- **Report:** Results (hedging), Limitations.

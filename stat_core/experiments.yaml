@@ -1,0 +1,33 @@
+# Experiment rules for the flag calibration, the weekly hedge experiment and the weekly
+# full-engine backtest. PRE-REGISTERED: this file is hashed (flags.spec_hash) and the hash
+# logged before any of these experiments runs on real data. Any later change needs a new
+# PROJECT_LOG entry. Design: PROJECT_LOG entry 42. Revised once before any AI output existed:
+# llm_oil_equity_decoupling added to ai_flag_map (entry 43).
+
+# ---- the sleeve the hedge experiment hedges (same as the stress test)
+sleeve: equal_weight_monthly          # the 11 equities, equal weights, rebalanced monthly
+
+# ---- dynamic hedge the flags adjust (the workflow's "dynamic h from the DCC model")
+dynamic_method: gjr_dcc
+
+# ---- flag rule: h_adj = clip(h_dyn x (1 + sum of k for each raised flag), 0.75 h_dyn, 1.25 h_dyn)
+# The same k applies to both ETFs. k is chosen on the training window only, by the highest
+# hedge effectiveness (after costs) of the dynamic hedge with the rule applied; ties go to
+# the smaller |k|, so "no adjustment" wins unless a flag clearly helps.
+flag_grid: [-0.25, -0.125, 0.0, 0.125, 0.25]
+statistical_flags: [high_vol, oil_correlation_drop]   # stat_core/regime.py
+training_window: ['2011-06-27', '2013-12-31']         # handoff: 2010-2013; our returns start 2011-06-27
+min_training_decisions: 52                            # fewer weekly decisions -> calibration refuses
+
+# ---- the AI flags reuse the statistical rule they correspond to, so the AI and statistical
+# arms differ only in who raises the flag. AI flags with no statistical counterpart stay
+# logged-only (no hedge effect).
+ai_flag_map:
+  llm_vol_spike: high_vol
+  llm_oil_equity_decoupling: oil_correlation_drop   # the regime the hedge ratio depends on
+
+# ---- weekly full-engine backtest
+engine_backtest:
+  decision_day: friday_close          # fills at the next close, returns from the session after
+  start_from_cash: true               # the first decision funds the book (turnover-cap exemption)
+  hold_when_blocked: true             # a proposal that fails a check is not traded; the book drifts

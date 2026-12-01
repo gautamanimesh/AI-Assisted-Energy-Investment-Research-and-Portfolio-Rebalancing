@@ -80,6 +80,26 @@ def run_pipeline(returns, eia, decision_at, clients, settings, config, smoke=Fal
     return run
 
 
+def write_run(output, run, settings, decision_at):
+    """Every record of one pipeline run, into an existing empty folder (files are never overwritten)."""
+    output = Path(output)
+    for name in SPECIALISTS:
+        write_json(output / f"{name}_packet.json", run[name]["packet"])
+        write_jsonl(output / f"{name}_samples.jsonl", run[name]["samples"])
+        write_json(output / f"{name}_forecast.json", run[name]["forecast"])
+    for name in ("synthesizer", "critic"):
+        write_json(output / f"{name}_input.json", run[name]["input"])
+        write_jsonl(output / f"{name}_samples.jsonl", run[name]["samples"])
+        write_json(output / f"{name}_result.json", run[name]["result"])
+    if run["view_set"] is not None:
+        write_json(output / "views.json", asdict(run["view_set"]))  # input for: python -m stat_core propose --views
+    prompts = {name: specialist.prompt_hash() for name, specialist in SPECIALISTS.items()}
+    prompts.update(synthesizer=synthesis_agent.prompt_hash(), critic=critic_agent.prompt_hash())
+    write_json(output / "run_manifest.json", {
+        "decision_at": str(decision_at), "clean_test": run["clean_test"], "smoke": run["smoke"], "settings": settings,
+        "settings_sha256": {name: settings_hash(s) for name, s in settings.items()}, "prompt_sha256": prompts})
+
+
 def main():
     parser = argparse.ArgumentParser(description="Research pipeline: specialists -> synthesizer -> critic -> views")
     parser.add_argument("--decision-at", required=True, help="Timezone-aware decision time, e.g. 2026-11-13T21:00:00Z")
@@ -109,21 +129,7 @@ def main():
     output.mkdir(parents=True, exist_ok=False)
     run = run_pipeline(read_returns(args.returns), load_eia_frames(args.eia), args.decision_at, clients, settings,
                        load_config(), smoke=args.smoke)
-    for name in SPECIALISTS:
-        write_json(output / f"{name}_packet.json", run[name]["packet"])
-        write_jsonl(output / f"{name}_samples.jsonl", run[name]["samples"])
-        write_json(output / f"{name}_forecast.json", run[name]["forecast"])
-    for name in ("synthesizer", "critic"):
-        write_json(output / f"{name}_input.json", run[name]["input"])
-        write_jsonl(output / f"{name}_samples.jsonl", run[name]["samples"])
-        write_json(output / f"{name}_result.json", run[name]["result"])
-    if run["view_set"] is not None:
-        write_json(output / "views.json", asdict(run["view_set"]))  # input for: python -m stat_core propose --views
-    prompts = {name: specialist.prompt_hash() for name, specialist in SPECIALISTS.items()}
-    prompts.update(synthesizer=synthesis_agent.prompt_hash(), critic=critic_agent.prompt_hash())
-    write_json(output / "run_manifest.json", {
-        "decision_at": args.decision_at, "clean_test": run["clean_test"], "smoke": args.smoke, "settings": settings,
-        "settings_sha256": {name: settings_hash(s) for name, s in settings.items()}, "prompt_sha256": prompts})
+    write_run(output, run, settings, args.decision_at)
     statuses = ", ".join(f"{name} {run[name]['forecast']['status']}" for name in SPECIALISTS)
     verdicts = {c: v["decision"] for c, v in run["critic"]["result"]["verdicts"].items()}
     print(f"{statuses}; synthesis {run['synthesizer']['result']['status']}; critic {run['critic']['result']['status']} "

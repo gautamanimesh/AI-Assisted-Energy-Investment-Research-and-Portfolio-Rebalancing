@@ -1,0 +1,45 @@
+{
+  "window": [
+    "2020-02-19",
+    "2020-06-30"
+  ],
+  "spec": {
+    "sleeve": "equal_weight_monthly",
+    "dynamic_method": "gjr_dcc",
+    "flag_grid": [
+      -0.25,
+      -0.125,
+      0.0,
+      0.125,
+      0.25
+    ],
+    "statistical_flags": [
+      "high_vol",
+      "oil_correlation_drop"
+    ],
+    "training_window": [
+      "2011-06-27",
+      "2013-12-31"
+    ],
+    "min_training_decisions": 52,
+    "ai_flag_map": {
+      "llm_vol_spike": "high_vol",
+      "llm_oil_equity_decoupling": "oil_correlation_drop"
+    },
+    "engine_backtest": {
+      "decision_day": "friday_close",
+      "start_from_cash": true,
+      "hold_when_blocked": true
+    }
+  },
+  "spec_sha256": "9a51aafcd4a59ca004bf1bdee77571aa77fc8636b3ca6a0206f5632a3be57150",
+  "statistical_rules": {
+    "high_vol": 0.0,
+    "oil_correlation_drop": -0.125
+  },
+  "ai_rules": {
+    "llm_vol_spike": 0.0,
+    "llm_oil_equity_decoupling": -0.125
+  },
+  "ai_flags_given": false
+}

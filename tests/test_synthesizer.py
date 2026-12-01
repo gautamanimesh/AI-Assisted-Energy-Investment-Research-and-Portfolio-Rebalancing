@@ -34,7 +34,7 @@ def answer(calls=None, links=(), conflict=.2, vol=.6, abstain=False, reconciliat
                        "forecasts": [{"commodity": c, "expected_pct": v, "prob_up": .45} for c, v in calls.items()],
                        "conflict": conflict, "abstain": abstain,
                        "regime_probabilities": {"supply_shock": .1, "demand_shock": .1, "vol_spike": vol,
-                                                "regional_gas_decoupling": .2}})
+                                                "regional_gas_decoupling": .2, "oil_equity_decoupling": .3}})
 
 
 @pytest.fixture

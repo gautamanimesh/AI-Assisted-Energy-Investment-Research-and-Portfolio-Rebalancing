@@ -5,8 +5,9 @@ The portfolio-construction and hedging engine. It takes market-return histories,
 **LLMs give views and flags; formulas set the weights.** An input that tries to supply a portfolio weight is rejected.
 
 Status on 2026-11-15:
-- 120 tests pass, including the agents' and their model clients'.
+- 128 tests pass, including the agents', their model clients' and the experiments'.
 - The historical hedge stress test has been run on a frozen config. Its results are in [`results/stress_test_2026-11-14/`](../results/stress_test_2026-11-14/), and the reasoning is in `docs/PROJECT_LOG.md`, entries 24–28.
+- The flag rule has been fitted on 2011–2013 and tested on the stress windows with statistical flags. The results are in [`results/flag_rules_2026-11-30/`](../results/flag_rules_2026-11-30/) and [`results/hedge_experiment_stress_2026-11-30/`](../results/hedge_experiment_stress_2026-11-30/), and the reasoning is in entries 43–44.
 - Statistical views from the EIA data are built and pre-registered (`views_eia.py`, `eia_views.yaml`; log entries 32–35). They haven't been evaluated against returns yet.
 
 ## Run it
@@ -15,7 +16,10 @@ From the repo root:
 
 ```bash
 pip install -r requirements.txt
-python -m pytest -q                                   # 120 tests in tests/
+python -m pytest -q                                   # 128 tests in tests/
+python -m stat_core calibrate-flags --returns data/processed/hedging_engine/returns.csv --output outputs/flag_rules_<date>
+python -m stat_core hedge-experiment --returns ... --rules <flag_rules.json> --window 2025-10-03 2026-10-09 [--ai-flags <replay>/ai_flags.json] --output ...
+python -m stat_core engine-backtest --returns ... --window START END --arm none|momentum|eia|ai --flags none|statistical|ai [--rules ...] [--views-root <replay>] --output ...
 python -m stat_core demo --output outputs/demo_example
 python -m stat_core stress --returns data/processed/hedging_engine/returns.csv --output outputs/stress_<date>
 python -m stat_core eia-views --returns data/processed/hedging_engine/returns.csv --decision-at 2026-11-13T21:00:00Z --output outputs/eia_views_<date>
@@ -83,6 +87,9 @@ flowchart TD
 | `engine.py` | The complete proposal function |
 | `views_stat.py`, `regime.py` | 12-1 momentum views; causal volatility and correlation flags |
 | `views_eia.py`, `eia_views.yaml` | Pre-registered EIA views: release-time signals, matured-target regressions, Newey-West dispersion |
+| `flags.py`, `experiments.yaml` | Flag rules: statistical flags at each Friday, the rule h × (1 + Σk) inside the ±25% band, k fitted on 2011–2013 only; the AI flags inherit the matching rule |
+| `hedge_experiment.py` | Weekly hedge arms on the equal-weight sleeve: none, static, dynamic, dynamic + statistical flags, dynamic + AI flags, with paired bootstrap intervals |
+| `engine_backtest.py`, `experiment_commands.py` | Weekly full-engine backtest on a drifting book (next-close fills, untraded when a check fails), and the commands for all three experiments |
 | `views_llm.py` | Formula adapter for the LLM agents: commodity forecast -> one group view (Q = β × forecast); `unified_view_set` applies the critic's verdicts (drop / widen / pass, fails closed); `llm_*` flags; matured outcomes for trust |
 | `backtest.py`, `evaluate.py`, `stress.py` | Monthly equal-weight sleeve, next-close hedge simulation, HE/drawdown/costs, paired stationary bootstrap, stress runner |
 | `demo.py`, `__main__.py` | Synthetic data and command-line entry points |
@@ -131,8 +138,7 @@ The input formats (returns, portfolio state and the view set) are described in [
 ## Still to build
 
 - A curve proxy so the WTI-slope view continues after 2024-04-05 (team decision).
-- A weekly backtest of the whole engine.
-- Calibrated flag rules and the Markov regime model.
+- The Markov regime model (the volatility and correlation flags and their fitted rule exist; log entries 42–44).
 - Rebalancing on drift or events.
 - The explainer LLM.
 - The PM workflow (risk gate, PM approval, simulated orders).

@@ -1,0 +1,20 @@
+{
+  "rules": {
+    "high_vol": 0.0,
+    "oil_correlation_drop": -0.125
+  },
+  "n_decisions": 104,
+  "flag_frequency": {
+    "high_vol": 0.0,
+    "oil_correlation_drop": 0.6634615384615384
+  },
+  "first_fill": "2011-12-27T21:00:00+00:00",
+  "last_session": "2013-12-31T21:00:00+00:00",
+  "he_with_rules": 0.3308201861871356,
+  "he_without_flags": 0.3260490011508488,
+  "spec_sha256": "9a51aafcd4a59ca004bf1bdee77571aa77fc8636b3ca6a0206f5632a3be57150",
+  "ai_rules": {
+    "llm_vol_spike": 0.0,
+    "llm_oil_equity_decoupling": -0.125
+  }
+}

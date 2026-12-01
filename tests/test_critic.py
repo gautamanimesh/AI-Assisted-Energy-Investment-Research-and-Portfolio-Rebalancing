@@ -34,7 +34,7 @@ def synthesis(stamp=STAMP, status="ok", with_gas=False):
         commodities["henry_hub"] = {"mean_pct": 3.0, "combined_std_pct": 4.0, "prob_up": .6, "evidence": {EVIDENCE: PUBLIC}}
     return {"agent_id": "synthesizer", "decision_at": stamp, "status": status, "commodities": commodities, "links": [],
             "conflict": .3, "regime_probabilities": {"supply_shock": .1, "demand_shock": .1, "vol_spike": .7,
-                                                     "regional_gas_decoupling": .1}}
+                                                     "regional_gas_decoupling": .1, "oil_equity_decoupling": .1}}
 
 
 def packet(available_at=PUBLIC, item_id=EVIDENCE):

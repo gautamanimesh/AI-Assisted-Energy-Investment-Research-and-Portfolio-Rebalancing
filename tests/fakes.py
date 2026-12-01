@@ -76,7 +76,7 @@ class FakeSynthesizer:
                                          for c in given["in_scope"]],
                            "conflict": float(rng.uniform(0, .4)),
                            "regime_probabilities": {"supply_shock": .1, "demand_shock": .2, "vol_spike": float(rng.uniform(.4, .8)),
-                                                    "regional_gas_decoupling": .1},
+                                                    "regional_gas_decoupling": .1, "oil_equity_decoupling": .2},
                            "abstain": False})
 
 

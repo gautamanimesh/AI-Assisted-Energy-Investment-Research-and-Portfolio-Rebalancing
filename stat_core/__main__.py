@@ -22,7 +22,8 @@ def save_json(path, value):
 
 def main():
     parser = argparse.ArgumentParser(description="Offline hedging-engine research and proposal tool")
-    parser.add_argument("command", choices=["demo", "propose", "stress", "eia-views"])
+    from .experiment_commands import COMMANDS, add_arguments, run as run_experiment
+    parser.add_argument("command", choices=["demo", "propose", "stress", "eia-views", *COMMANDS])
     parser.add_argument("--config")
     parser.add_argument("--returns", help="Wide CSV of decimal returns, with available_at timestamps")
     parser.add_argument("--state", help="JSON: decision_at, current_positions and optional engine arguments")
@@ -31,10 +32,14 @@ def main():
     parser.add_argument("--eia-rules", help="eia-views: rules file (default stat_core/eia_views.yaml)")
     parser.add_argument("--decision-at", help="eia-views: one timezone-aware decision time; omit for every Friday close")
     parser.add_argument("--output", help="New output directory (never overwrites)")
+    add_arguments(parser)
     args = parser.parse_args()
     config = load_config(args.config)
     suffix = datetime.now(timezone.utc).strftime("%Y%m%dT%H%M%S%fZ")
     output = Path(args.output or f"outputs/{args.command}_{suffix}")
+    if args.command in COMMANDS:
+        run_experiment(args, config, output, parser)
+        return
     if args.command == "eia-views":
         if not args.returns:
             parser.error("eia-views requires --returns")
