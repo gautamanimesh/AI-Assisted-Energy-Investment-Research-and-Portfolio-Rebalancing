@@ -31,7 +31,7 @@ from .agent_common import (answer_status, finite, json_hash, require_pinned, sam
 
 ROOT = Path(__file__).resolve().parents[2]
 SETTINGS = ROOT / "config" / "synthesizer.yaml"
-PROMPT_VERSION = "synthesizer_v1"
+PROMPT_VERSION = "synthesizer_v2"  # v2 adds oil_equity_decoupling (PROJECT_LOG entry 43)
 MARKER = "\nINPUT (JSON):\n"
 REQUIRED = ("agent_id", "provider", "samples", "horizon_days", "min_valid_samples", "abstain_share",
             "max_abs_expected_pct", "max_links", "link_report_share", "regime_flag_threshold", "regimes",
@@ -50,7 +50,7 @@ Do two jobs.
 
 Then give:
 - conflict: from 0 to 1, how strongly good evidence conflicts across the specialists (0 = consistent, 1 = flatly contradictory). With one specialist, rate conflict within its own evidence.
-- regime_probabilities, each the probability within the 21 trading days: supply_shock, demand_shock, vol_spike (realised volatility rising well above recent levels), regional_gas_decoupling (US gas prices moving apart from global gas and from oil).
+- regime_probabilities, each the probability within the 21 trading days: supply_shock, demand_shock, vol_spike (realised volatility rising well above recent levels), regional_gas_decoupling (US gas prices moving apart from global gas and from oil), oil_equity_decoupling (US energy stocks moving apart from oil prices, so that oil explains less of their moves than usual).
 - abstain: true if the input gives no basis for a view. Still fill in the numbers with your best neutral estimate.
 
 Write the reconciliation and the links before any number. Be calibrated: move a specialist's forecast only as far as the evidence justifies.
@@ -79,6 +79,7 @@ class RegimeProbabilities(BaseModel):
     demand_shock: float
     vol_spike: float
     regional_gas_decoupling: float
+    oil_equity_decoupling: float
 
 
 class SynthesisAnswer(BaseModel):

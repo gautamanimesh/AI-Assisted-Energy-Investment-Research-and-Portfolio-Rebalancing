@@ -20,7 +20,7 @@ max_abs_expected_pct: 40       # a reconciled 21-day forecast beyond +-40% is in
 max_links: 4
 link_report_share: 0.5         # a link is reported if at least half the valid answers propose it
 regime_flag_threshold: 0.5     # mean probability above this raises an llm_<regime> flag
-regimes: [supply_shock, demand_shock, vol_spike, regional_gas_decoupling]
+regimes: [supply_shock, demand_shock, vol_spike, regional_gas_decoupling, oil_equity_decoupling]
 mechanism_map: config/mechanism_map.yaml
 
 # Each commodity's forecast becomes ONE equity group view by formula (stat_core/views_llm.py):
