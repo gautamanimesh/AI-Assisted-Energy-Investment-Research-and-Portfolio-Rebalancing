@@ -67,6 +67,7 @@ Entries are not edited after the fact. If something changes, add a new entry tha
 | 42 | 2026-11-30 | BUILD | Experiments built and pre-registered: flag rules, hedge experiment, full-engine backtest, agent replay | Method |
 | 43 | 2026-11-30 | DECISION | Flag rule fitted on 2011–2013; the AI gets the question the hedge depends on | Method, Limitations |
 | 44 | 2026-11-30 | TEST | Statistical flag rule on the stress windows: small gains everywhere, none significant | Results, Limitations |
+| 45 | 2026-12-01 | BUILD | First full draft of the report, written from this log | All |
 
 ---
 
@@ -911,3 +912,13 @@ Entries are not edited after the fact. If something changes, add a new entry tha
   - The windows are short; COVID has 18 weekly decisions.
   - One rule was tested, fitted on 104 weeks, on a coarse k grid.
 - **Report:** Results (hedging), Limitations.
+
+### 45 · 2026-12-01 · BUILD · First full draft of the report, written from this log
+- **What:** a first draft of the final report, so teammates can catch up. It's a shared Claude Doc ("Final Report Draft: AI-Assisted Energy Research and Hedging"). Narender has the link.
+  - **Sections:** introduction, data, the hedging engine, views and the AI agents, evaluation design, results so far, limitations, governance, and still to do. Each names the log entries behind it.
+  - **Two exhibits:**
+    - a chart of each dynamic method's HE gain over static, with 95% intervals, across the three windows (entries 26 and 44);
+    - a diagram of the weekly flow from the AI agents through the formulas to the proposal.
+- **Not in it yet:** the AI results (Section 6.6), the submission length, and anything that depends on the four open team decisions (τ, models, view format, departures from the workflow report).
+- **Why / thinking:** the log is the record of decisions. The draft turns it into report order, so the team can review the argument before the AI results arrive. `Report.docx` was left untouched.
+- **Report:** all sections.
