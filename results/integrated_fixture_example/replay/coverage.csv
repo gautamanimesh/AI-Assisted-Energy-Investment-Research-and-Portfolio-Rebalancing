@@ -1,0 +1,7 @@
+decision_at,fill_at,agent_usable,status,news_items,statistical_flags,agent_flags
+2026-09-04 20:00:00+00:00,2026-09-08 20:00:00+00:00,True,approved_evidence,0,,oil_correlation_drop
+2026-09-11 20:00:00+00:00,2026-09-14 20:00:00+00:00,True,approved_evidence,0,,oil_correlation_drop
+2026-09-18 20:00:00+00:00,2026-09-21 20:00:00+00:00,True,approved_evidence,0,,oil_correlation_drop
+2026-09-25 20:00:00+00:00,2026-09-28 20:00:00+00:00,True,approved_evidence,0,,oil_correlation_drop
+2026-10-02 20:00:00+00:00,2026-10-05 20:00:00+00:00,True,approved_evidence,0,,high_vol
+2026-10-09 20:00:00+00:00,2026-10-12 20:00:00+00:00,True,approved_evidence,0,high_vol,oil_correlation_drop

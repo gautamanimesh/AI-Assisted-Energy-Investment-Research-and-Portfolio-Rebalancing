@@ -1,0 +1,8 @@
+{
+  "training_end": "2013-12-31",
+  "method": "rolling_ols_252",
+  "k": {
+    "oil_correlation_drop": -0.25,
+    "high_vol": 0
+  }
+}

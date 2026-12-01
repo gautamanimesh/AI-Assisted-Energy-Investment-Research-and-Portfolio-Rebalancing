@@ -669,3 +669,6 @@ Entries are not edited after the fact. If something changes, add a new entry tha
   - both providers feeding the same checks.
 - **Also:** `google-genai` 3.3.0 and `anthropic` 2.8.0 are now installed in the local venv. Both were already listed in `requirements.txt`.
 - **Report:** Method (model choice and the clean window), Limitations.
+
+## Integration entry — 2026-12-01
+Integrated teammate's GDELT snapshot and evidence-first ingestion with newly implemented gas specialist, synthesis, critic, controlled replay and PM simulation gate. Chose 21-day group views, next-close execution, provisional daily tau=0.05/252. Portable default rolling OLS 252; original GJR-DCC remains selectable. Kept fixture results separate from real AI performance. See `docs/INTEGRATION_NOTES.md` and `RUN_DEMO.md` for complete decisions and limitations.

@@ -1,0 +1,16 @@
+pandas>=2.2,<3
+numpy>=1.26
+scipy
+scikit-learn
+statsmodels
+pydantic>=2
+pyyaml
+requests
+python-dotenv
+matplotlib
+jupyterlab
+nbformat
+ipykernel
+google-genai
+yfinance
+pytest

@@ -1,0 +1,9 @@
+{
+  "decision_at": "2026-11-13T21:00:00+00:00",
+  "market_through": "2026-11-13T21:00:00+00:00",
+  "news_source": "CACHED snapshots",
+  "news_errors": [],
+  "refresh_market": false,
+  "eia_source": "frozen snapshot, not refreshed",
+  "method": "rolling_ols_252"
+}

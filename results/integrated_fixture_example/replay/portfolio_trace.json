@@ -1,0 +1,1730 @@
+[
+  {
+    "arm": "statistical_eia",
+    "decision_at": "2026-09-04 20:00:00+00:00",
+    "source": "EIA statistical views",
+    "status": "ready_for_risk_and_pm_review",
+    "proposal": {
+      "decision_at": "2026-09-04T20:00:00+00:00",
+      "data_through": "2026-09-04T20:00:00+00:00",
+      "config_sha256": "024a14ed7e461b8b662b7b953ff5004b3dfd287b2e4b4125bc5715922bb1fbf2",
+      "equity_weights": {
+        "XOM": 0.07805427033941531,
+        "CVX": 0.09894440215411084,
+        "COP": 0.06543793020060813,
+        "EOG": 0.07641285074343894,
+        "OXY": 0.055260641428489986,
+        "DVN": 0.06361521087192835,
+        "EQT": 0.15,
+        "SLB": 0.1247422571105669,
+        "HAL": 0.07784606347721067,
+        "VLO": 0.10148845263397764,
+        "MPC": 0.1081979210402532
+      },
+      "hedge_ratios": {
+        "USO": 0.26778666828294406,
+        "UNG": 0.051407341046566156
+      },
+      "base_hedge_ratios": {
+        "USO": 0.26778666828294406,
+        "UNG": 0.051407341046566156
+      },
+      "target_positions": {
+        "XOM": 0.07805427033941531,
+        "CVX": 0.09894440215411084,
+        "COP": 0.06543793020060813,
+        "EOG": 0.07641285074343894,
+        "OXY": 0.055260641428489986,
+        "DVN": 0.06361521087192835,
+        "EQT": 0.15,
+        "SLB": 0.1247422571105669,
+        "HAL": 0.07784606347721067,
+        "VLO": 0.10148845263397764,
+        "MPC": 0.1081979210402532,
+        "USO": -0.26778666828294406,
+        "UNG": -0.051407341046566156
+      },
+      "trade_deltas": {
+        "XOM": 0.07805427033941531,
+        "CVX": 0.09894440215411084,
+        "COP": 0.06543793020060813,
+        "EOG": 0.07641285074343894,
+        "OXY": 0.055260641428489986,
+        "DVN": 0.06361521087192835,
+        "EQT": 0.15,
+        "SLB": 0.1247422571105669,
+        "HAL": 0.07784606347721067,
+        "VLO": 0.10148845263397764,
+        "MPC": 0.1081979210402532,
+        "USO": -0.26778666828294406,
+        "UNG": -0.051407341046566156
+      },
+      "expected_returns_daily": {
+        "XOM": 0.00047482107811183205,
+        "CVX": 0.0004433071631441449,
+        "COP": 0.0005917665707978558,
+        "EOG": 0.0005356033382366723,
+        "OXY": 0.0006386687381395099,
+        "DVN": 0.0006516389439499257,
+        "EQT": 0.00038655175946265884,
+        "SLB": 0.00046119938233742683,
+        "HAL": 0.0006003210317004144,
+        "VLO": 0.0006011280499005636,
+        "MPC": 0.0005786186947085593
+      },
+      "net_commodity_betas": {
+        "USO": -0.031073686634573716,
+        "UNG": 0.059872092149072666
+      },
+      "trust_scores": {
+        "eia_crude_inventory": 1.0,
+        "eia_gas_storage": 1.0,
+        "eia_crack_spread": 1.0
+      },
+      "turnover": 1.31919400932951,
+      "estimated_cost_fraction": 0.0006595970046647551,
+      "checks": {
+        "finite": {
+          "passed": true,
+          "reason": "All proposed positions must be finite"
+        },
+        "equity_budget": {
+          "passed": true,
+          "reason": "Equity sleeve must sum to one"
+        },
+        "long_only": {
+          "passed": true,
+          "reason": "Equities must be long only"
+        },
+        "name_cap": {
+          "passed": true,
+          "reason": "Each equity <= 15%"
+        },
+        "subsector_cap": {
+          "passed": true,
+          "reason": "Each subsector <= 40%"
+        },
+        "net_beta": {
+          "passed": true,
+          "reason": "Absolute net commodity betas <= 0.2"
+        },
+        "hedge_band": {
+          "passed": true,
+          "reason": "Adjusted h must stay inside the configured band"
+        },
+        "turnover": {
+          "passed": true,
+          "reason": "Initial funding exemption explicitly requested"
+        }
+      },
+      "status": "ready_for_risk_and_pm_review",
+      "diagnostics": {
+        "observations": 3821,
+        "risk_model": "ledoit_wolf",
+        "hedge_method": "rolling_ols_252",
+        "prior_source": "equal-weight reference (not market-cap equilibrium)",
+        "solver_status": "optimal_scipy_slsqp",
+        "view_ids": [
+          "eia_crude_inventory:2026-09-04T20:00:00+00:00",
+          "eia_gas_storage:2026-09-04T20:00:00+00:00",
+          "eia_crack_spread:2026-09-04T20:00:00+00:00"
+        ],
+        "forecast_horizon_days": 21,
+        "risk_multiplier": 1.0,
+        "flag_adjustments": {
+          "USO": 0.0,
+          "UNG": 0.0
+        },
+        "unmapped_flags": [],
+        "initial_funding_exemption": true,
+        "cost_model": "linear notional costs; no extra ETF roll charge; borrow/financing excluded"
+      },
+      "execution_policy": "PM approval required; next available close fill; returns accrue after that close",
+      "simulated_only": true
+    },
+    "approval": "hypothetical historical replay, not human authorization"
+  },
+  {
+    "arm": "statistical_eia",
+    "decision_at": "2026-09-11 20:00:00+00:00",
+    "source": "EIA statistical views",
+    "status": "ready_for_risk_and_pm_review",
+    "proposal": {
+      "decision_at": "2026-09-11T20:00:00+00:00",
+      "data_through": "2026-09-11T20:00:00+00:00",
+      "config_sha256": "024a14ed7e461b8b662b7b953ff5004b3dfd287b2e4b4125bc5715922bb1fbf2",
+      "equity_weights": {
+        "XOM": 0.08028125315095928,
+        "CVX": 0.10049965309563834,
+        "COP": 0.06625812433169824,
+        "EOG": 0.07711598467006921,
+        "OXY": 0.05600273455822331,
+        "DVN": 0.06572371046374255,
+        "EQT": 0.1464811420206976,
+        "SLB": 0.12191970786780162,
+        "HAL": 0.07547448480480143,
+        "VLO": 0.10302991763928208,
+        "MPC": 0.10721328739708631
+      },
+      "hedge_ratios": {
+        "USO": 0.2629582192725468,
+        "UNG": 0.05226007843903617
+      },
+      "base_hedge_ratios": {
+        "USO": 0.2629582192725468,
+        "UNG": 0.05226007843903617
+      },
+      "target_positions": {
+        "XOM": 0.08028125315095928,
+        "CVX": 0.10049965309563834,
+        "COP": 0.06625812433169824,
+        "EOG": 0.07711598467006921,
+        "OXY": 0.05600273455822331,
+        "DVN": 0.06572371046374255,
+        "EQT": 0.1464811420206976,
+        "SLB": 0.12191970786780162,
+        "HAL": 0.07547448480480143,
+        "VLO": 0.10302991763928208,
+        "MPC": 0.10721328739708631,
+        "USO": -0.2629582192725468,
+        "UNG": -0.05226007843903617
+      },
+      "trade_deltas": {
+        "XOM": -1.3877787807814457e-17,
+        "CVX": 0.0,
+        "COP": 0.0,
+        "EOG": -4.163336342344337e-17,
+        "OXY": -6.938893903907228e-18,
+        "DVN": 1.3877787807814457e-17,
+        "EQT": 0.0,
+        "SLB": 1.3877787807814457e-17,
+        "HAL": 4.163336342344337e-17,
+        "VLO": -4.163336342344337e-17,
+        "MPC": -2.7755575615628914e-17,
+        "USO": 0.004828449010397251,
+        "UNG": -0.0008527373924700141
+      },
+      "expected_returns_daily": {
+        "XOM": 0.00047089331116762997,
+        "CVX": 0.00043937708710949086,
+        "COP": 0.0005861536866487288,
+        "EOG": 0.0005310781821116595,
+        "OXY": 0.0006360043368208607,
+        "DVN": 0.0006465047924860719,
+        "EQT": 0.00038143054742691677,
+        "SLB": 0.00045997565246782185,
+        "HAL": 0.0005946002876370648,
+        "VLO": 0.000608520417080169,
+        "MPC": 0.0005836779840688213
+      },
+      "net_commodity_betas": {
+        "USO": -0.015293069060848957,
+        "UNG": 0.041743757990903324
+      },
+      "trust_scores": {
+        "eia_crude_inventory": 1.0,
+        "eia_gas_storage": 1.0,
+        "eia_crack_spread": 1.0
+      },
+      "turnover": 0.005681186402867466,
+      "estimated_cost_fraction": 2.840593201433733e-06,
+      "checks": {
+        "finite": {
+          "passed": true,
+          "reason": "All proposed positions must be finite"
+        },
+        "equity_budget": {
+          "passed": true,
+          "reason": "Equity sleeve must sum to one"
+        },
+        "long_only": {
+          "passed": true,
+          "reason": "Equities must be long only"
+        },
+        "name_cap": {
+          "passed": true,
+          "reason": "Each equity <= 15%"
+        },
+        "subsector_cap": {
+          "passed": true,
+          "reason": "Each subsector <= 40%"
+        },
+        "net_beta": {
+          "passed": true,
+          "reason": "Absolute net commodity betas <= 0.2"
+        },
+        "hedge_band": {
+          "passed": true,
+          "reason": "Adjusted h must stay inside the configured band"
+        },
+        "turnover": {
+          "passed": true,
+          "reason": "Sum of absolute equity and hedge trades <= 20%"
+        }
+      },
+      "status": "ready_for_risk_and_pm_review",
+      "diagnostics": {
+        "observations": 3825,
+        "risk_model": "ledoit_wolf",
+        "hedge_method": "rolling_ols_252",
+        "prior_source": "equal-weight reference (not market-cap equilibrium)",
+        "solver_status": "optimal_scipy_slsqp",
+        "view_ids": [
+          "eia_crude_inventory:2026-09-11T20:00:00+00:00",
+          "eia_gas_storage:2026-09-11T20:00:00+00:00",
+          "eia_crack_spread:2026-09-11T20:00:00+00:00"
+        ],
+        "forecast_horizon_days": 21,
+        "risk_multiplier": 1.0,
+        "flag_adjustments": {
+          "USO": 0.0,
+          "UNG": 0.0
+        },
+        "unmapped_flags": [],
+        "initial_funding_exemption": false,
+        "cost_model": "linear notional costs; no extra ETF roll charge; borrow/financing excluded"
+      },
+      "execution_policy": "PM approval required; next available close fill; returns accrue after that close",
+      "simulated_only": true
+    },
+    "approval": "hypothetical historical replay, not human authorization"
+  },
+  {
+    "arm": "statistical_eia",
+    "decision_at": "2026-09-18 20:00:00+00:00",
+    "source": "EIA statistical views",
+    "status": "ready_for_risk_and_pm_review",
+    "proposal": {
+      "decision_at": "2026-09-18T20:00:00+00:00",
+      "data_through": "2026-09-18T20:00:00+00:00",
+      "config_sha256": "024a14ed7e461b8b662b7b953ff5004b3dfd287b2e4b4125bc5715922bb1fbf2",
+      "equity_weights": {
+        "XOM": 0.08044062420893344,
+        "CVX": 0.10037304834612026,
+        "COP": 0.06464158332323643,
+        "EOG": 0.07573356283524157,
+        "OXY": 0.05394681161571078,
+        "DVN": 0.0653980239802551,
+        "EQT": 0.1392163528738962,
+        "SLB": 0.11822420156398748,
+        "HAL": 0.07334927489708103,
+        "VLO": 0.11245983214415273,
+        "MPC": 0.11621668421138483
+      },
+      "hedge_ratios": {
+        "USO": 0.27053081032892445,
+        "UNG": 0.05131539612585452
+      },
+      "base_hedge_ratios": {
+        "USO": 0.27053081032892445,
+        "UNG": 0.05131539612585452
+      },
+      "target_positions": {
+        "XOM": 0.08044062420893344,
+        "CVX": 0.10037304834612026,
+        "COP": 0.06464158332323643,
+        "EOG": 0.07573356283524157,
+        "OXY": 0.05394681161571078,
+        "DVN": 0.0653980239802551,
+        "EQT": 0.1392163528738962,
+        "SLB": 0.11822420156398748,
+        "HAL": 0.07334927489708103,
+        "VLO": 0.11245983214415273,
+        "MPC": 0.11621668421138483,
+        "USO": -0.27053081032892445,
+        "UNG": -0.05131539612585452
+      },
+      "trade_deltas": {
+        "XOM": -1.3877787807814457e-17,
+        "CVX": -6.938893903907228e-17,
+        "COP": 1.3877787807814457e-17,
+        "EOG": 0.0,
+        "OXY": 6.938893903907228e-18,
+        "DVN": 0.0,
+        "EQT": 0.0,
+        "SLB": 0.0,
+        "HAL": -1.3877787807814457e-17,
+        "VLO": -3.7470027081099033e-16,
+        "MPC": 1.3877787807814457e-17,
+        "USO": -0.007572591056377642,
+        "UNG": 0.0009446823131816495
+      },
+      "expected_returns_daily": {
+        "XOM": 0.0004854664708113348,
+        "CVX": 0.0004546568155673632,
+        "COP": 0.0006097509460762414,
+        "EOG": 0.0005506642946321846,
+        "OXY": 0.0006531113238393209,
+        "DVN": 0.0006653851403844438,
+        "EQT": 0.0003959978400359183,
+        "SLB": 0.00047822403198368634,
+        "HAL": 0.0006078716698491489,
+        "VLO": 0.0006216234467795516,
+        "MPC": 0.0005974502259496065
+      },
+      "net_commodity_betas": {
+        "USO": -0.004111590297281531,
+        "UNG": 0.05463914093450861
+      },
+      "trust_scores": {
+        "eia_crude_inventory": 1.0,
+        "eia_gas_storage": 1.0,
+        "eia_crack_spread": 1.0
+      },
+      "turnover": 0.008517273369559798,
+      "estimated_cost_fraction": 4.2586366847798995e-06,
+      "checks": {
+        "finite": {
+          "passed": true,
+          "reason": "All proposed positions must be finite"
+        },
+        "equity_budget": {
+          "passed": true,
+          "reason": "Equity sleeve must sum to one"
+        },
+        "long_only": {
+          "passed": true,
+          "reason": "Equities must be long only"
+        },
+        "name_cap": {
+          "passed": true,
+          "reason": "Each equity <= 15%"
+        },
+        "subsector_cap": {
+          "passed": true,
+          "reason": "Each subsector <= 40%"
+        },
+        "net_beta": {
+          "passed": true,
+          "reason": "Absolute net commodity betas <= 0.2"
+        },
+        "hedge_band": {
+          "passed": true,
+          "reason": "Adjusted h must stay inside the configured band"
+        },
+        "turnover": {
+          "passed": true,
+          "reason": "Sum of absolute equity and hedge trades <= 20%"
+        }
+      },
+      "status": "ready_for_risk_and_pm_review",
+      "diagnostics": {
+        "observations": 3830,
+        "risk_model": "ledoit_wolf",
+        "hedge_method": "rolling_ols_252",
+        "prior_source": "equal-weight reference (not market-cap equilibrium)",
+        "solver_status": "optimal_scipy_slsqp",
+        "view_ids": [
+          "eia_crude_inventory:2026-09-18T20:00:00+00:00",
+          "eia_gas_storage:2026-09-18T20:00:00+00:00",
+          "eia_crack_spread:2026-09-18T20:00:00+00:00"
+        ],
+        "forecast_horizon_days": 21,
+        "risk_multiplier": 1.0,
+        "flag_adjustments": {
+          "USO": 0.0,
+          "UNG": 0.0
+        },
+        "unmapped_flags": [],
+        "initial_funding_exemption": false,
+        "cost_model": "linear notional costs; no extra ETF roll charge; borrow/financing excluded"
+      },
+      "execution_policy": "PM approval required; next available close fill; returns accrue after that close",
+      "simulated_only": true
+    },
+    "approval": "hypothetical historical replay, not human authorization"
+  },
+  {
+    "arm": "statistical_eia",
+    "decision_at": "2026-09-25 20:00:00+00:00",
+    "source": "EIA statistical views",
+    "status": "ready_for_risk_and_pm_review",
+    "proposal": {
+      "decision_at": "2026-09-25T20:00:00+00:00",
+      "data_through": "2026-09-25T20:00:00+00:00",
+      "config_sha256": "024a14ed7e461b8b662b7b953ff5004b3dfd287b2e4b4125bc5715922bb1fbf2",
+      "equity_weights": {
+        "XOM": 0.08197550202682992,
+        "CVX": 0.1012157857431872,
+        "COP": 0.0648185232041882,
+        "EOG": 0.07552381391546262,
+        "OXY": 0.05382304189827754,
+        "DVN": 0.06495007079257555,
+        "EQT": 0.14174665523609215,
+        "SLB": 0.11825721474468832,
+        "HAL": 0.07229268793930847,
+        "VLO": 0.11122197948815589,
+        "MPC": 0.11417472501123412
+      },
+      "hedge_ratios": {
+        "USO": 0.27054741059243814,
+        "UNG": 0.0493183134562556
+      },
+      "base_hedge_ratios": {
+        "USO": 0.27054741059243814,
+        "UNG": 0.0493183134562556
+      },
+      "target_positions": {
+        "XOM": 0.08197550202682992,
+        "CVX": 0.1012157857431872,
+        "COP": 0.0648185232041882,
+        "EOG": 0.07552381391546262,
+        "OXY": 0.05382304189827754,
+        "DVN": 0.06495007079257555,
+        "EQT": 0.14174665523609215,
+        "SLB": 0.11825721474468832,
+        "HAL": 0.07229268793930847,
+        "VLO": 0.11122197948815589,
+        "MPC": 0.11417472501123412,
+        "USO": -0.27054741059243814,
+        "UNG": -0.0493183134562556
+      },
+      "trade_deltas": {
+        "XOM": 0.0,
+        "CVX": 0.0,
+        "COP": 0.0,
+        "EOG": 0.0,
+        "OXY": 0.0,
+        "DVN": 0.0,
+        "EQT": 0.0,
+        "SLB": 0.0,
+        "HAL": 5.551115123125783e-17,
+        "VLO": 0.0,
+        "MPC": 0.0,
+        "USO": -1.6600263513688596e-05,
+        "UNG": 0.001997082669598922
+      },
+      "expected_returns_daily": {
+        "XOM": 0.0004905144137335812,
+        "CVX": 0.00045913754346381164,
+        "COP": 0.0006167607239022494,
+        "EOG": 0.0005571606936091697,
+        "OXY": 0.0006604001645223571,
+        "DVN": 0.0006693671993900574,
+        "EQT": 0.0003867201571540164,
+        "SLB": 0.0004703179379955881,
+        "HAL": 0.0005988416545088391,
+        "VLO": 0.0006332312357378019,
+        "MPC": 0.000609565620668683
+      },
+      "net_commodity_betas": {
+        "USO": 0.019201592417637636,
+        "UNG": 0.06358527117934884
+      },
+      "trust_scores": {
+        "eia_crude_inventory": 1.0,
+        "eia_gas_storage": 1.0,
+        "eia_crack_spread": 1.0
+      },
+      "turnover": 0.0020136829331126663,
+      "estimated_cost_fraction": 1.006841466556333e-06,
+      "checks": {
+        "finite": {
+          "passed": true,
+          "reason": "All proposed positions must be finite"
+        },
+        "equity_budget": {
+          "passed": true,
+          "reason": "Equity sleeve must sum to one"
+        },
+        "long_only": {
+          "passed": true,
+          "reason": "Equities must be long only"
+        },
+        "name_cap": {
+          "passed": true,
+          "reason": "Each equity <= 15%"
+        },
+        "subsector_cap": {
+          "passed": true,
+          "reason": "Each subsector <= 40%"
+        },
+        "net_beta": {
+          "passed": true,
+          "reason": "Absolute net commodity betas <= 0.2"
+        },
+        "hedge_band": {
+          "passed": true,
+          "reason": "Adjusted h must stay inside the configured band"
+        },
+        "turnover": {
+          "passed": true,
+          "reason": "Sum of absolute equity and hedge trades <= 20%"
+        }
+      },
+      "status": "ready_for_risk_and_pm_review",
+      "diagnostics": {
+        "observations": 3835,
+        "risk_model": "ledoit_wolf",
+        "hedge_method": "rolling_ols_252",
+        "prior_source": "equal-weight reference (not market-cap equilibrium)",
+        "solver_status": "optimal_scipy_slsqp",
+        "view_ids": [
+          "eia_crude_inventory:2026-09-25T20:00:00+00:00",
+          "eia_gas_storage:2026-09-25T20:00:00+00:00",
+          "eia_crack_spread:2026-09-25T20:00:00+00:00"
+        ],
+        "forecast_horizon_days": 21,
+        "risk_multiplier": 1.0,
+        "flag_adjustments": {
+          "USO": 0.0,
+          "UNG": 0.0
+        },
+        "unmapped_flags": [],
+        "initial_funding_exemption": false,
+        "cost_model": "linear notional costs; no extra ETF roll charge; borrow/financing excluded"
+      },
+      "execution_policy": "PM approval required; next available close fill; returns accrue after that close",
+      "simulated_only": true
+    },
+    "approval": "hypothetical historical replay, not human authorization"
+  },
+  {
+    "arm": "statistical_eia",
+    "decision_at": "2026-10-02 20:00:00+00:00",
+    "source": "EIA statistical views",
+    "status": "ready_for_risk_and_pm_review",
+    "proposal": {
+      "decision_at": "2026-10-02T20:00:00+00:00",
+      "data_through": "2026-10-02T20:00:00+00:00",
+      "config_sha256": "024a14ed7e461b8b662b7b953ff5004b3dfd287b2e4b4125bc5715922bb1fbf2",
+      "equity_weights": {
+        "XOM": 0.08170431704646361,
+        "CVX": 0.10011948282018292,
+        "COP": 0.06437780017547147,
+        "EOG": 0.07498792222621795,
+        "OXY": 0.055033792377331976,
+        "DVN": 0.06541000781513202,
+        "EQT": 0.14083642447960446,
+        "SLB": 0.11055737282502087,
+        "HAL": 0.07012199960000683,
+        "VLO": 0.11456431061934493,
+        "MPC": 0.12228657001522313
+      },
+      "hedge_ratios": {
+        "USO": 0.27252909147638354,
+        "UNG": 0.04931548943954319
+      },
+      "base_hedge_ratios": {
+        "USO": 0.27252909147638354,
+        "UNG": 0.04931548943954319
+      },
+      "target_positions": {
+        "XOM": 0.08170431704646361,
+        "CVX": 0.10011948282018292,
+        "COP": 0.06437780017547147,
+        "EOG": 0.07498792222621795,
+        "OXY": 0.055033792377331976,
+        "DVN": 0.06541000781513202,
+        "EQT": 0.14083642447960446,
+        "SLB": 0.11055737282502087,
+        "HAL": 0.07012199960000683,
+        "VLO": 0.11456431061934493,
+        "MPC": 0.12228657001522313,
+        "USO": -0.27252909147638354,
+        "UNG": -0.04931548943954319
+      },
+      "trade_deltas": {
+        "XOM": -1.3877787807814457e-17,
+        "CVX": 2.7755575615628914e-17,
+        "COP": -1.3877787807814457e-17,
+        "EOG": 1.3877787807814457e-17,
+        "OXY": -6.938893903907228e-18,
+        "DVN": -1.3877787807814457e-17,
+        "EQT": 2.220446049250313e-16,
+        "SLB": 1.3877787807814457e-17,
+        "HAL": 1.3877787807814457e-17,
+        "VLO": 0.0,
+        "MPC": 0.0,
+        "USO": -0.0019816808839454025,
+        "UNG": 2.8240167124077287e-06
+      },
+      "expected_returns_daily": {
+        "XOM": 0.0004859734366341685,
+        "CVX": 0.0004599000072090529,
+        "COP": 0.0006163357966569114,
+        "EOG": 0.0005616258847550338,
+        "OXY": 0.0006772360621119043,
+        "DVN": 0.0006679724784280407,
+        "EQT": 0.00039482371724131494,
+        "SLB": 0.00046790686207207185,
+        "HAL": 0.0005994086090456071,
+        "VLO": 0.0006432646283314725,
+        "MPC": 0.0006203622112082235
+      },
+      "net_commodity_betas": {
+        "USO": 0.05166150293352617,
+        "UNG": 0.019241536736148597
+      },
+      "trust_scores": {
+        "eia_crude_inventory": 1.0,
+        "eia_gas_storage": 1.0,
+        "eia_crack_spread": 1.0
+      },
+      "turnover": 0.0019845049006581503,
+      "estimated_cost_fraction": 9.922524503290752e-07,
+      "checks": {
+        "finite": {
+          "passed": true,
+          "reason": "All proposed positions must be finite"
+        },
+        "equity_budget": {
+          "passed": true,
+          "reason": "Equity sleeve must sum to one"
+        },
+        "long_only": {
+          "passed": true,
+          "reason": "Equities must be long only"
+        },
+        "name_cap": {
+          "passed": true,
+          "reason": "Each equity <= 15%"
+        },
+        "subsector_cap": {
+          "passed": true,
+          "reason": "Each subsector <= 40%"
+        },
+        "net_beta": {
+          "passed": true,
+          "reason": "Absolute net commodity betas <= 0.2"
+        },
+        "hedge_band": {
+          "passed": true,
+          "reason": "Adjusted h must stay inside the configured band"
+        },
+        "turnover": {
+          "passed": true,
+          "reason": "Sum of absolute equity and hedge trades <= 20%"
+        }
+      },
+      "status": "ready_for_risk_and_pm_review",
+      "diagnostics": {
+        "observations": 3840,
+        "risk_model": "ledoit_wolf",
+        "hedge_method": "rolling_ols_252",
+        "prior_source": "equal-weight reference (not market-cap equilibrium)",
+        "solver_status": "optimal_scipy_slsqp",
+        "view_ids": [
+          "eia_crude_inventory:2026-10-02T20:00:00+00:00",
+          "eia_gas_storage:2026-10-02T20:00:00+00:00",
+          "eia_crack_spread:2026-10-02T20:00:00+00:00"
+        ],
+        "forecast_horizon_days": 21,
+        "risk_multiplier": 1.0,
+        "flag_adjustments": {
+          "USO": 0.0,
+          "UNG": 0.0
+        },
+        "unmapped_flags": [],
+        "initial_funding_exemption": false,
+        "cost_model": "linear notional costs; no extra ETF roll charge; borrow/financing excluded"
+      },
+      "execution_policy": "PM approval required; next available close fill; returns accrue after that close",
+      "simulated_only": true
+    },
+    "approval": "hypothetical historical replay, not human authorization"
+  },
+  {
+    "arm": "statistical_eia",
+    "decision_at": "2026-10-09 20:00:00+00:00",
+    "source": "EIA statistical views",
+    "status": "ready_for_risk_and_pm_review",
+    "proposal": {
+      "decision_at": "2026-10-09T20:00:00+00:00",
+      "data_through": "2026-10-09T20:00:00+00:00",
+      "config_sha256": "024a14ed7e461b8b662b7b953ff5004b3dfd287b2e4b4125bc5715922bb1fbf2",
+      "equity_weights": {
+        "XOM": 0.08223201369049683,
+        "CVX": 0.10043007554931699,
+        "COP": 0.06569120073644107,
+        "EOG": 0.07534003604455468,
+        "OXY": 0.055429427743044775,
+        "DVN": 0.06428039504679797,
+        "EQT": 0.14220407577072508,
+        "SLB": 0.10516044799615827,
+        "HAL": 0.06803049245968054,
+        "VLO": 0.11578177062440727,
+        "MPC": 0.12542006433837657
+      },
+      "hedge_ratios": {
+        "USO": 0.27325867010761656,
+        "UNG": 0.047033833618813546
+      },
+      "base_hedge_ratios": {
+        "USO": 0.27325867010761656,
+        "UNG": 0.047033833618813546
+      },
+      "target_positions": {
+        "XOM": 0.08223201369049683,
+        "CVX": 0.10043007554931699,
+        "COP": 0.06569120073644107,
+        "EOG": 0.07534003604455468,
+        "OXY": 0.055429427743044775,
+        "DVN": 0.06428039504679797,
+        "EQT": 0.14220407577072508,
+        "SLB": 0.10516044799615827,
+        "HAL": 0.06803049245968054,
+        "VLO": 0.11578177062440727,
+        "MPC": 0.12542006433837657,
+        "USO": -0.27325867010761656,
+        "UNG": -0.047033833618813546
+      },
+      "trade_deltas": {
+        "XOM": 1.3877787807814457e-17,
+        "CVX": 1.3877787807814457e-17,
+        "COP": 2.7755575615628914e-17,
+        "EOG": -2.7755575615628914e-17,
+        "OXY": 6.938893903907228e-18,
+        "DVN": 2.7755575615628914e-17,
+        "EQT": -2.220446049250313e-16,
+        "SLB": 0.0,
+        "HAL": -2.7755575615628914e-17,
+        "VLO": -1.3877787807814457e-17,
+        "MPC": 0.0,
+        "USO": -0.0007295786312330188,
+        "UNG": 0.0022816558207296445
+      },
+      "expected_returns_daily": {
+        "XOM": 0.0004912522210714528,
+        "CVX": 0.00046645248056275426,
+        "COP": 0.0006234948773981362,
+        "EOG": 0.0005742150333316973,
+        "OXY": 0.0006752605751661882,
+        "DVN": 0.0006731940487214204,
+        "EQT": 0.00039740100153854487,
+        "SLB": 0.0004728892586434671,
+        "HAL": 0.0006076070995866206,
+        "VLO": 0.0006555666796173955,
+        "MPC": 0.0006344935971268349
+      },
+      "net_commodity_betas": {
+        "USO": 0.058499716396654466,
+        "UNG": 0.005820281266183648
+      },
+      "trust_scores": {
+        "eia_crude_inventory": 1.0,
+        "eia_gas_storage": 1.0,
+        "eia_crack_spread": 1.0
+      },
+      "turnover": 0.003011234451963045,
+      "estimated_cost_fraction": 1.5056172259815225e-06,
+      "checks": {
+        "finite": {
+          "passed": true,
+          "reason": "All proposed positions must be finite"
+        },
+        "equity_budget": {
+          "passed": true,
+          "reason": "Equity sleeve must sum to one"
+        },
+        "long_only": {
+          "passed": true,
+          "reason": "Equities must be long only"
+        },
+        "name_cap": {
+          "passed": true,
+          "reason": "Each equity <= 15%"
+        },
+        "subsector_cap": {
+          "passed": true,
+          "reason": "Each subsector <= 40%"
+        },
+        "net_beta": {
+          "passed": true,
+          "reason": "Absolute net commodity betas <= 0.2"
+        },
+        "hedge_band": {
+          "passed": true,
+          "reason": "Adjusted h must stay inside the configured band"
+        },
+        "turnover": {
+          "passed": true,
+          "reason": "Sum of absolute equity and hedge trades <= 20%"
+        }
+      },
+      "status": "ready_for_risk_and_pm_review",
+      "diagnostics": {
+        "observations": 3845,
+        "risk_model": "ledoit_wolf",
+        "hedge_method": "rolling_ols_252",
+        "prior_source": "equal-weight reference (not market-cap equilibrium)",
+        "solver_status": "optimal_scipy_slsqp",
+        "view_ids": [
+          "eia_crude_inventory:2026-10-09T20:00:00+00:00",
+          "eia_gas_storage:2026-10-09T20:00:00+00:00",
+          "eia_crack_spread:2026-10-09T20:00:00+00:00"
+        ],
+        "forecast_horizon_days": 21,
+        "risk_multiplier": 1.0,
+        "flag_adjustments": {
+          "USO": 0.0,
+          "UNG": 0.0
+        },
+        "unmapped_flags": [],
+        "initial_funding_exemption": false,
+        "cost_model": "linear notional costs; no extra ETF roll charge; borrow/financing excluded"
+      },
+      "execution_policy": "PM approval required; next available close fill; returns accrue after that close",
+      "simulated_only": true
+    },
+    "approval": "hypothetical historical replay, not human authorization"
+  },
+  {
+    "arm": "fixture_assisted",
+    "decision_at": "2026-09-04 20:00:00+00:00",
+    "source": "fixture inputs",
+    "status": "ready_for_risk_and_pm_review",
+    "proposal": {
+      "decision_at": "2026-09-04T20:00:00+00:00",
+      "data_through": "2026-09-04T20:00:00+00:00",
+      "config_sha256": "024a14ed7e461b8b662b7b953ff5004b3dfd287b2e4b4125bc5715922bb1fbf2",
+      "equity_weights": {
+        "XOM": 0.15,
+        "CVX": 0.15,
+        "COP": 0.032425886665446366,
+        "EOG": 0.14118302362940136,
+        "OXY": 0.0449004217959875,
+        "DVN": 0.04507072650019145,
+        "EQT": 0.14999999999999997,
+        "SLB": 0.15,
+        "HAL": 0.09163990703369457,
+        "VLO": 0.001809842963736484,
+        "MPC": 0.04297019141154213
+      },
+      "hedge_ratios": {
+        "USO": 0.18991916710404855,
+        "UNG": 0.04012120751170714
+      },
+      "base_hedge_ratios": {
+        "USO": 0.2532255561387314,
+        "UNG": 0.05349494334894286
+      },
+      "target_positions": {
+        "XOM": 0.15,
+        "CVX": 0.15,
+        "COP": 0.032425886665446366,
+        "EOG": 0.14118302362940136,
+        "OXY": 0.0449004217959875,
+        "DVN": 0.04507072650019145,
+        "EQT": 0.14999999999999997,
+        "SLB": 0.15,
+        "HAL": 0.09163990703369457,
+        "VLO": 0.001809842963736484,
+        "MPC": 0.04297019141154213,
+        "USO": -0.18991916710404855,
+        "UNG": -0.04012120751170714
+      },
+      "trade_deltas": {
+        "XOM": 0.15,
+        "CVX": 0.15,
+        "COP": 0.032425886665446366,
+        "EOG": 0.14118302362940136,
+        "OXY": 0.0449004217959875,
+        "DVN": 0.04507072650019145,
+        "EQT": 0.14999999999999997,
+        "SLB": 0.15,
+        "HAL": 0.09163990703369457,
+        "VLO": 0.001809842963736484,
+        "MPC": 0.04297019141154213,
+        "USO": -0.18991916710404855,
+        "UNG": -0.04012120751170714
+      },
+      "expected_returns_daily": {
+        "XOM": 0.00039704278123628965,
+        "CVX": 0.00036615619049727027,
+        "COP": 0.00048498626245669236,
+        "EOG": 0.000440332865906936,
+        "OXY": 0.0005236594274716327,
+        "DVN": 0.0005435180286509166,
+        "EQT": 0.0005795593988499244,
+        "SLB": 0.00041212007551085715,
+        "HAL": 0.0005031513569362258,
+        "VLO": 0.00038288121275984073,
+        "MPC": 0.0003790495401522577
+      },
+      "net_commodity_betas": {
+        "USO": 0.032788799289351245,
+        "UNG": 0.06513251380484111
+      },
+      "trust_scores": {
+        "gas_synthesis": 1.0,
+        "oil_synthesis": 1.0
+      },
+      "turnover": 1.2300403746157553,
+      "estimated_cost_fraction": 0.0006150201873078776,
+      "checks": {
+        "finite": {
+          "passed": true,
+          "reason": "All proposed positions must be finite"
+        },
+        "equity_budget": {
+          "passed": true,
+          "reason": "Equity sleeve must sum to one"
+        },
+        "long_only": {
+          "passed": true,
+          "reason": "Equities must be long only"
+        },
+        "name_cap": {
+          "passed": true,
+          "reason": "Each equity <= 15%"
+        },
+        "subsector_cap": {
+          "passed": true,
+          "reason": "Each subsector <= 40%"
+        },
+        "net_beta": {
+          "passed": true,
+          "reason": "Absolute net commodity betas <= 0.2"
+        },
+        "hedge_band": {
+          "passed": true,
+          "reason": "Adjusted h must stay inside the configured band"
+        },
+        "turnover": {
+          "passed": true,
+          "reason": "Initial funding exemption explicitly requested"
+        }
+      },
+      "status": "ready_for_risk_and_pm_review",
+      "diagnostics": {
+        "observations": 3821,
+        "risk_model": "ledoit_wolf",
+        "hedge_method": "rolling_ols_252",
+        "prior_source": "equal-weight reference (not market-cap equilibrium)",
+        "solver_status": "optimal_scipy_slsqp",
+        "view_ids": [
+          "oil:2026-09-04 20:00:00+00:00",
+          "gas:2026-09-04 20:00:00+00:00"
+        ],
+        "forecast_horizon_days": 21,
+        "risk_multiplier": 1.0,
+        "flag_adjustments": {
+          "USO": -0.25,
+          "UNG": -0.25
+        },
+        "unmapped_flags": [],
+        "initial_funding_exemption": true,
+        "cost_model": "linear notional costs; no extra ETF roll charge; borrow/financing excluded"
+      },
+      "execution_policy": "PM approval required; next available close fill; returns accrue after that close",
+      "simulated_only": true
+    },
+    "approval": "hypothetical historical replay, not human authorization"
+  },
+  {
+    "arm": "fixture_assisted",
+    "decision_at": "2026-09-11 20:00:00+00:00",
+    "source": "fixture inputs",
+    "status": "ready_for_risk_and_pm_review",
+    "proposal": {
+      "decision_at": "2026-09-11T20:00:00+00:00",
+      "data_through": "2026-09-11T20:00:00+00:00",
+      "config_sha256": "024a14ed7e461b8b662b7b953ff5004b3dfd287b2e4b4125bc5715922bb1fbf2",
+      "equity_weights": {
+        "XOM": 0.15,
+        "CVX": 0.14999999999999997,
+        "COP": 0.032820116150722584,
+        "EOG": 0.14242923926835724,
+        "OXY": 0.048436784626746776,
+        "DVN": 0.046547282483680126,
+        "EQT": 0.15,
+        "SLB": 0.1465514920499543,
+        "HAL": 0.08881510038455936,
+        "VLO": 0.0018366495015489331,
+        "MPC": 0.042563335534430306
+      },
+      "hedge_ratios": {
+        "USO": 0.18551435290314086,
+        "UNG": 0.0418568531385539
+      },
+      "base_hedge_ratios": {
+        "USO": 0.24735247053752116,
+        "UNG": 0.055809137518071865
+      },
+      "target_positions": {
+        "XOM": 0.15,
+        "CVX": 0.14999999999999997,
+        "COP": 0.032820116150722584,
+        "EOG": 0.14242923926835724,
+        "OXY": 0.048436784626746776,
+        "DVN": 0.046547282483680126,
+        "EQT": 0.15,
+        "SLB": 0.1465514920499543,
+        "HAL": 0.08881510038455936,
+        "VLO": 0.0018366495015489331,
+        "MPC": 0.042563335534430306,
+        "USO": -0.18551435290314086,
+        "UNG": -0.0418568531385539
+      },
+      "trade_deltas": {
+        "XOM": -0.004222380976190487,
+        "CVX": -0.0023011781543887944,
+        "COP": -1.3877787807814457e-17,
+        "EOG": 0.0,
+        "OXY": 0.0029502969977509147,
+        "DVN": -1.3877787807814457e-17,
+        "EQT": 0.003573262132828492,
+        "SLB": -2.498001805406602e-16,
+        "HAL": 5.551115123125783e-17,
+        "VLO": 2.1033522146218786e-17,
+        "MPC": -6.938893903907228e-18,
+        "USO": 0.004404814200907686,
+        "UNG": -0.001735645626846756
+      },
+      "expected_returns_daily": {
+        "XOM": 0.0004319934474656814,
+        "CVX": 0.00039543173334214896,
+        "COP": 0.0005332003590423325,
+        "EOG": 0.00048425107403485095,
+        "OXY": 0.0005812937616813626,
+        "DVN": 0.0005971156877124475,
+        "EQT": 0.0005055171672551766,
+        "SLB": 0.000430647132965419,
+        "HAL": 0.0005306355367795231,
+        "VLO": 0.00042565114865897086,
+        "MPC": 0.00041548058055518246
+      },
+      "net_commodity_betas": {
+        "USO": 0.05099845024379909,
+        "UNG": 0.05326781326655016
+      },
+      "trust_scores": {
+        "gas_synthesis": 1.0,
+        "oil_synthesis": 1.0
+      },
+      "turnover": 0.01918757808891349,
+      "estimated_cost_fraction": 9.593789044456746e-06,
+      "checks": {
+        "finite": {
+          "passed": true,
+          "reason": "All proposed positions must be finite"
+        },
+        "equity_budget": {
+          "passed": true,
+          "reason": "Equity sleeve must sum to one"
+        },
+        "long_only": {
+          "passed": true,
+          "reason": "Equities must be long only"
+        },
+        "name_cap": {
+          "passed": true,
+          "reason": "Each equity <= 15%"
+        },
+        "subsector_cap": {
+          "passed": true,
+          "reason": "Each subsector <= 40%"
+        },
+        "net_beta": {
+          "passed": true,
+          "reason": "Absolute net commodity betas <= 0.2"
+        },
+        "hedge_band": {
+          "passed": true,
+          "reason": "Adjusted h must stay inside the configured band"
+        },
+        "turnover": {
+          "passed": true,
+          "reason": "Sum of absolute equity and hedge trades <= 20%"
+        }
+      },
+      "status": "ready_for_risk_and_pm_review",
+      "diagnostics": {
+        "observations": 3825,
+        "risk_model": "ledoit_wolf",
+        "hedge_method": "rolling_ols_252",
+        "prior_source": "equal-weight reference (not market-cap equilibrium)",
+        "solver_status": "optimal_scipy_slsqp",
+        "view_ids": [
+          "oil:2026-09-11 20:00:00+00:00",
+          "gas:2026-09-11 20:00:00+00:00"
+        ],
+        "forecast_horizon_days": 21,
+        "risk_multiplier": 1.0,
+        "flag_adjustments": {
+          "USO": -0.25,
+          "UNG": -0.25
+        },
+        "unmapped_flags": [],
+        "initial_funding_exemption": false,
+        "cost_model": "linear notional costs; no extra ETF roll charge; borrow/financing excluded"
+      },
+      "execution_policy": "PM approval required; next available close fill; returns accrue after that close",
+      "simulated_only": true
+    },
+    "approval": "hypothetical historical replay, not human authorization"
+  },
+  {
+    "arm": "fixture_assisted",
+    "decision_at": "2026-09-18 20:00:00+00:00",
+    "source": "fixture inputs",
+    "status": "ready_for_risk_and_pm_review",
+    "proposal": {
+      "decision_at": "2026-09-18T20:00:00+00:00",
+      "data_through": "2026-09-18T20:00:00+00:00",
+      "config_sha256": "024a14ed7e461b8b662b7b953ff5004b3dfd287b2e4b4125bc5715922bb1fbf2",
+      "equity_weights": {
+        "XOM": 0.14999999999999997,
+        "CVX": 0.15,
+        "COP": 0.03253651445549147,
+        "EOG": 0.14195392119069858,
+        "OXY": 0.04741217935978932,
+        "DVN": 0.047064662452755715,
+        "EQT": 0.15,
+        "SLB": 0.144404519359712,
+        "HAL": 0.08770826971841415,
+        "VLO": 0.0020371285167161465,
+        "MPC": 0.04688280494642263
+      },
+      "hedge_ratios": {
+        "USO": 0.19058498851455824,
+        "UNG": 0.042803201013465436
+      },
+      "base_hedge_ratios": {
+        "USO": 0.25411331801941095,
+        "UNG": 0.0570709346846206
+      },
+      "target_positions": {
+        "XOM": 0.14999999999999997,
+        "CVX": 0.15,
+        "COP": 0.03253651445549147,
+        "EOG": 0.14195392119069858,
+        "OXY": 0.04741217935978932,
+        "DVN": 0.047064662452755715,
+        "EQT": 0.15,
+        "SLB": 0.144404519359712,
+        "HAL": 0.08770826971841415,
+        "VLO": 0.0020371285167161465,
+        "MPC": 0.04688280494642263,
+        "USO": -0.19058498851455824,
+        "UNG": -0.042803201013465436
+      },
+      "trade_deltas": {
+        "XOM": -0.0027251684359511363,
+        "CVX": -0.00223057053351991,
+        "COP": 6.938893903907228e-17,
+        "EOG": -0.00018113300999708648,
+        "OXY": -3.469446951953614e-17,
+        "DVN": -1.5959455978986625e-16,
+        "EQT": 0.00513687197946866,
+        "SLB": 2.7755575615628914e-17,
+        "HAL": -2.7755575615628914e-17,
+        "VLO": -1.8214596497756474e-17,
+        "MPC": -4.85722573273506e-17,
+        "USO": -0.005070635611417379,
+        "UNG": -0.0009463478749115392
+      },
+      "expected_returns_daily": {
+        "XOM": 0.0004291637878275845,
+        "CVX": 0.000395798168879711,
+        "COP": 0.0005306110065549577,
+        "EOG": 0.0004796224067439335,
+        "OXY": 0.0005685574569643108,
+        "DVN": 0.0005842603679441094,
+        "EQT": 0.0005529258800705235,
+        "SLB": 0.0004424263397596604,
+        "HAL": 0.0005302957737716835,
+        "VLO": 0.0004275696695148997,
+        "MPC": 0.00041837801383341256
+      },
+      "net_commodity_betas": {
+        "USO": 0.06414938520120633,
+        "UNG": 0.07092346885388652
+      },
+      "trust_scores": {
+        "gas_synthesis": 1.0,
+        "oil_synthesis": 1.0
+      },
+      "turnover": 0.016290727445266096,
+      "estimated_cost_fraction": 8.145363722633047e-06,
+      "checks": {
+        "finite": {
+          "passed": true,
+          "reason": "All proposed positions must be finite"
+        },
+        "equity_budget": {
+          "passed": true,
+          "reason": "Equity sleeve must sum to one"
+        },
+        "long_only": {
+          "passed": true,
+          "reason": "Equities must be long only"
+        },
+        "name_cap": {
+          "passed": true,
+          "reason": "Each equity <= 15%"
+        },
+        "subsector_cap": {
+          "passed": true,
+          "reason": "Each subsector <= 40%"
+        },
+        "net_beta": {
+          "passed": true,
+          "reason": "Absolute net commodity betas <= 0.2"
+        },
+        "hedge_band": {
+          "passed": true,
+          "reason": "Adjusted h must stay inside the configured band"
+        },
+        "turnover": {
+          "passed": true,
+          "reason": "Sum of absolute equity and hedge trades <= 20%"
+        }
+      },
+      "status": "ready_for_risk_and_pm_review",
+      "diagnostics": {
+        "observations": 3830,
+        "risk_model": "ledoit_wolf",
+        "hedge_method": "rolling_ols_252",
+        "prior_source": "equal-weight reference (not market-cap equilibrium)",
+        "solver_status": "optimal_scipy_slsqp",
+        "view_ids": [
+          "oil:2026-09-18 20:00:00+00:00",
+          "gas:2026-09-18 20:00:00+00:00"
+        ],
+        "forecast_horizon_days": 21,
+        "risk_multiplier": 1.0,
+        "flag_adjustments": {
+          "USO": -0.25,
+          "UNG": -0.25
+        },
+        "unmapped_flags": [],
+        "initial_funding_exemption": false,
+        "cost_model": "linear notional costs; no extra ETF roll charge; borrow/financing excluded"
+      },
+      "execution_policy": "PM approval required; next available close fill; returns accrue after that close",
+      "simulated_only": true
+    },
+    "approval": "hypothetical historical replay, not human authorization"
+  },
+  {
+    "arm": "fixture_assisted",
+    "decision_at": "2026-09-25 20:00:00+00:00",
+    "source": "fixture inputs",
+    "status": "ready_for_risk_and_pm_review",
+    "proposal": {
+      "decision_at": "2026-09-25T20:00:00+00:00",
+      "data_through": "2026-09-25T20:00:00+00:00",
+      "config_sha256": "024a14ed7e461b8b662b7b953ff5004b3dfd287b2e4b4125bc5715922bb1fbf2",
+      "equity_weights": {
+        "XOM": 0.14999999999999983,
+        "CVX": 0.15,
+        "COP": 0.0324941902903583,
+        "EOG": 0.14099069946984522,
+        "OXY": 0.05109157819404293,
+        "DVN": 0.046554053071161255,
+        "EQT": 0.14999999999999997,
+        "SLB": 0.14386315759897425,
+        "HAL": 0.08609672617199231,
+        "VLO": 0.003036015890966255,
+        "MPC": 0.045873579312659604
+      },
+      "hedge_ratios": {
+        "USO": 0.1905849885145582,
+        "UNG": 0.04123798646235269
+      },
+      "base_hedge_ratios": {
+        "USO": 0.25411331801941095,
+        "UNG": 0.05498398194980359
+      },
+      "target_positions": {
+        "XOM": 0.14999999999999983,
+        "CVX": 0.15,
+        "COP": 0.0324941902903583,
+        "EOG": 0.14099069946984522,
+        "OXY": 0.05109157819404293,
+        "DVN": 0.046554053071161255,
+        "EQT": 0.14999999999999997,
+        "SLB": 0.14386315759897425,
+        "HAL": 0.08609672617199231,
+        "VLO": 0.003036015890966255,
+        "MPC": 0.045873579312659604,
+        "USO": -0.1905849885145582,
+        "UNG": -0.04123798646235269
+      },
+      "trade_deltas": {
+        "XOM": -0.0022465494783949214,
+        "CVX": -0.0006502797606341981,
+        "COP": 6.938893903907228e-17,
+        "EOG": -5.551115123125783e-17,
+        "OXY": 0.003978669031989013,
+        "DVN": 8.326672684688674e-17,
+        "EQT": -0.002111263279193948,
+        "SLB": 2.7755575615628914e-17,
+        "HAL": 9.71445146547012e-17,
+        "VLO": 0.0010294234862338078,
+        "MPC": 9.020562075079397e-17,
+        "USO": 2.7755575615628914e-17,
+        "UNG": 0.001565214551112748
+      },
+      "expected_returns_daily": {
+        "XOM": 0.0004138377755132588,
+        "CVX": 0.00038114286326827555,
+        "COP": 0.0005060163170955909,
+        "EOG": 0.000460400221978645,
+        "OXY": 0.0005437769715428256,
+        "DVN": 0.0005571980719047124,
+        "EQT": 0.0005669938556510875,
+        "SLB": 0.00042849454744493755,
+        "HAL": 0.0005022634520528557,
+        "VLO": 0.0004160253282803157,
+        "MPC": 0.00040800254077377437
+      },
+      "net_commodity_betas": {
+        "USO": 0.09006374707259909,
+        "UNG": 0.08583519181648216
+      },
+      "trust_scores": {
+        "gas_synthesis": 1.0,
+        "oil_synthesis": 1.0
+      },
+      "turnover": 0.011581399587559087,
+      "estimated_cost_fraction": 5.790699793779544e-06,
+      "checks": {
+        "finite": {
+          "passed": true,
+          "reason": "All proposed positions must be finite"
+        },
+        "equity_budget": {
+          "passed": true,
+          "reason": "Equity sleeve must sum to one"
+        },
+        "long_only": {
+          "passed": true,
+          "reason": "Equities must be long only"
+        },
+        "name_cap": {
+          "passed": true,
+          "reason": "Each equity <= 15%"
+        },
+        "subsector_cap": {
+          "passed": true,
+          "reason": "Each subsector <= 40%"
+        },
+        "net_beta": {
+          "passed": true,
+          "reason": "Absolute net commodity betas <= 0.2"
+        },
+        "hedge_band": {
+          "passed": true,
+          "reason": "Adjusted h must stay inside the configured band"
+        },
+        "turnover": {
+          "passed": true,
+          "reason": "Sum of absolute equity and hedge trades <= 20%"
+        }
+      },
+      "status": "ready_for_risk_and_pm_review",
+      "diagnostics": {
+        "observations": 3835,
+        "risk_model": "ledoit_wolf",
+        "hedge_method": "rolling_ols_252",
+        "prior_source": "equal-weight reference (not market-cap equilibrium)",
+        "solver_status": "optimal_scipy_slsqp",
+        "view_ids": [
+          "oil:2026-09-25 20:00:00+00:00",
+          "gas:2026-09-25 20:00:00+00:00"
+        ],
+        "forecast_horizon_days": 21,
+        "risk_multiplier": 1.0,
+        "flag_adjustments": {
+          "USO": -0.25,
+          "UNG": -0.25
+        },
+        "unmapped_flags": [],
+        "initial_funding_exemption": false,
+        "cost_model": "linear notional costs; no extra ETF roll charge; borrow/financing excluded"
+      },
+      "execution_policy": "PM approval required; next available close fill; returns accrue after that close",
+      "simulated_only": true
+    },
+    "approval": "hypothetical historical replay, not human authorization"
+  },
+  {
+    "arm": "fixture_assisted",
+    "decision_at": "2026-10-02 20:00:00+00:00",
+    "source": "fixture inputs",
+    "status": "ready_for_risk_and_pm_review",
+    "proposal": {
+      "decision_at": "2026-10-02T20:00:00+00:00",
+      "data_through": "2026-10-02T20:00:00+00:00",
+      "config_sha256": "024a14ed7e461b8b662b7b953ff5004b3dfd287b2e4b4125bc5715922bb1fbf2",
+      "equity_weights": {
+        "XOM": 0.1499999999999999,
+        "CVX": 0.15,
+        "COP": 0.032646344721631276,
+        "EOG": 0.14160862769848523,
+        "OXY": 0.05284481262582248,
+        "DVN": 0.04742571769784025,
+        "EQT": 0.15,
+        "SLB": 0.1360509236120723,
+        "HAL": 0.08447698379205139,
+        "VLO": 0.005245803596075031,
+        "MPC": 0.04970078625602203
+      },
+      "hedge_ratios": {
+        "USO": 0.25553506942175186,
+        "UNG": 0.0559959807090981
+      },
+      "base_hedge_ratios": {
+        "USO": 0.25553506942175186,
+        "UNG": 0.0559959807090981
+      },
+      "target_positions": {
+        "XOM": 0.1499999999999999,
+        "CVX": 0.15,
+        "COP": 0.032646344721631276,
+        "EOG": 0.14160862769848523,
+        "OXY": 0.05284481262582248,
+        "DVN": 0.04742571769784025,
+        "EQT": 0.15,
+        "SLB": 0.1360509236120723,
+        "HAL": 0.08447698379205139,
+        "VLO": 0.005245803596075031,
+        "MPC": 0.04970078625602203,
+        "USO": -0.25553506942175186,
+        "UNG": -0.0559959807090981
+      },
+      "trade_deltas": {
+        "XOM": -0.0012321131046163225,
+        "CVX": -9.058416685880921e-05,
+        "COP": -1.1102230246251565e-16,
+        "EOG": -5.551115123125783e-17,
+        "OXY": 1.3877787807814457e-17,
+        "DVN": 4.163336342344337e-17,
+        "EQT": -0.0007597026954389852,
+        "SLB": 2.7755575615628914e-17,
+        "HAL": -1.3877787807814457e-17,
+        "VLO": 0.002082399966914204,
+        "MPC": -6.938893903907228e-18,
+        "USO": -0.06495008090719365,
+        "UNG": -0.014757994246745412
+      },
+      "expected_returns_daily": {
+        "XOM": 0.0005461759707503038,
+        "CVX": 0.0005153173759508163,
+        "COP": 0.0006696472484676497,
+        "EOG": 0.0006125421699656412,
+        "OXY": 0.000731892367783705,
+        "DVN": 0.0007268167569804099,
+        "EQT": 0.0006131503899448247,
+        "SLB": 0.0005519103094038273,
+        "HAL": 0.0006747601632015089,
+        "VLO": 0.0006720927462115828,
+        "MPC": 0.0006512128811726787
+      },
+      "net_commodity_betas": {
+        "USO": 0.05600604246306734,
+        "UNG": 0.031388172860969676
+      },
+      "trust_scores": {
+        "gas_synthesis": 1.0,
+        "oil_synthesis": 1.0
+      },
+      "turnover": 0.08387287508776765,
+      "estimated_cost_fraction": 4.193643754388383e-05,
+      "checks": {
+        "finite": {
+          "passed": true,
+          "reason": "All proposed positions must be finite"
+        },
+        "equity_budget": {
+          "passed": true,
+          "reason": "Equity sleeve must sum to one"
+        },
+        "long_only": {
+          "passed": true,
+          "reason": "Equities must be long only"
+        },
+        "name_cap": {
+          "passed": true,
+          "reason": "Each equity <= 15%"
+        },
+        "subsector_cap": {
+          "passed": true,
+          "reason": "Each subsector <= 40%"
+        },
+        "net_beta": {
+          "passed": true,
+          "reason": "Absolute net commodity betas <= 0.2"
+        },
+        "hedge_band": {
+          "passed": true,
+          "reason": "Adjusted h must stay inside the configured band"
+        },
+        "turnover": {
+          "passed": true,
+          "reason": "Sum of absolute equity and hedge trades <= 20%"
+        }
+      },
+      "status": "ready_for_risk_and_pm_review",
+      "diagnostics": {
+        "observations": 3840,
+        "risk_model": "ledoit_wolf",
+        "hedge_method": "rolling_ols_252",
+        "prior_source": "equal-weight reference (not market-cap equilibrium)",
+        "solver_status": "optimal_scipy_slsqp",
+        "view_ids": [
+          "oil:2026-10-02 20:00:00+00:00",
+          "gas:2026-10-02 20:00:00+00:00"
+        ],
+        "forecast_horizon_days": 21,
+        "risk_multiplier": 1.25,
+        "flag_adjustments": {
+          "USO": 0.0,
+          "UNG": 0.0
+        },
+        "unmapped_flags": [],
+        "initial_funding_exemption": false,
+        "cost_model": "linear notional costs; no extra ETF roll charge; borrow/financing excluded"
+      },
+      "execution_policy": "PM approval required; next available close fill; returns accrue after that close",
+      "simulated_only": true
+    },
+    "approval": "hypothetical historical replay, not human authorization"
+  },
+  {
+    "arm": "fixture_assisted",
+    "decision_at": "2026-10-09 20:00:00+00:00",
+    "source": "fixture inputs",
+    "status": "ready_for_risk_and_pm_review",
+    "proposal": {
+      "decision_at": "2026-10-09T20:00:00+00:00",
+      "data_through": "2026-10-09T20:00:00+00:00",
+      "config_sha256": "024a14ed7e461b8b662b7b953ff5004b3dfd287b2e4b4125bc5715922bb1fbf2",
+      "equity_weights": {
+        "XOM": 0.14999999999999977,
+        "CVX": 0.15,
+        "COP": 0.03344781387070101,
+        "EOG": 0.14285200012662957,
+        "OXY": 0.05344110435314233,
+        "DVN": 0.046796174949253595,
+        "EQT": 0.15,
+        "SLB": 0.12993564900559132,
+        "HAL": 0.0822905244180481,
+        "VLO": 0.010055161048021531,
+        "MPC": 0.05118157222861282
+      },
+      "hedge_ratios": {
+        "USO": 0.19303437175795504,
+        "UNG": 0.04040147196023466
+      },
+      "base_hedge_ratios": {
+        "USO": 0.2573791623439401,
+        "UNG": 0.05386862928031288
+      },
+      "target_positions": {
+        "XOM": 0.14999999999999977,
+        "CVX": 0.15,
+        "COP": 0.03344781387070101,
+        "EOG": 0.14285200012662957,
+        "OXY": 0.05344110435314233,
+        "DVN": 0.046796174949253595,
+        "EQT": 0.15,
+        "SLB": 0.12993564900559132,
+        "HAL": 0.0822905244180481,
+        "VLO": 0.010055161048021531,
+        "MPC": 0.05118157222861282,
+        "USO": -0.19303437175795504,
+        "UNG": -0.04040147196023466
+      },
+      "trade_deltas": {
+        "XOM": -0.0015825777605867342,
+        "CVX": -0.0010770718786230205,
+        "COP": 0.0,
+        "EOG": 1.1102230246251565e-16,
+        "OXY": 6.245004513516506e-17,
+        "DVN": 1.3877787807814457e-17,
+        "EQT": -0.002072407115505298,
+        "SLB": 5.551115123125783e-17,
+        "HAL": 4.163336342344337e-17,
+        "VLO": 0.004732056754714758,
+        "MPC": 0.0,
+        "USO": 0.06250069766379682,
+        "UNG": 0.015594508748863443
+      },
+      "expected_returns_daily": {
+        "XOM": 0.00039617853046851944,
+        "CVX": 0.0003806786818139843,
+        "COP": 0.0004724834132913519,
+        "EOG": 0.0004391322519942297,
+        "OXY": 0.0005054599560962394,
+        "DVN": 0.0005079975957307174,
+        "EQT": 0.0005486067514095438,
+        "SLB": 0.00042762956700951194,
+        "HAL": 0.0005112622359800226,
+        "VLO": 0.0005425996900406437,
+        "MPC": 0.0005260342512585204
+      },
+      "net_commodity_betas": {
+        "USO": 0.12934992140698573,
+        "UNG": 0.033882987308444086
+      },
+      "trust_scores": {
+        "gas_synthesis": 1.0,
+        "oil_synthesis": 1.0
+      },
+      "turnover": 0.08755931992209035,
+      "estimated_cost_fraction": 4.377965996104517e-05,
+      "checks": {
+        "finite": {
+          "passed": true,
+          "reason": "All proposed positions must be finite"
+        },
+        "equity_budget": {
+          "passed": true,
+          "reason": "Equity sleeve must sum to one"
+        },
+        "long_only": {
+          "passed": true,
+          "reason": "Equities must be long only"
+        },
+        "name_cap": {
+          "passed": true,
+          "reason": "Each equity <= 15%"
+        },
+        "subsector_cap": {
+          "passed": true,
+          "reason": "Each subsector <= 40%"
+        },
+        "net_beta": {
+          "passed": true,
+          "reason": "Absolute net commodity betas <= 0.2"
+        },
+        "hedge_band": {
+          "passed": true,
+          "reason": "Adjusted h must stay inside the configured band"
+        },
+        "turnover": {
+          "passed": true,
+          "reason": "Sum of absolute equity and hedge trades <= 20%"
+        }
+      },
+      "status": "ready_for_risk_and_pm_review",
+      "diagnostics": {
+        "observations": 3845,
+        "risk_model": "ledoit_wolf",
+        "hedge_method": "rolling_ols_252",
+        "prior_source": "equal-weight reference (not market-cap equilibrium)",
+        "solver_status": "optimal_scipy_slsqp",
+        "view_ids": [
+          "oil:2026-10-09 20:00:00+00:00",
+          "gas:2026-10-09 20:00:00+00:00"
+        ],
+        "forecast_horizon_days": 21,
+        "risk_multiplier": 1.0,
+        "flag_adjustments": {
+          "USO": -0.25,
+          "UNG": -0.25
+        },
+        "unmapped_flags": [],
+        "initial_funding_exemption": false,
+        "cost_model": "linear notional costs; no extra ETF roll charge; borrow/financing excluded"
+      },
+      "execution_policy": "PM approval required; next available close fill; returns accrue after that close",
+      "simulated_only": true
+    },
+    "approval": "hypothetical historical replay, not human authorization"
+  }
+]

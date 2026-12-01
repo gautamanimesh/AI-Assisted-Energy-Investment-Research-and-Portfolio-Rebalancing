@@ -17,3 +17,6 @@ pytest
 scikit-learn
 pydantic
 google-genai
+jupyterlab
+nbformat
+ipykernel

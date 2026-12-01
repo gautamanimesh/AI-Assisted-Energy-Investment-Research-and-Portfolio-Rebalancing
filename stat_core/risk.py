@@ -5,7 +5,6 @@ import numpy as np
 import pandas as pd
 from scipy.optimize import minimize
 from sklearn.covariance import LedoitWolf
-from arch import arch_model
 
 
 def positive_definite(matrix, floor=1e-12):
@@ -50,6 +49,7 @@ class GJRDCC:
     min_history: int = 126
 
     def fit(self, history):
+        from arch import arch_model
         if len(history) < self.min_history:
             raise ValueError("Insufficient GJR-DCC training history")
         z, means, parameters, variances = [], [], [], []

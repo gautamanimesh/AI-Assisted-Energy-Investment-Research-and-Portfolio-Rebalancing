@@ -1,3 +1,9 @@
+# Integrated demo — start here
+
+Run **`FINAL_PIPELINE.ipynb`**. See [RUN_DEMO.md](RUN_DEMO.md) for setup, real-model mode, live data, comparisons and dashboard-ready outputs. See [integration notes](docs/INTEGRATION_NOTES.md) for decisions and limitations. The original README is retained below.
+
+---
+
 # AI-Assisted Energy Investment Research and Portfolio Rebalancing
 
 Governed flow: **Propose (LLM) -> Verify -> Constrain (IPS) -> Optimize -> Gate (PM) -> Act (simulated)**

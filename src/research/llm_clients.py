@@ -56,7 +56,11 @@ class GeminiClient:
     def answer(self, prompt):
         config = self.types.GenerateContentConfig(response_mime_type="application/json", response_schema=self.schema,
                                                   temperature=self.temperature)
-        return self.client.models.generate_content(model=self.model_id, contents=prompt, config=config).text
+        response = self.client.models.generate_content(model=self.model_id, contents=prompt, config=config)
+        version = getattr(response, "model_version", None)
+        if getattr(self, "require_pinned_version", False) and version != self.model_id:
+            raise WrongModel(f"Expected {self.model_id}; returned version {version!r}")
+        return response.text
 
 
 class AnthropicClient:

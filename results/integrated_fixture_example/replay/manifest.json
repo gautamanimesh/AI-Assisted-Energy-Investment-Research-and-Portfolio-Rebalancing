@@ -1,0 +1,83 @@
+{
+  "mode": "fixture",
+  "provider": null,
+  "model_id": null,
+  "cutoff": null,
+  "start": "2026-09-04",
+  "end": "2026-10-09",
+  "method": "rolling_ols_252",
+  "samples": 8,
+  "critic_samples": 5,
+  "config": {
+    "equities": {
+      "XOM": "integrated",
+      "CVX": "integrated",
+      "COP": "oil_ep",
+      "EOG": "oil_ep",
+      "OXY": "oil_ep",
+      "DVN": "oil_ep",
+      "EQT": "gas_ep",
+      "SLB": "services",
+      "HAL": "services",
+      "VLO": "refiners",
+      "MPC": "refiners"
+    },
+    "hedges": [
+      "USO",
+      "UNG"
+    ],
+    "benchmarks": [
+      "SPY",
+      "XLE"
+    ],
+    "sample_start": "2010-01-04",
+    "risk_window": 252,
+    "min_history": 126,
+    "risk_model": "ledoit_wolf",
+    "hedge_method": "rolling_ols_252",
+    "static_window": 504,
+    "ewma_lambda": 0.94,
+    "annualization": 252,
+    "risk_aversion": 2.5,
+    "tau": 0.0001984126984126984,
+    "name_cap": 0.15,
+    "subsector_cap": 0.4,
+    "turnover_cap": 0.2,
+    "net_beta_cap": 0.2,
+    "hedge_band": 0.25,
+    "cost_bps": 5.0,
+    "trust_min_observations": 20,
+    "omega_floor": 1e-08,
+    "high_vol_multiplier": 1.25,
+    "flag_adjustments": {},
+    "bootstrap_block": 20,
+    "bootstrap_reps": 5000,
+    "seed": 8803,
+    "stress_windows": {
+      "oil_crash": [
+        "2014-06-20",
+        "2016-02-11"
+      ],
+      "covid": [
+        "2020-02-19",
+        "2020-06-30"
+      ],
+      "ukraine_2022": [
+        "2022-02-24",
+        "2022-12-30"
+      ]
+    }
+  },
+  "config_sha256": "3f1707b43f91d540c931fc5b41bd0c0586924bde6e4d3020315190b10caf069f",
+  "returns_sha256": "76eea7862b4985f479cbf7f8dc84842805b06207534be7bf41ea32f9a5419600",
+  "eia_sha256": {
+    "weekly_petroleum.csv": "1bd8743d64bdda1e42a94d2c570374a3eb27b633ffdd2d74491101670b624e89",
+    "weekly_gas_storage.csv": "ae73564e623745d3aac2ce7a45b88a7f057a0e335ca2978e2c97a39676fd0c6b",
+    "derived_daily.csv": "baf40941903d7a4c9126b76dd82af45f07f864a09ea3c5023138cf4921f19558",
+    "prices_daily.csv": "fb49aaad665594aabc791a5130c08c40c8f6ec7cc55d1e07ad9bfdbec9829f33"
+  },
+  "evaluation_status": "scripted integration only",
+  "execution": "next close, returns accrue following session",
+  "tau_decision": "0.05/252 daily-unit provisional conversion",
+  "run_started_at": "2026-12-01T23:01:23.434823+00:00"
+}
