@@ -27,3 +27,6 @@ logs/*
 !/data/processed/fred/
 !/data/processed/hedging_engine/
 .vscode/
+.python-Version
+pyproject.toml
+uv.lock
