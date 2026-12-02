@@ -1,0 +1,33 @@
+{
+  "agent_id": "critic",
+  "decision_at": "2026-08-28T20:00:00+00:00",
+  "model_id": "gemini-3.1-flash-lite",
+  "model_training_cutoff": "2026-05-31T23:59:59Z",
+  "prompt_version": "critic_v2",
+  "prompt_sha256": "0abdda0a4a522339c69d3fe7f04c273182f38a4b0b780a4292a39afcfbd3b204",
+  "input_sha256": "d97680ffd77c2074efbbd5d3445e416d352cdb2334c37cf8adf17bc12e502cf4",
+  "n_requested": 5,
+  "n_valid": 5,
+  "rejected": [],
+  "status": "ok",
+  "verdicts": {
+    "wti": {
+      "decision": "flag",
+      "share_drop": 0.0,
+      "share_flag_or_drop": 0.6,
+      "code_problems": [],
+      "objections": [
+        "The view correctly identifies price momentum and historical stock trends, but it inconsistently mixes a very dated, outlier weekly report from August 7th (which showed a massive one-off crude spike) with more current market conditions, creating a contradictory narrative regarding physical supply balance.",
+        "The claim regarding refinery utilization in EIA:WPSR:2026-08-21 states it is 97.4%, but this figure is not present in the provided evidence object, which only lists the value under 'values'. Additionally, the view heavily weights outdated inventory data (EIA:WPSR:2026-08-07) to suggest underlying oversupply, ignoring the more recent trends shown in EIA:WPSR:2026-08-21.",
+        "The claim regarding refinery utilization at 97.4% is correctly attributed, but the broader view relies on conflicting data points; specifically, referencing a massive crude stock build from an August 7th report as evidence of current oversupply ignores the more recent, near-neutral stock change data from the August 21st report. Furthermore, the analysis uses stale stock data to support a bearish s"
+      ],
+      "unsupported_evidence_ids": {},
+      "mismatched_numbers": {
+        "EIA:WPSR:2026-08-21": 1
+      },
+      "unsupported_links": {}
+    }
+  },
+  "provider": "gemini",
+  "smoke": false
+}

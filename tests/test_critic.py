@@ -184,7 +184,7 @@ def test_pipeline_writes_no_views_unless_the_decision_is_a_clean_test(returns):
     stamp = weekly_decisions(returns.index)[-1]
     late = {**settings, "critic": {**settings["critic"], "model_training_cutoff": "2030-01-01T00:00:00Z"}}
     assert run_pipeline(returns, eia, stamp, stand_ins(), late, config)["view_set"] is None
-    unpinned = load_all_settings()
+    unpinned = {name: {**s, **{"provider": None, "model_id": None, "model_training_cutoff": None}} for name, s in load_all_settings().items()}
     smoke = run_pipeline(returns, eia, stamp, stand_ins(), unpinned, config, smoke=True)
     assert smoke["view_set"] is None and smoke["critic"]["result"]["status"] == "ok"
     with pytest.raises(ValueError):

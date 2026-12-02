@@ -1,0 +1,169 @@
+{
+  "prompt_version": "synthesizer_v2",
+  "decision_at": "2026-07-10T20:00:00+00:00",
+  "decision_date_new_york": "2026-07-10",
+  "horizon_trading_days": 21,
+  "in_scope": [
+    "wti",
+    "henry_hub"
+  ],
+  "specialists": [
+    {
+      "agent_id": "crude_specialist",
+      "commodity": "wti",
+      "forecast_mean_pct": 1.1437499999999998,
+      "forecast_std_pct": 0.8748214103461346,
+      "prob_up": 0.51625,
+      "share_up": 0.875,
+      "n_answers": 8,
+      "event_probabilities": {
+        "supply_shock": 0.1375,
+        "demand_shock": 0.1275,
+        "vol_spike": 0.24375
+      },
+      "drivers": [
+        {
+          "evidence_id": "EIA:WPSR:2026-07-03",
+          "available_at": "2026-07-08T14:30:00+00:00",
+          "bullish": 8,
+          "bearish": 14,
+          "neutral": 0,
+          "claims": [
+            "Recent data shows a significant inventory build of 2.998 million barrels after a period of consistent draws.",
+            "Crude production reaches new highs at 13.86 million bbl/day.",
+            "Inventory levels remain significantly below the 5-year mean for the same week across categories."
+          ]
+        },
+        {
+          "evidence_id": "EIA:RWTC:2026-07-09",
+          "available_at": "2026-07-09T21:00:00+00:00",
+          "bullish": 2,
+          "bearish": 7,
+          "neutral": 0,
+          "claims": [
+            "WTI spot price shows a 23% decline over the trailing 21 observations, indicating strong bearish momentum.",
+            "Significant 21-day price decline of 23%.",
+            "Spot prices have fallen 23% over the last 21 trading days."
+          ]
+        },
+        {
+          "evidence_id": "EIA:CRACK321_NYH:2026-07-09",
+          "available_at": "2026-07-09T21:00:00+00:00",
+          "bullish": 8,
+          "bearish": 0,
+          "neutral": 0,
+          "claims": [
+            "Strong crack spreads suggest healthy refining margins.",
+            "Strong crack spreads suggest robust refinery margin support for crude demand.",
+            "High crack spreads reflect strong implied demand for refined products."
+          ]
+        },
+        {
+          "evidence_id": "returns:USO:vol21:2026-07-10",
+          "available_at": "2026-07-10T20:00:00+00:00",
+          "bullish": 0,
+          "bearish": 0,
+          "neutral": 1,
+          "claims": [
+            "High realized volatility (42.38% annualized) indicates market uncertainty."
+          ]
+        }
+      ]
+    },
+    {
+      "agent_id": "gas_specialist",
+      "commodity": "henry_hub",
+      "forecast_mean_pct": 0.29375,
+      "forecast_std_pct": 0.6516120120790547,
+      "prob_up": 0.48375,
+      "share_up": 0.75,
+      "n_answers": 8,
+      "event_probabilities": {
+        "supply_shock": 0.08750000000000001,
+        "demand_shock": 0.15625,
+        "vol_spike": 0.19375
+      },
+      "drivers": [
+        {
+          "evidence_id": "EIA:WNGSR:2026-07-03",
+          "available_at": "2026-07-09T14:30:00+00:00",
+          "bullish": 8,
+          "bearish": 8,
+          "neutral": 0,
+          "claims": [
+            "Storage injection for week ending July 3 was only 61 Bcf, indicating tightening market balances.",
+            "Total storage remains 6.757% above the 5-year average, indicating structural oversupply.",
+            "Net change in storage is 6.757% above the 5-year average, indicating ongoing surplus."
+          ]
+        },
+        {
+          "evidence_id": "EIA:RNGWHHD:2026-07-09",
+          "available_at": "2026-07-09T21:00:00+00:00",
+          "bullish": 1,
+          "bearish": 1,
+          "neutral": 3,
+          "claims": [
+            "Henry Hub spot price of 3.17 USD/MMBtu showing short-term volatility.",
+            "The spot price of 3.17 USD/MMBtu reflects a recent 5-day decline of 5.09%, potentially setting a floor.",
+            "Current Henry Hub spot price is $3.17 with recent positive 21-day momentum."
+          ]
+        },
+        {
+          "evidence_id": "returns:UNG:vol21:2026-07-10",
+          "available_at": "2026-07-10T20:00:00+00:00",
+          "bullish": 0,
+          "bearish": 0,
+          "neutral": 1,
+          "claims": [
+            "Realised volatility of 37.67% suggests potential for price swings within the expected range."
+          ]
+        }
+      ]
+    }
+  ],
+  "mechanism_map": {
+    "heating_demand": {
+      "from": "henry_hub",
+      "to": "wti",
+      "sign": "positive",
+      "acts_within_horizon": true,
+      "lag": "days to weeks",
+      "description": "Cold spells draw down gas storage and distillate (heating oil) stocks together, so a weather-driven gas draw tends to come with stronger demand for crude-based heating fuel."
+    },
+    "crack_spread_runs": {
+      "from": "refined_products",
+      "to": "wti",
+      "sign": "positive",
+      "acts_within_horizon": true,
+      "lag": "weeks",
+      "description": "Wide crack spreads (product prices well above crude) lead refiners to run harder and buy more crude."
+    },
+    "lng_arbitrage": {
+      "from": "global_gas",
+      "to": "henry_hub",
+      "sign": "positive",
+      "acts_within_horizon": true,
+      "lag": "weeks",
+      "description": "Large Europe and Asia gas premiums keep US LNG export plants running at full feedgas, adding US gas demand."
+    },
+    "associated_gas": {
+      "from": "wti",
+      "to": "henry_hub",
+      "sign": "negative",
+      "acts_within_horizon": false,
+      "lag": "6-9 months",
+      "description": "Oil-directed shale drilling produces gas as a by-product, so higher oil prices and more oil rigs add gas supply months later. Too slow for a 21-day forecast."
+    },
+    "refinery_fuel": {
+      "from": "henry_hub",
+      "to": "refiner_margins",
+      "sign": "negative",
+      "acts_within_horizon": true,
+      "lag": "immediate",
+      "description": "Gas is a refinery fuel, so higher gas prices raise refining costs. This moves refiners' margins, not a commodity forecast in scope, so it cannot change a forecast here."
+    }
+  },
+  "not_in_input": [
+    "the specialists' full evidence packets (only the items they cited are summarised)"
+  ]
+}

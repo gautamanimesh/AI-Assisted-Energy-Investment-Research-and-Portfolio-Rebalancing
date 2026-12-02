@@ -1,0 +1,71 @@
+{
+  "agent_id": "gas_specialist",
+  "commodity": "henry_hub",
+  "decision_at": "2026-07-24T20:00:00+00:00",
+  "model_id": "gemini-3.1-flash-lite",
+  "model_training_cutoff": "2026-05-31T23:59:59Z",
+  "prompt_version": "gas_specialist_v2",
+  "prompt_sha256": "e8ce6555566f21d0b0d4452f8ceed88953deb212dded0e7a8abb01dd507f2a4f",
+  "packet_sha256": "fad5f76cf57c3a22a8ccaf9dc9e764559c52a869a7e3f54ebc8a6b234c7b3803",
+  "n_requested": 8,
+  "n_valid": 8,
+  "n_abstain": 0,
+  "rejected": [],
+  "status": "ok",
+  "henry_hub_21d_mean_pct": 0.9375,
+  "henry_hub_21d_std_pct": 0.3622844186547359,
+  "prob_up": 0.5025,
+  "share_up": 1.0,
+  "event_probabilities": {
+    "supply_shock": 0.10625000000000001,
+    "demand_shock": 0.15625,
+    "vol_spike": 0.20625000000000002
+  },
+  "evidence": {
+    "EIA:RNGWHHD:2026-07-23": "2026-07-23T21:00:00+00:00",
+    "EIA:WNGSR:2026-07-17": "2026-07-23T14:30:00+00:00",
+    "returns:UNG:vol21:2026-07-24": "2026-07-24T20:00:00+00:00"
+  },
+  "drivers": [
+    {
+      "evidence_id": "EIA:WNGSR:2026-07-17",
+      "available_at": "2026-07-23T14:30:00+00:00",
+      "bullish": 8,
+      "bearish": 4,
+      "neutral": 0,
+      "claims": [
+        "Weekly net injection rate dropped to 32 Bcf, significantly below previous weeks.",
+        "Total gas storage in the Lower 48 reached 3056 Bcf.",
+        "Weekly storage injection dropped to 32 Bcf, the lowest in the period provided."
+      ]
+    },
+    {
+      "evidence_id": "EIA:RNGWHHD:2026-07-23",
+      "available_at": "2026-07-23T21:00:00+00:00",
+      "bullish": 0,
+      "bearish": 8,
+      "neutral": 0,
+      "claims": [
+        "Henry Hub spot price fell 7.3 percent over the last 21 trading days.",
+        "The 21-day price change is -7.3%, indicating established recent downward momentum.",
+        "Henry Hub spot price fell 7.3% over the last 21 trading days."
+      ]
+    },
+    {
+      "evidence_id": "returns:UNG:vol21:2026-07-24",
+      "available_at": "2026-07-24T20:00:00+00:00",
+      "bullish": 0,
+      "bearish": 0,
+      "neutral": 2,
+      "claims": [
+        "Realised volatility of 33.7% indicates ongoing market uncertainty.",
+        "High annualized volatility suggests potential for large price swings ahead."
+      ]
+    }
+  ],
+  "provider": "gemini",
+  "temperature": null,
+  "effort": null,
+  "smoke": false,
+  "clean_test": true
+}

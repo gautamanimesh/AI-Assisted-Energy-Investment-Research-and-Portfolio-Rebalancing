@@ -1,0 +1,85 @@
+{
+  "agent_id": "crude_specialist",
+  "commodity": "wti",
+  "decision_at": "2026-08-28T20:00:00+00:00",
+  "model_id": "gemini-3.1-flash-lite",
+  "model_training_cutoff": "2026-05-31T23:59:59Z",
+  "prompt_version": "crude_specialist_v2",
+  "prompt_sha256": "9bf3ebb95a4e250a391741b5ba4bf167054bd09e81e8f968c84b3b5090054c06",
+  "packet_sha256": "cb7919c5f2402a38c33abe03ffd606e9b2cb227094157017ed2c2d898f6857b9",
+  "n_requested": 8,
+  "n_valid": 6,
+  "n_abstain": 0,
+  "rejected": [
+    {
+      "index": 6,
+      "problems": [
+        "cites evidence not in the packet: ['EIA:WPSR:2026-08-12']"
+      ]
+    },
+    {
+      "index": 7,
+      "problems": [
+        "ClientError: 429 RESOURCE_EXHAUSTED. {'error': {'code': 429, 'message': 'You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://ai.dev/rate-limit. \\n* Quota exceeded for metric: generativelanguage.googleapis.com/generate_content_free_tier_requests, limit: 15, model: gemini-3.1-flash-lite, description: Generate content requests per minute"
+      ]
+    }
+  ],
+  "status": "ok",
+  "wti_21d_mean_pct": -0.625,
+  "wti_21d_std_pct": 0.5777110004145671,
+  "prob_up": 0.4666666666666666,
+  "share_up": 0.16666666666666666,
+  "event_probabilities": {
+    "supply_shock": 0.09166666666666667,
+    "demand_shock": 0.11333333333333334,
+    "vol_spike": 0.18333333333333335
+  },
+  "evidence": {
+    "EIA:RWTC:2026-08-27": "2026-08-27T21:00:00+00:00",
+    "EIA:WPSR:2026-08-07": "2026-08-12T14:30:00+00:00",
+    "EIA:WPSR:2026-08-21": "2026-08-26T14:30:00+00:00"
+  },
+  "drivers": [
+    {
+      "evidence_id": "EIA:WPSR:2026-08-21",
+      "available_at": "2026-08-26T14:30:00+00:00",
+      "bullish": 9,
+      "bearish": 6,
+      "neutral": 0,
+      "claims": [
+        "Distillate and gasoline stocks remain below 5-year averages, supporting refined product prices.",
+        "Refinery utilization reached 97.4%, the highest level in the observed period.",
+        "US crude oil production remains elevated at 13.84 million bbl/day."
+      ]
+    },
+    {
+      "evidence_id": "EIA:RWTC:2026-08-27",
+      "available_at": "2026-08-27T21:00:00+00:00",
+      "bullish": 0,
+      "bearish": 6,
+      "neutral": 0,
+      "claims": [
+        "WTI spot price has seen negative momentum with a 5-day decline of 5.5%.",
+        "Negative 21-day and 5-day spot price trends indicate persistent selling pressure.",
+        "Negative momentum in spot prices suggests weak short-term trend."
+      ]
+    },
+    {
+      "evidence_id": "EIA:WPSR:2026-08-07",
+      "available_at": "2026-08-12T14:30:00+00:00",
+      "bullish": 0,
+      "bearish": 4,
+      "neutral": 0,
+      "claims": [
+        "Large weekly crude stock build of 17.4 million barrels indicated temporary oversupply.",
+        "Sharp one-week increase in crude stocks ex-SPR of 17.4 million bbl.",
+        "Massive build in crude stocks demonstrates underlying oversupply in the physical market."
+      ]
+    }
+  ],
+  "provider": "gemini",
+  "temperature": null,
+  "effort": null,
+  "smoke": false,
+  "clean_test": true
+}

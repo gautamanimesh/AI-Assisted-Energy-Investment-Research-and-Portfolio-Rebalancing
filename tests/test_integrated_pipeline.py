@@ -31,7 +31,7 @@ def test_news_after_the_decision_never_enters_a_packet():
     items = news_items(records, LAST, "wti")
     assert items and all(pd.Timestamp(i["available_at"]) <= LAST for i in items)
     assert news_items(records + [future_record(records)], LAST, "wti") == items  # filtered before clustering
-    returns, eia = data_inputs()
+    returns, eia = data_inputs(news=True)
     settings = crude_specialist.load_settings()
     packet = crude_specialist.build_packet(returns, eia, LAST, settings)
     later = crude_specialist.build_packet(returns, {**eia, "news": eia["news"] + [future_record(records)]}, LAST, settings)
@@ -39,6 +39,10 @@ def test_news_after_the_decision_never_enters_a_packet():
     early = crude_specialist.build_packet(returns, eia, pd.Timestamp("2026-10-02T20:00:00Z"), settings)
     assert not any(i["id"].startswith("NEWS:") for i in early["items"])  # the archive starts on 7 Nov
     assert any("news headlines (none archived" in note for note in early["not_in_packet"])
+    _, without = data_inputs()  # the default: no news, so every packet says so
+    plain = crude_specialist.build_packet(returns, without, LAST, settings)
+    assert not any(i["id"].startswith("NEWS:") for i in plain["items"])
+    assert "news headlines (not used in this run)" in plain["not_in_packet"]
 
 
 def test_pm_gate_needs_a_human_and_never_orders_for_a_scripted_run():
@@ -117,3 +121,15 @@ def test_a_gjr_dcc_schedule_started_near_a_window_equals_the_full_schedule():
     short = hedge_schedule(inputs, inputs.index[-1], config, "gjr_dcc", start=start)
     assert len(short) < len(full)
     pd.testing.assert_frame_equal(short, full.loc[short.index], check_exact=False, rtol=1e-10, atol=1e-12)
+
+
+def test_a_rerun_reuses_finished_decisions_and_reproduces_the_evaluation(tmp_path):
+    """Reusing an earlier run's decisions (and rerunning one) gives the same evaluation as a fresh run."""
+    first = run_pipeline(mode="fixture", start="2026-09-04", end="2026-10-09", method="rolling_ols_252", samples=3,
+                         critic_samples=3, output=tmp_path / "first", log=lambda message: None)
+    again = run_pipeline(mode="fixture", start="2026-09-04", end="2026-10-09", method="rolling_ols_252", samples=3,
+                         critic_samples=3, output=tmp_path / "again", reuse_agents=tmp_path / "first" / "agents",
+                         rerun=["2026-09-11"], pace_seconds=0.01, log=lambda message: None)
+    assert sorted(again["runs"]) == sorted(first["runs"]) and len(again["runs"]) == 6
+    pd.testing.assert_frame_equal(again["metrics"], first["metrics"])
+    assert json.loads((tmp_path / "again" / "manifest.json").read_text())["rerun"] == ["2026-09-11"]

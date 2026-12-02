@@ -1,0 +1,47 @@
+{
+  "agent_id": "critic",
+  "decision_at": "2026-09-11T20:00:00+00:00",
+  "model_id": "gemini-3.1-flash-lite",
+  "model_training_cutoff": "2026-05-31T23:59:59Z",
+  "prompt_version": "critic_v2",
+  "prompt_sha256": "0abdda0a4a522339c69d3fe7f04c273182f38a4b0b780a4292a39afcfbd3b204",
+  "input_sha256": "52de6f1c4a898a04a95d3e80dd079856add83b10ff886e967ae890271150e4a9",
+  "n_requested": 5,
+  "n_valid": 5,
+  "rejected": [],
+  "status": "ok",
+  "verdicts": {
+    "wti": {
+      "decision": "flag",
+      "share_drop": 0.0,
+      "share_flag_or_drop": 0.6,
+      "code_problems": [],
+      "objections": [
+        "The claim regarding Cushing stocks being '20.44% below' the 5-year mean is not supported by the evidence provided (EIA:WPSR:2026-09-04), which explicitly lists the pct_vs_5yr_same_week_mean for crude_stocks_cushing as -20.446, effectively equating to a 20.446% deficit, not 20.44%.",
+        "The view claims Cushing stocks are 20.44% below the 5-year mean, but the evidence (EIA:WPSR:2026-09-04) explicitly states the value is -20.446%. While statistically similar, the specific claim is numerically imprecise.",
+        "The claim regarding Cushing stocks is incorrect; the evidence shows Cushing stocks are 20.446% of a value not clearly stated, but the report indicates it is a weekly storage figure, not a deviation from a 5-year mean. Additionally, while crack spreads are used to support refinery throughput, there is no direct evidence confirming that current crack spreads are leading to an increase in actual refi"
+      ],
+      "unsupported_evidence_ids": {},
+      "mismatched_numbers": {
+        "EIA:WPSR:2026-09-04": 4
+      },
+      "unsupported_links": {}
+    },
+    "henry_hub": {
+      "decision": "pass",
+      "share_drop": 0.0,
+      "share_flag_or_drop": 0.0,
+      "code_problems": [],
+      "objections": [
+        "The evidence provided for the view is internally consistent and supports the bearish stance. The storage levels and spot price trends align with the specialist's forecast.",
+        "The claim regarding the Henry Hub spot price declining by 1.08% over the last 21 trading days is supported by the evidence, and the storage data is consistent with the bearish outlook.",
+        "The evidence provided confirms the storage data and price trend, but the view lacks any fundamental justification or links to demand/supply mechanisms (such as weather or export data) to support the forecast beyond basic descriptive statistics of the recent past."
+      ],
+      "unsupported_evidence_ids": {},
+      "mismatched_numbers": {},
+      "unsupported_links": {}
+    }
+  },
+  "provider": "gemini",
+  "smoke": false
+}

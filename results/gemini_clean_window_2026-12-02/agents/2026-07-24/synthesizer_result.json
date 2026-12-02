@@ -1,0 +1,90 @@
+{
+  "agent_id": "synthesizer",
+  "decision_at": "2026-07-24T20:00:00+00:00",
+  "model_id": "gemini-3.1-flash-lite",
+  "model_training_cutoff": "2026-05-31T23:59:59Z",
+  "prompt_version": "synthesizer_v2",
+  "prompt_sha256": "1743e0e31f19afcce5d1c35e3755371fbfa1cbdfd9566346f8607845dab102a0",
+  "input_sha256": "857ccb3c3269970ff6328d14a6ce536f05b4b643f51b5f7a9998f7a626103524",
+  "in_scope": [
+    "wti",
+    "henry_hub"
+  ],
+  "n_requested": 8,
+  "n_valid": 6,
+  "n_abstain": 0,
+  "rejected": [
+    {
+      "index": 2,
+      "problems": [
+        "ServerError: 503 UNAVAILABLE. {'error': {'code': 503, 'message': 'This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.', 'status': 'UNAVAILABLE'}}"
+      ]
+    },
+    {
+      "index": 4,
+      "problems": [
+        "ServerError: 503 UNAVAILABLE. {'error': {'code': 503, 'message': 'This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.', 'status': 'UNAVAILABLE'}}"
+      ]
+    }
+  ],
+  "status": "ok",
+  "commodities": {
+    "wti": {
+      "mean_pct": 0.26666666666666666,
+      "synthesizer_std_pct": 0.04082482904638629,
+      "specialist_mean_pct": 0.44999999999999996,
+      "specialist_std_pct": 1.0350983390135313,
+      "combined_std_pct": 1.035903102657405,
+      "prob_up": 0.45,
+      "share_up": 1.0,
+      "evidence": {
+        "EIA:CRACK321_NYH:2026-07-23": "2026-07-23T21:00:00+00:00",
+        "EIA:RNGWHHD:2026-07-23": "2026-07-23T21:00:00+00:00",
+        "EIA:RWTC:2026-07-23": "2026-07-23T21:00:00+00:00",
+        "EIA:WPSR:2026-07-03": "2026-07-08T14:30:00+00:00",
+        "EIA:WPSR:2026-07-17": "2026-07-22T14:30:00+00:00",
+        "returns:USO:vol21:2026-07-24": "2026-07-24T20:00:00+00:00"
+      }
+    },
+    "henry_hub": {
+      "mean_pct": 0.6145833333333334,
+      "synthesizer_std_pct": 0.2608180240448629,
+      "specialist_mean_pct": 0.9375,
+      "specialist_std_pct": 0.3622844186547359,
+      "combined_std_pct": 0.44640345167422996,
+      "prob_up": 0.48875,
+      "share_up": 1.0,
+      "evidence": {
+        "EIA:RNGWHHD:2026-07-23": "2026-07-23T21:00:00+00:00",
+        "EIA:WNGSR:2026-07-17": "2026-07-23T14:30:00+00:00",
+        "returns:UNG:vol21:2026-07-24": "2026-07-24T20:00:00+00:00"
+      }
+    }
+  },
+  "conflict": 0.3166666666666667,
+  "regime_probabilities": {
+    "supply_shock": 0.12666666666666668,
+    "demand_shock": 0.13333333333333333,
+    "vol_spike": 0.23333333333333336,
+    "regional_gas_decoupling": 0.16666666666666666,
+    "oil_equity_decoupling": 0.13166666666666665
+  },
+  "links": [
+    {
+      "mechanism": "heating_demand",
+      "from_move": "down",
+      "to_commodity": "wti",
+      "effect": "bearish",
+      "share": 0.8333333333333334,
+      "evidence_ids": [
+        "EIA:RNGWHHD:2026-07-23"
+      ],
+      "explanations": [
+        "Weak recent price momentum in Henry Hub indicates a lack of strong weather-driven demand, removing a potential tailwind for WTI.",
+        "Declining Henry Hub prices often reflect shifting demand dynamics; if natural gas downward momentum persists, it exerts a cooling effect on related heating fuel demand, which acts as a drag on WTI."
+      ]
+    }
+  ],
+  "provider": "gemini",
+  "smoke": false
+}

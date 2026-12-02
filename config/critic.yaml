@@ -4,9 +4,9 @@
 # provider, model_id and model_training_cutoff are filled in; its cutoff counts too.
 
 agent_id: critic
-provider: null                 # REQUIRED: gemini or anthropic
-model_id: null                 # REQUIRED: the exact pinned model ID
-model_training_cutoff: null    # REQUIRED: documented training-data cutoff, end of the stated month, with timezone
+provider: gemini                # pinned 2026-12-02 (PROJECT_LOG entry 53)
+model_id: gemini-3.1-flash-lite  # version 3.1-flash-lite-05-2026; answers as itself (tested 2026-12-02)
+model_training_cutoff: '2026-05-31T23:59:59Z'   # NOT documented: the release month (May 2026) as an upper bound (PROJECT_LOG entry 53)
 
 samples: 5                     # independent critiques per decision
 temperature: null              # null = the provider's default sampling (Claude rejects any temperature)

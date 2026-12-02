@@ -1,0 +1,81 @@
+{
+  "agent_id": "crude_specialist",
+  "commodity": "wti",
+  "decision_at": "2026-09-04T20:00:00+00:00",
+  "model_id": "gemini-3.1-flash-lite",
+  "model_training_cutoff": "2026-05-31T23:59:59Z",
+  "prompt_version": "crude_specialist_v2",
+  "prompt_sha256": "9bf3ebb95a4e250a391741b5ba4bf167054bd09e81e8f968c84b3b5090054c06",
+  "packet_sha256": "3d395c35789d297e532558b3cb851895cd63865b17b1b8c2c0c2af4cf342d149",
+  "n_requested": 8,
+  "n_valid": 8,
+  "n_abstain": 0,
+  "rejected": [],
+  "status": "ok",
+  "wti_21d_mean_pct": 0.17500000000000004,
+  "wti_21d_std_pct": 1.0964227547542311,
+  "prob_up": 0.475,
+  "share_up": 0.5,
+  "event_probabilities": {
+    "supply_shock": 0.13125,
+    "demand_shock": 0.125,
+    "vol_spike": 0.25
+  },
+  "evidence": {
+    "EIA:CRACK321_NYH:2026-09-03": "2026-09-03T21:00:00+00:00",
+    "EIA:RWTC:2026-09-03": "2026-09-03T21:00:00+00:00",
+    "EIA:WPSR:2026-08-28": "2026-09-02T14:30:00+00:00",
+    "returns:USO:vol21:2026-09-04": "2026-09-04T20:00:00+00:00"
+  },
+  "drivers": [
+    {
+      "evidence_id": "EIA:WPSR:2026-08-28",
+      "available_at": "2026-09-02T14:30:00+00:00",
+      "bullish": 15,
+      "bearish": 6,
+      "neutral": 0,
+      "claims": [
+        "Refinery utilization reached 98.0%, the highest in the provided series, indicating strong demand for crude.",
+        "Distillate and gasoline stocks remain below their 5-year same-week means.",
+        "US crude oil production hit 13.86 million bbl/day, continuing a steady upward trend."
+      ]
+    },
+    {
+      "evidence_id": "EIA:RWTC:2026-09-03",
+      "available_at": "2026-09-03T21:00:00+00:00",
+      "bullish": 0,
+      "bearish": 8,
+      "neutral": 0,
+      "claims": [
+        "WTI spot price increased by 20.54% over the previous 21-day period.",
+        "21-day price momentum is at 20.54%, suggesting an overextended market.",
+        "WTI price up 20.54% over the last 21 trading days."
+      ]
+    },
+    {
+      "evidence_id": "EIA:CRACK321_NYH:2026-09-03",
+      "available_at": "2026-09-03T21:00:00+00:00",
+      "bullish": 1,
+      "bearish": 0,
+      "neutral": 0,
+      "claims": [
+        "High 3-2-1 crack spreads indicate strong margins and downstream demand incentives."
+      ]
+    },
+    {
+      "evidence_id": "returns:USO:vol21:2026-09-04",
+      "available_at": "2026-09-04T20:00:00+00:00",
+      "bullish": 0,
+      "bearish": 1,
+      "neutral": 0,
+      "claims": [
+        "Realised volatility of 39.2% implies higher probability of correction following recent gains."
+      ]
+    }
+  ],
+  "provider": "gemini",
+  "temperature": null,
+  "effort": null,
+  "smoke": false,
+  "clean_test": true
+}

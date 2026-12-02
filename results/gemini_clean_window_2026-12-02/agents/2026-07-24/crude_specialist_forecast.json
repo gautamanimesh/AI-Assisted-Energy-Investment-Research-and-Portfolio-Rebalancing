@@ -1,0 +1,93 @@
+{
+  "agent_id": "crude_specialist",
+  "commodity": "wti",
+  "decision_at": "2026-07-24T20:00:00+00:00",
+  "model_id": "gemini-3.1-flash-lite",
+  "model_training_cutoff": "2026-05-31T23:59:59Z",
+  "prompt_version": "crude_specialist_v2",
+  "prompt_sha256": "9bf3ebb95a4e250a391741b5ba4bf167054bd09e81e8f968c84b3b5090054c06",
+  "packet_sha256": "7ad90d1b417e9691487145fb4644206df29b134de4024816993f5309de2f7290",
+  "n_requested": 8,
+  "n_valid": 8,
+  "n_abstain": 0,
+  "rejected": [],
+  "status": "ok",
+  "wti_21d_mean_pct": 0.44999999999999996,
+  "wti_21d_std_pct": 1.0350983390135313,
+  "prob_up": 0.485,
+  "share_up": 0.625,
+  "event_probabilities": {
+    "supply_shock": 0.15,
+    "demand_shock": 0.11125,
+    "vol_spike": 0.2625
+  },
+  "evidence": {
+    "EIA:CRACK321_NYH:2026-07-23": "2026-07-23T21:00:00+00:00",
+    "EIA:RWTC:2026-07-23": "2026-07-23T21:00:00+00:00",
+    "EIA:WPSR:2026-07-03": "2026-07-08T14:30:00+00:00",
+    "EIA:WPSR:2026-07-17": "2026-07-22T14:30:00+00:00",
+    "returns:USO:vol21:2026-07-24": "2026-07-24T20:00:00+00:00"
+  },
+  "drivers": [
+    {
+      "evidence_id": "EIA:WPSR:2026-07-17",
+      "available_at": "2026-07-22T14:30:00+00:00",
+      "bullish": 12,
+      "bearish": 7,
+      "neutral": 0,
+      "claims": [
+        "Crude stocks experienced an unexpected increase of 2.01 million barrels.",
+        "Crude stocks ex-SPR are 5.5% below the 5-year mean for this week, pointing to long-term tightness.",
+        "Cushing crude stocks remain significantly below the 5-year mean, indicating tight regional supply."
+      ]
+    },
+    {
+      "evidence_id": "EIA:RWTC:2026-07-23",
+      "available_at": "2026-07-23T21:00:00+00:00",
+      "bullish": 3,
+      "bearish": 5,
+      "neutral": 0,
+      "claims": [
+        "The rapid 24.74% rise over the last 21 trading days suggests potential overextension.",
+        "WTI spot price has surged 24.74% over the last 21 sessions, increasing the risk of a mean reversion.",
+        "WTI spot price at $93.08 reflects significant recent momentum in the short term."
+      ]
+    },
+    {
+      "evidence_id": "returns:USO:vol21:2026-07-24",
+      "available_at": "2026-07-24T20:00:00+00:00",
+      "bullish": 0,
+      "bearish": 1,
+      "neutral": 1,
+      "claims": [
+        "High realized volatility (47.91% annualized) increases the likelihood of significant price swings.",
+        "High realized volatility of 47.91% indicates significant uncertainty and potential for sharp pullbacks."
+      ]
+    },
+    {
+      "evidence_id": "EIA:CRACK321_NYH:2026-07-23",
+      "available_at": "2026-07-23T21:00:00+00:00",
+      "bullish": 1,
+      "bearish": 0,
+      "neutral": 0,
+      "claims": [
+        "Strong crack spreads indicate high refinery profitability and downstream demand strength."
+      ]
+    },
+    {
+      "evidence_id": "EIA:WPSR:2026-07-03",
+      "available_at": "2026-07-08T14:30:00+00:00",
+      "bullish": 0,
+      "bearish": 1,
+      "neutral": 0,
+      "claims": [
+        "Crude stocks ex-SPR increased by 2.998 million barrels, signaling a temporary loosening of fundamentals."
+      ]
+    }
+  ],
+  "provider": "gemini",
+  "temperature": null,
+  "effort": null,
+  "smoke": false,
+  "clean_test": true
+}

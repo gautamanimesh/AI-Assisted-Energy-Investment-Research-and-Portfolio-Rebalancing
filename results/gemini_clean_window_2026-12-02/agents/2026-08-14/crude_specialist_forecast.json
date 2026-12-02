@@ -1,0 +1,70 @@
+{
+  "agent_id": "crude_specialist",
+  "commodity": "wti",
+  "decision_at": "2026-08-14T20:00:00+00:00",
+  "model_id": "gemini-3.1-flash-lite",
+  "model_training_cutoff": "2026-05-31T23:59:59Z",
+  "prompt_version": "crude_specialist_v2",
+  "prompt_sha256": "9bf3ebb95a4e250a391741b5ba4bf167054bd09e81e8f968c84b3b5090054c06",
+  "packet_sha256": "12924c9d8152b0a5259cfd7ed8c21dcfd8562970546afb2a1e677ccc58f21620",
+  "n_requested": 8,
+  "n_valid": 8,
+  "n_abstain": 0,
+  "rejected": [],
+  "status": "ok",
+  "wti_21d_mean_pct": -1.0125,
+  "wti_21d_std_pct": 0.2013348312779343,
+  "prob_up": 0.4575,
+  "share_up": 0.0,
+  "event_probabilities": {
+    "supply_shock": 0.13125,
+    "demand_shock": 0.13375,
+    "vol_spike": 0.20625
+  },
+  "evidence": {
+    "EIA:RBRTE:2026-08-13": "2026-08-13T21:00:00+00:00",
+    "EIA:RWTC:2026-08-13": "2026-08-13T21:00:00+00:00",
+    "EIA:WPSR:2026-08-07": "2026-08-12T14:30:00+00:00"
+  },
+  "drivers": [
+    {
+      "evidence_id": "EIA:WPSR:2026-08-07",
+      "available_at": "2026-08-12T14:30:00+00:00",
+      "bullish": 10,
+      "bearish": 8,
+      "neutral": 0,
+      "claims": [
+        "Unexpected 17.4 million barrel increase in crude oil stocks.",
+        "Distillate stocks remain 11.7% below 5-year same-week mean.",
+        "Gasoline stocks remain 6.2% below 5-year same-week mean."
+      ]
+    },
+    {
+      "evidence_id": "EIA:RBRTE:2026-08-13",
+      "available_at": "2026-08-13T21:00:00+00:00",
+      "bullish": 3,
+      "bearish": 0,
+      "neutral": 0,
+      "claims": [
+        "Brent-WTI spread expansion suggests WTI might be lagging global pricing.",
+        "Strong 21-day upward momentum in Brent suggests global oil market optimism that may support WTI.",
+        "Strong recent performance in Brent spot prices suggesting underlying global strength."
+      ]
+    },
+    {
+      "evidence_id": "EIA:RWTC:2026-08-13",
+      "available_at": "2026-08-13T21:00:00+00:00",
+      "bullish": 1,
+      "bearish": 0,
+      "neutral": 0,
+      "claims": [
+        "WTI spot price at 82.77 USD/bbl with positive momentum over the 21-day window."
+      ]
+    }
+  ],
+  "provider": "gemini",
+  "temperature": null,
+  "effort": null,
+  "smoke": false,
+  "clean_test": true
+}

@@ -1,0 +1,75 @@
+{
+  "agent_id": "synthesizer",
+  "decision_at": "2026-07-31T20:00:00+00:00",
+  "model_id": "gemini-3.1-flash-lite",
+  "model_training_cutoff": "2026-05-31T23:59:59Z",
+  "prompt_version": "synthesizer_v2",
+  "prompt_sha256": "1743e0e31f19afcce5d1c35e3755371fbfa1cbdfd9566346f8607845dab102a0",
+  "input_sha256": "66fc38419b61e24c71c03f8d9339e129605b9540d60d8159edd3280e7d61a92f",
+  "in_scope": [
+    "wti",
+    "henry_hub"
+  ],
+  "n_requested": 8,
+  "n_valid": 8,
+  "n_abstain": 0,
+  "rejected": [],
+  "status": "ok",
+  "commodities": {
+    "wti": {
+      "mean_pct": 0.7859375000000001,
+      "synthesizer_std_pct": 0.07601618131311631,
+      "specialist_mean_pct": 0.8374999999999999,
+      "specialist_std_pct": 0.2655856063225458,
+      "combined_std_pct": 0.2762502020038046,
+      "prob_up": 0.5125,
+      "share_up": 1.0,
+      "evidence": {
+        "EIA:RNGWHHD:2026-07-30": "2026-07-30T21:00:00+00:00",
+        "EIA:RWTC:2026-07-30": "2026-07-30T21:00:00+00:00",
+        "EIA:WPSR:2026-07-24": "2026-07-29T14:30:00+00:00",
+        "returns:USO:vol21:2026-07-31": "2026-07-31T20:00:00+00:00"
+      }
+    },
+    "henry_hub": {
+      "mean_pct": -0.115625,
+      "synthesizer_std_pct": 0.02651650429449553,
+      "specialist_mean_pct": -0.125,
+      "specialist_std_pct": 1.1035656495456638,
+      "combined_std_pct": 1.1038841732071092,
+      "prob_up": 0.485625,
+      "share_up": 0.0,
+      "evidence": {
+        "EIA:RNGWHHD:2026-07-30": "2026-07-30T21:00:00+00:00",
+        "EIA:WNGSR:2026-07-24": "2026-07-30T14:30:00+00:00",
+        "returns:UNG:vol21:2026-07-31": "2026-07-31T20:00:00+00:00"
+      }
+    }
+  },
+  "conflict": 0.25,
+  "regime_probabilities": {
+    "supply_shock": 0.128015625,
+    "demand_shock": 0.14801562499999998,
+    "vol_spike": 0.24396875,
+    "regional_gas_decoupling": 0.17875000000000002,
+    "oil_equity_decoupling": 0.1725
+  },
+  "links": [
+    {
+      "mechanism": "heating_demand",
+      "from_move": "down",
+      "to_commodity": "wti",
+      "effect": "bearish",
+      "share": 0.625,
+      "evidence_ids": [
+        "EIA:RNGWHHD:2026-07-30"
+      ],
+      "explanations": [
+        "Weakness in Henry Hub prices, driven by negative momentum, reduces potential support for crude-based heating demand, placing modest downward pressure on WTI.",
+        "Weak performance in natural gas (Henry Hub) indicates a lack of heating demand, which historically correlates with lower demand for crude-based heating fuels, putting downward pressure on WTI."
+      ]
+    }
+  ],
+  "provider": "gemini",
+  "smoke": false
+}

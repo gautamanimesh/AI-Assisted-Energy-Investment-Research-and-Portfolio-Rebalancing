@@ -1,0 +1,47 @@
+{
+  "agent_id": "critic",
+  "decision_at": "2026-08-21T20:00:00+00:00",
+  "model_id": "gemini-3.1-flash-lite",
+  "model_training_cutoff": "2026-05-31T23:59:59Z",
+  "prompt_version": "critic_v2",
+  "prompt_sha256": "0abdda0a4a522339c69d3fe7f04c273182f38a4b0b780a4292a39afcfbd3b204",
+  "input_sha256": "d071658c4dbb30e9264e0c65bc0a30e2d035097279c682701fe64e343736f6c1",
+  "n_requested": 5,
+  "n_valid": 5,
+  "rejected": [],
+  "status": "ok",
+  "verdicts": {
+    "wti": {
+      "decision": "flag",
+      "share_drop": 0.0,
+      "share_flag_or_drop": 1.0,
+      "code_problems": [],
+      "objections": [
+        "The claim regarding the heating demand link is conceptually flawed; while natural gas storage balances are important for gas, they do not inherently correlate with increased distillate-based heating oil demand in a way that provides a robust bullish tailwind for WTI, especially in the context of weekly reports that show mixed petroleum inventory data.",
+        "The claim regarding heating demand is speculative and poorly supported by the provided evidence. Natural gas storage fluctuations in August do not reliably predict future distillate heating demand, and the link to WTI is fundamentally tenuous. Additionally, the evidence cited for Cushing stocks (EIA:WPSR:2026-08-14) supports a decline, but the broader inventory context shows total crude stocks ex-",
+        "The claim regarding the heating demand link is conceptually flawed; natural gas storage deficits in August do not provide a predictive signal for distillate-based heating oil demand in the upcoming 21 days, nor does the evidence support a mechanistic link between gas storage levels and WTI price movements."
+      ],
+      "unsupported_evidence_ids": {},
+      "mismatched_numbers": {},
+      "unsupported_links": {
+        "heating_demand": 5
+      }
+    },
+    "henry_hub": {
+      "decision": "pass",
+      "share_drop": 0.0,
+      "share_flag_or_drop": 0.0,
+      "code_problems": [],
+      "objections": [
+        "The evidence provided (EIA:RNGWHHD:2026-08-20 and returns:UNG:vol21:2026-08-21) accurately reflects market metrics, but the claim that natural gas storage injections being below the 5-year mean indicates a 'tightening market balance' is standard analysis and supported by the provided data.",
+        "The claim that the market has 'priced in significant strength' based solely on a 5-day momentum figure of 4.26% is an over-interpretation of short-term volatility. The view relies on an assumption that a single week of below-average injection data dictates a persistent tightening trend, ignoring seasonal factors or production changes that could lead to subsequent reversals.",
+        "The claim that the 5-day spot price momentum of 4.26% suggests the market has priced in significant strength is an overreach; a price change is a reflection of past performance, not an indicator of future strength or sentiment, and the evidence provided only confirms the numerical value of the percentage change."
+      ],
+      "unsupported_evidence_ids": {},
+      "mismatched_numbers": {},
+      "unsupported_links": {}
+    }
+  },
+  "provider": "gemini",
+  "smoke": false
+}

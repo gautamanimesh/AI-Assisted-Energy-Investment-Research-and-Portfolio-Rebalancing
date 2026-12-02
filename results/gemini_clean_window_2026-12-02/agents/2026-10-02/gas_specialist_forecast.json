@@ -1,0 +1,83 @@
+{
+  "agent_id": "gas_specialist",
+  "commodity": "henry_hub",
+  "decision_at": "2026-10-02T20:00:00+00:00",
+  "model_id": "gemini-3.1-flash-lite",
+  "model_training_cutoff": "2026-05-31T23:59:59Z",
+  "prompt_version": "gas_specialist_v2",
+  "prompt_sha256": "e8ce6555566f21d0b0d4452f8ceed88953deb212dded0e7a8abb01dd507f2a4f",
+  "packet_sha256": "ce6b4120f73a141f7b78f357a14c85659d3e0a9fa08acceb922536adcfe68aa8",
+  "n_requested": 8,
+  "n_valid": 8,
+  "n_abstain": 0,
+  "rejected": [],
+  "status": "ok",
+  "henry_hub_21d_mean_pct": -0.8250000000000001,
+  "henry_hub_21d_std_pct": 0.1889822365046136,
+  "prob_up": 0.4575,
+  "share_up": 0.0,
+  "event_probabilities": {
+    "supply_shock": 0.1,
+    "demand_shock": 0.125,
+    "vol_spike": 0.19375
+  },
+  "evidence": {
+    "EIA:RNGWHHD:2026-10-01": "2026-10-01T21:00:00+00:00",
+    "EIA:WNGSR:2026-09-18": "2026-09-24T14:30:00+00:00",
+    "EIA:WNGSR:2026-09-25": "2026-10-01T14:30:00+00:00",
+    "returns:UNG:vol21:2026-10-02": "2026-10-02T20:00:00+00:00"
+  },
+  "drivers": [
+    {
+      "evidence_id": "EIA:WNGSR:2026-09-25",
+      "available_at": "2026-10-01T14:30:00+00:00",
+      "bullish": 1,
+      "bearish": 11,
+      "neutral": 0,
+      "claims": [
+        "Strong weekly injection of 64 Bcf suggests comfortable supply conditions.",
+        "Total storage at 3415 Bcf remains robust for the start of October.",
+        "Weekly injection of 64 Bcf is significantly higher than previous weeks, indicating ample supply."
+      ]
+    },
+    {
+      "evidence_id": "EIA:RNGWHHD:2026-10-01",
+      "available_at": "2026-10-01T21:00:00+00:00",
+      "bullish": 1,
+      "bearish": 0,
+      "neutral": 6,
+      "claims": [
+        "Henry Hub spot price at USD 3.00 shows stability with recent modest volatility.",
+        "Henry Hub spot price of $3.00, with a 3.45% change over the last 21 sessions, reflecting a stable to slightly rising trend that may now face resistance.",
+        "Henry Hub spot price of 3.00 USD/MMBtu provides a baseline from which prices could oscillate based on inventory pressure."
+      ]
+    },
+    {
+      "evidence_id": "returns:UNG:vol21:2026-10-02",
+      "available_at": "2026-10-02T20:00:00+00:00",
+      "bullish": 0,
+      "bearish": 0,
+      "neutral": 3,
+      "claims": [
+        "Typical 21-session move of 12.91% indicates moderate market volatility.",
+        "High annualized volatility of 44.73% creates significant potential for rapid price shifts.",
+        "High annualized volatility of 44.73% suggests significant potential for price movement in either direction."
+      ]
+    },
+    {
+      "evidence_id": "EIA:WNGSR:2026-09-18",
+      "available_at": "2026-09-24T14:30:00+00:00",
+      "bullish": 0,
+      "bearish": 1,
+      "neutral": 0,
+      "claims": [
+        "Accelerating weekly storage builds indicate weakening immediate demand pressure."
+      ]
+    }
+  ],
+  "provider": "gemini",
+  "temperature": null,
+  "effort": null,
+  "smoke": false,
+  "clean_test": true
+}

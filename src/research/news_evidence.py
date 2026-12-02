@@ -72,7 +72,7 @@ def news_items(records, decision_at, commodity, window_days=7, limit=12):
 def add_news(items, missing, eia, stamp, commodity, options):
     """Append archived news to a packet, or record that none was available."""
     if "news" not in eia:
-        missing.append("news headlines (no archive loaded)")
+        missing.append("news headlines (not used in this run)")
         return
     found = news_items(eia["news"], stamp, commodity, options.get("news_window_days", 7), options.get("news_limit", 12))
     items += found

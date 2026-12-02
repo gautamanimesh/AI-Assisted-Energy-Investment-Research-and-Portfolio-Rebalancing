@@ -1,0 +1,51 @@
+{
+  "agent_id": "critic",
+  "decision_at": "2026-08-14T20:00:00+00:00",
+  "model_id": "gemini-3.1-flash-lite",
+  "model_training_cutoff": "2026-05-31T23:59:59Z",
+  "prompt_version": "critic_v2",
+  "prompt_sha256": "0abdda0a4a522339c69d3fe7f04c273182f38a4b0b780a4292a39afcfbd3b204",
+  "input_sha256": "5af6fba757ef222e4601f3ec57884a3de7325aad144e181928f8d3c81800ea11",
+  "n_requested": 5,
+  "n_valid": 5,
+  "rejected": [],
+  "status": "ok",
+  "verdicts": {
+    "wti": {
+      "decision": "flag",
+      "share_drop": 0.0,
+      "share_flag_or_drop": 1.0,
+      "code_problems": [],
+      "objections": [
+        "The bullish argument hinges on the heating_demand link, which is logically flawed during the summer season as heating demand is seasonally negligible, making it an insufficient mechanism to counter significant bearish factors like the 17.4 million barrel inventory increase.",
+        "The view identifies a link of 'heating_demand' to justify supporting WTI prices, but the evidence cited (EIA Weekly Natural Gas Storage reports) relates to natural gas storage levels, which does not inherently support the claim that distillate-based heating demand is increasing in a way that provides secondary support for crude oil prices.",
+        "The view relies on the 'heating_demand' link to support WTI prices, but the evidence cited (natural gas storage trends) does not explain how gas market tightness translates into support for crude oil (a different fuel). The bearish impact of a 17.4 million barrel crude stock increase significantly outweighs the speculative link."
+      ],
+      "unsupported_evidence_ids": {},
+      "mismatched_numbers": {},
+      "unsupported_links": {
+        "heating_demand": 5
+      }
+    },
+    "henry_hub": {
+      "decision": "drop",
+      "share_drop": 0.6,
+      "share_flag_or_drop": 1.0,
+      "code_problems": [],
+      "objections": [
+        "The claim that storage is tight is contradicted by the cited evidence showing storage is 6.831% above the 5-year same-week mean, which indicates a surplus rather than a tightening balance.",
+        "The evidence does not support the bullish claim that weekly storage injections are trending downward; to the contrary, the reported net change for the last three weeks shows a sequential increase from 28 Bcf to 33 Bcf to 36 Bcf.",
+        "The claim that storage levels are 'relatively low' is contradicted by the evidence itself, which shows levels are 6.83% above the 5-year mean, indicating a comfortable supply buffer. Furthermore, the claim about the Henry Hub spot price 'showing stability' is weakened by the evidence, which shows an 8.46% change over the last 5 observations."
+      ],
+      "unsupported_evidence_ids": {
+        "EIA:WNGSR:2026-07-24": 2,
+        "EIA:WNGSR:2026-07-31": 2,
+        "EIA:WNGSR:2026-08-07": 2
+      },
+      "mismatched_numbers": {},
+      "unsupported_links": {}
+    }
+  },
+  "provider": "gemini",
+  "smoke": false
+}

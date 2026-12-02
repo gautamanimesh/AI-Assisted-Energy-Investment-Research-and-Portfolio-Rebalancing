@@ -1,0 +1,82 @@
+{
+  "agent_id": "crude_specialist",
+  "commodity": "wti",
+  "decision_at": "2026-07-17T20:00:00+00:00",
+  "model_id": "gemini-3.1-flash-lite",
+  "model_training_cutoff": "2026-05-31T23:59:59Z",
+  "prompt_version": "crude_specialist_v2",
+  "prompt_sha256": "9bf3ebb95a4e250a391741b5ba4bf167054bd09e81e8f968c84b3b5090054c06",
+  "packet_sha256": "d7c1cf64920a1848bc76f00acf684fa903253dd321740f4eec550aaecf627ad7",
+  "n_requested": 8,
+  "n_valid": 8,
+  "n_abstain": 0,
+  "rejected": [],
+  "status": "ok",
+  "wti_21d_mean_pct": 0.56875,
+  "wti_21d_std_pct": 0.5681659088681755,
+  "prob_up": 0.51125,
+  "share_up": 0.875,
+  "event_probabilities": {
+    "supply_shock": 0.125,
+    "demand_shock": 0.11125,
+    "vol_spike": 0.2
+  },
+  "evidence": {
+    "EIA:CRACK321_NYH:2026-07-16": "2026-07-16T21:00:00+00:00",
+    "EIA:RWTC:2026-07-16": "2026-07-16T21:00:00+00:00",
+    "EIA:WPSR:2026-07-10": "2026-07-15T14:30:00+00:00",
+    "returns:USO:vol21:2026-07-17": "2026-07-17T20:00:00+00:00"
+  },
+  "drivers": [
+    {
+      "evidence_id": "EIA:WPSR:2026-07-10",
+      "available_at": "2026-07-15T14:30:00+00:00",
+      "bullish": 12,
+      "bearish": 8,
+      "neutral": 0,
+      "claims": [
+        "Inventory levels for crude and refined products remain structurally tight against 5-year averages.",
+        "U.S. crude production remains elevated at 13.86 million bbl/day.",
+        "Crude stocks ex-SPR are 6.262% below the 5-year mean, suggesting fundamental tightness."
+      ]
+    },
+    {
+      "evidence_id": "EIA:CRACK321_NYH:2026-07-16",
+      "available_at": "2026-07-16T21:00:00+00:00",
+      "bullish": 7,
+      "bearish": 0,
+      "neutral": 0,
+      "claims": [
+        "High crack spreads indicate robust demand for refined products.",
+        "High 3-2-1 crack spreads incentivize strong refinery intake of crude oil.",
+        "The 3-2-1 crack spread shows strong profitability for refiners, indicating healthy product demand."
+      ]
+    },
+    {
+      "evidence_id": "EIA:RWTC:2026-07-16",
+      "available_at": "2026-07-16T21:00:00+00:00",
+      "bullish": 0,
+      "bearish": 2,
+      "neutral": 0,
+      "claims": [
+        "WTI spot price has fallen 5.46% over the past 21 days.",
+        "WTI spot price experienced a 5.46% decline over the last 21 trading days."
+      ]
+    },
+    {
+      "evidence_id": "returns:USO:vol21:2026-07-17",
+      "available_at": "2026-07-17T20:00:00+00:00",
+      "bullish": 0,
+      "bearish": 0,
+      "neutral": 1,
+      "claims": [
+        "Realised volatility is elevated at 48.38% annualised, suggesting potential for sharp price swings."
+      ]
+    }
+  ],
+  "provider": "gemini",
+  "temperature": null,
+  "effort": null,
+  "smoke": false,
+  "clean_test": true
+}

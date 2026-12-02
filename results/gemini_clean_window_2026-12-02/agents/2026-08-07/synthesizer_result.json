@@ -1,0 +1,77 @@
+{
+  "agent_id": "synthesizer",
+  "decision_at": "2026-08-07T20:00:00+00:00",
+  "model_id": "gemini-3.1-flash-lite",
+  "model_training_cutoff": "2026-05-31T23:59:59Z",
+  "prompt_version": "synthesizer_v2",
+  "prompt_sha256": "1743e0e31f19afcce5d1c35e3755371fbfa1cbdfd9566346f8607845dab102a0",
+  "input_sha256": "decf2ae8df1455fdc6d4de2191646ba7ca2cfd4413065cfc50faef4bb057cfe4",
+  "in_scope": [
+    "wti",
+    "henry_hub"
+  ],
+  "n_requested": 8,
+  "n_valid": 8,
+  "n_abstain": 0,
+  "rejected": [],
+  "status": "ok",
+  "commodities": {
+    "wti": {
+      "mean_pct": -0.2953125,
+      "synthesizer_std_pct": 0.02209708691207961,
+      "specialist_mean_pct": -0.2875,
+      "specialist_std_pct": 0.7410176400445153,
+      "combined_std_pct": 0.7413470335188123,
+      "prob_up": 0.48609375,
+      "share_up": 0.0,
+      "evidence": {
+        "EIA:CRACK321_NYH:2026-08-06": "2026-08-06T21:00:00+00:00",
+        "EIA:RWTC:2026-08-06": "2026-08-06T21:00:00+00:00",
+        "EIA:WPSR:2026-07-24": "2026-07-29T14:30:00+00:00",
+        "EIA:WPSR:2026-07-31": "2026-08-05T14:30:00+00:00",
+        "returns:USO:vol21:2026-08-07": "2026-08-07T20:00:00+00:00"
+      }
+    },
+    "henry_hub": {
+      "mean_pct": -0.34328125,
+      "synthesizer_std_pct": 0.001325825214724768,
+      "specialist_mean_pct": -0.34375,
+      "specialist_std_pct": 0.9290692346952097,
+      "combined_std_pct": 0.9290701807019978,
+      "prob_up": 0.4665625,
+      "share_up": 0.0,
+      "evidence": {
+        "EIA:RNGWHHD:2026-08-06": "2026-08-06T21:00:00+00:00",
+        "EIA:WNGSR:2026-07-24": "2026-07-30T14:30:00+00:00",
+        "EIA:WNGSR:2026-07-31": "2026-08-06T14:30:00+00:00",
+        "returns:UNG:vol21:2026-08-07": "2026-08-07T20:00:00+00:00"
+      }
+    }
+  },
+  "conflict": 0.225,
+  "regime_probabilities": {
+    "supply_shock": 0.09328125,
+    "demand_shock": 0.129453125,
+    "vol_spike": 0.22164062499999998,
+    "regional_gas_decoupling": 0.19375,
+    "oil_equity_decoupling": 0.16249999999999998
+  },
+  "links": [
+    {
+      "mechanism": "crack_spread_runs",
+      "from_move": "down",
+      "to_commodity": "wti",
+      "effect": "bearish",
+      "share": 1.0,
+      "evidence_ids": [
+        "EIA:CRACK321_NYH:2026-08-06"
+      ],
+      "explanations": [
+        "Declining crack spreads suggest reduced refinery throughput, which negatively impacts crude oil demand.",
+        "The recent decline in crack spreads indicates that refiners have less incentive to process crude, directly impacting crude oil demand within the 21-day window."
+      ]
+    }
+  ],
+  "provider": "gemini",
+  "smoke": false
+}

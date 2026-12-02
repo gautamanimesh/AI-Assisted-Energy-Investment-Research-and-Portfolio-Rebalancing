@@ -39,7 +39,7 @@ jupyter lab FINAL_PIPELINE.ipynb
 ## 3. Demo flow (notebook sections)
 
 1. **Settings.** `gjr_dcc` is the pre-registered hedge for the hedge experiment: about 2–3 minutes for a 6-Friday window, plus the agents' calls. `rolling_ols_252` takes seconds. The full engine always uses its configured hedge model.
-2. **Data and archived news.** Headlines are URL slugs or metadata, not verified articles. The archive starts on 7 Nov 2026, so earlier Fridays have EIA and market evidence only.
+2. **Data and archived news.** News is **off** by default (`NEWS = False`, log entry 50): there is no news history before 7 Nov 2026, so the agents use EIA data and market statistics. The archive can still be inspected here.
 3. **The weekly agent replay.** Each date is written to `<output>/agents/<date>/` (atomic and resumable), plus `agents_<date>.json` for the dashboard.
 4. **Agent decisions and evidence.**
 5. **Hedge experiment.** Unhedged, static, dynamic, dynamic + statistical flags, and dynamic + AI flags. The AI arm exists only when every decision is clean.

@@ -71,6 +71,14 @@ Entries are not edited after the fact. If something changes, add a new entry tha
 | 46 | 2026-12-01 | DECISION | One main pipeline: the project's agents and experiments, with the teammate branch's demo layer on top | Prototype, Governance, Method |
 | 47 | 2026-12-01 | DECISION | Revised before any clean AI evaluation: news in packets, an uncertainty floor, a cutoff margin | Method, Limitations |
 | 48 | 2026-12-02 | BUILD | Repository logbook for anyone opening the repo | — |
+| 49 | 2026-12-02 | FINDING | WRDS data in: CRSP confirms the Yahoo returns; OptionMetrics agrees with OVX | Data, Limitations |
+| 50 | 2026-12-02 | DECISION | The AI replay runs without news | Method, Limitations |
+| 51 | 2026-12-02 | DECISION | The agents use Gemini 2.5 Flash-Lite, the only Gemini model with a documented training cutoff | Method, Limitations |
+| 52 | 2026-12-02 | FINDING | The pinned Gemini model is closed to new users, and no other Gemini model documents a cutoff | Method, Limitations |
+| 53 | 2026-12-02 | DECISION | The agents use Gemini 3.1 Flash-Lite, with its release month as the cutoff bound | Method, Limitations |
+| 54 | 2026-12-02 | TEST | First real-model run: the whole pipeline works on Gemini, and the critic's link field is fixed | Prototype, Evaluation, Governance |
+| 55 | 2026-12-02 | TEST | Clean-window run on Gemini: the system works; no flags, no forecasting skill, no AI effect | Evaluation, Limitations, Implementation |
+| 56 | 2026-12-02 | TEST | The 3 rate-limited Fridays rerun: 14 of 14 decisions, same conclusion | Evaluation, Implementation |
 
 ---
 
@@ -984,3 +992,137 @@ Entries are not edited after the fact. If something changes, add a new entry tha
 - **Rule:** every PR adds a dated entry at the top of the logbook. This log stays the record of why.
 - **Why:** with three stacked PRs and a superseded branch, teammates couldn't tell from the repo what was current or what to build on.
 - **Report:** none (repository practice).
+
+### 49 · 2026-12-02 · FINDING · WRDS data in: CRSP confirms the Yahoo returns; OptionMetrics agrees with OVX
+- **What arrived** (`FInal Project/data/wrds_data.zip`, extracted to the git-ignored `team_repo/data/licensed/wrds/`):
+
+  | Source | Coverage |
+  |---|---|
+  | CRSP daily, CIZ format (`dsf_v2`) | All 15 securities, 2011-06-01 to **2025-12-31**. MPC from 2011-07-01 |
+  | OptionMetrics 30-day, delta-50 call implied vol | XLE, USO, UNG, 2011-06-01 to **2025-08-29** |
+
+  **No RavenPack:** Georgia Tech's WRDS doesn't subscribe (confirmed 2026-12-02). The returned Bloomberg zip was the empty request (byte-identical), so no Bloomberg data is in yet.
+- **Second-vendor check** (the gap noted in entry 16). Over 3,646–3,651 overlapping days, CRSP's daily return matches our Yahoo-built return for all 13 engine securities:
+  - correlation ≥ 0.9998, median absolute difference 0.003 bp;
+  - only 8 days in all differ by more than 10 bp, mostly spin-offs Yahoo records as splits: COP 2012-05-01 (Phillips 66, 1.73%), VLO 2013-05-02 (CST Brands), EQT 2018-11-13 (Equitrans, 3.40%);
+  - OXY on 2020-03-09 differs by 1.53%; that day is real (entry 16).
+- **Implied vol.** USO's 30-day implied vol from OptionMetrics correlates **0.957** with the CBOE oil VIX (OVX) over 3,566 days, and OVX is already in our FRED data through 2026-11-12. So OVX can stand in for USO implied vol in the clean AI window, which OptionMetrics doesn't reach. UNG has no such stand-in.
+- **Why it matters:** the return file behind every result is confirmed against CRSP, apart from known spin-off days. CRSP stops at 2025-12-31, so 2026 market caps need Compustat's daily file or Bloomberg workbook 04.
+- **Report:** Data, Limitations.
+
+### 50 · 2026-12-02 · DECISION · The AI replay runs without news
+- **What:** the agents' evidence packets carry no news in evaluation runs. They hold EIA data (weekly reports, daily prices, crack spread, curve slope where it exists) and market statistics only.
+  - News is now an explicit setting, off by default: `news=False` in `run_pipeline` and `latest_proposal`, and `NEWS = False` in the notebook.
+  - Each run's manifest records whether news was used. Every packet then lists "news headlines (not used in this run)" under what it does not contain.
+- **Why / thinking:**
+  - There is no dated news history before 7 Nov 2026. Georgia Tech's WRDS doesn't subscribe to RavenPack (entry 49), Bloomberg's news fields haven't come back from the terminal, and a GDELT backfill is too large before the deadline.
+  - The clean window's decisions end on 9 Oct 2026, before the archive starts. Leaving news on would therefore change nothing in the evaluation, but would give a later demo proposal evidence the evaluated decisions never had. Turning it off keeps every decision on the same evidence.
+  - Owner's choice, between EIA's weekly commentary, Bloomberg news scores, and no news.
+- **What it means for the result:** the AI arm tests whether the agents, reading EIA data and market statistics, raise better regime flags than the statistical rule. It does not test reading news.
+- **Limits:** a main limitation for the report. EIA's free weekly commentary (*This Week in Petroleum*, the *Natural Gas Weekly Update*) is the cheapest way to add text evidence later.
+- **Report:** Method, Limitations.
+
+### 51 · 2026-12-02 · DECISION · The agents use Gemini 2.5 Flash-Lite, the only Gemini model with a documented training cutoff
+- **What:** all four agents are pinned to `gemini-2.5-flash-lite`, with training cutoff **2025-01-31T23:59:59Z** (`config/*.yaml`, `.env.example`).
+  - Source: its Google model page states "Knowledge cutoff: January 2025" (aistudio.google.com/docs/models/gemini-2.5-flash-lite, read 2026-12-02).
+  - The page also lists it as stable, "not deprecated", and served "until further notice".
+- **The clean window**, with the 30-day margin (entry 47): **84 clean Fridays** from 7 Mar 2025, of which **79** are scoreable, through 9 Oct 2026. The full 8/8/5 protocol makes about 2,300 calls.
+- **Why / thinking:**
+  - The owner chose Gemini. Of the Gemini text models listed as available on 2026-12-02, only 2.5 Flash-Lite documents a training cutoff. The pages for the 4.x, 3.8, 3.6, 3.5 and 3.1 Flash-Lite models and the previews state none.
+  - Without a documented cutoff, no decision can be shown to fall after the model's training, so no result could count (entries 4, 38).
+  - This also means Inderjeet's earlier `gemini-3.1-flash-lite` run (entry 46) cannot count as clean.
+  - The early cutoff leaves more clean Fridays than Claude Opus 4.6 would (79 against 51).
+- **Limits:**
+  - Flash-Lite is Google's smallest text model, so a weak result may reflect model size as well as the method.
+  - Google says access is limited to accounts that have used the 2.5 models before. The first real call will show whether the team's key can use it.
+  - The model check rejects any reply whose reported version differs from `gemini-2.5-flash-lite`.
+- **Report:** Method, Limitations.
+
+### 52 · 2026-12-02 · FINDING · The pinned Gemini model is closed to new users, and no other Gemini model documents a cutoff
+- **What happened:** the first live dashboard run (2 and 9 Oct 2026, quick sampling) got `404 NOT_FOUND` on every call: "This model models/gemini-2.5-flash-lite is no longer available to new users". No view passed, so only the statistical arms ran.
+- **No other documented cutoff:** none of the Gemini text models available on 2026-12-02 states a knowledge cutoff, on either AI Studio or Vertex AI. That covers 4-carbon, 4-neon, 4-hydrogen, 3.8-flash, 3.6-flash, 3.5-flash-lite, 3.1-flash-lite, 3.1-pro-preview and 3-flash-preview.
+- **Options** (scoreable Fridays to 9 Oct 2026, with the 30-day margin):
+
+  | Option | Cutoff basis | Scoreable Fridays |
+  |---|---|---|
+  | Claude Opus 4.6 | Documented: August 2025 | 51 |
+  | `gemini-3-flash-preview` | Release (December 2025) as an upper bound | 33 |
+  | `gemini-3.1-pro-preview` | Release (February 2026) as an upper bound | 25 |
+  | `gemini-3.1-flash-lite` | Release (May 2026) as an upper bound | 14 |
+  | `gemini-2.5-flash-lite` | Documented: January 2025, but only for keys that used 2.5 before | 79 |
+
+  A release date is a valid upper bound: no model can be trained on events after it was released. It is looser than a documented cutoff, and the report would have to say so.
+- **Checked against the team key the same day:**
+  - `gemini-3-flash-preview` is not offered to this key (404).
+  - `gemini-2.5-flash` and `gemini-2.5-pro` are, like 2.5 Flash-Lite, "no longer available to new users".
+  - The earliest models the key can call are dated May 2026: `gemini-3.5-flash` (version `3.5-flash-05-2026`) and `gemini-3.1-flash-lite` (`3.1-flash-lite-05-2026`). With the release month as the cutoff bound, that leaves **14** scoreable Fridays (10 Jul to 9 Oct 2026).
+  - Claude Opus 4.6 (51 Fridays) remains the only option with both a documented cutoff and a usable window.
+- **Also fixed:** `flag_rules()` compared the run's method with itself, so a rolling-OLS run used the frozen GJR-DCC rule. Other methods now get their labelled 2011–2013 refit.
+- **Report:** Method, Limitations.
+
+### 53 · 2026-12-02 · DECISION · The agents use Gemini 3.1 Flash-Lite, with its release month as the cutoff bound
+- **What:** all four agents are pinned to `gemini-3.1-flash-lite`, version `3.1-flash-lite-05-2026` (`config/*.yaml`, `.env.example`). The training cutoff is set to **2026-05-31T23:59:59Z**: the end of the model's release month, used as an upper bound. This replaces entry 51.
+- **Why this model:**
+  - The owner chose Gemini 3.5 Flash. But on 2026-12-02, 3 of 3 successful calls to `gemini-3.5-flash` were answered by `gemini-3.6-flash`, a July 2026 model. Google routes it, so the model check would reject every reply.
+  - `gemini-3.1-flash-lite` answered as itself on 4 of 4 calls. It is the other May 2026 model the team key can use, with the same window.
+  - No available Gemini model documents a cutoff (entry 52). A model can't be trained on events after its release, so the release month is a safe bound.
+- **Window:** 14 scoreable Fridays, 10 Jul to 9 Oct 2026, with the 30-day margin (entry 47).
+- **What this allows:**
+  - A real-model run of the whole pipeline, for the demo and to check that the system works.
+  - It does **not** allow a test of forecasting skill or of the AI flags. 14 decisions give intervals too wide to separate the AI arm from the statistical one, so the report should present it as a demonstration.
+  - A 51-Friday test needs Claude Opus 4.6 (documented cutoff, August 2025) or a key with 2.5 access.
+- **Limits:**
+  - The cutoff is a bound, not documented. The model may have been trained on data up to its release.
+  - Flash-Lite is a small model.
+  - Google returned "high demand" 503 errors on 2026-12-02. These are recorded as rejected samples, so busy periods can leave a decision with too few answers.
+- **Report:** Method, Limitations.
+
+### 54 · 2026-12-02 · TEST · First real-model run: the whole pipeline works on Gemini, and the critic's link field is fixed
+- **What was run:** the dashboard's live run (`outputs/integrated_20261202_212638_509191`).
+  - Model: `gemini-3.1-flash-lite`, cutoff bound 2026-05-31 (entry 53).
+  - Fridays 2 and 9 Oct 2026, both clean. Quick sampling: 2 answers per specialist and synthesizer, 2 critic votes. No news; the hedge was rolling OLS 252 with its refit flag rule.
+  - The agents took 191 s.
+- **Result:**
+  - **9 Oct:** every stage valid, and two views reached the engine.
+    - WTI forecast +0.45%, P(up) 0.52. The critic **flagged** it, so its uncertainty was widened by 1.5.
+    - Henry Hub forecast −1.20%, P(up) 0.45. The critic **passed** it. Its answers agreed exactly (std 0), so the 1-point floor (entry 47) set its uncertainty, which is the case the floor was built for.
+    - No regime flag was raised, so the AI-flag arm equalled plain dynamic.
+  - **2 Oct:** the specialists and synthesizer were valid, but 1 of the 2 critiques was rejected. It wrote a sentence into `unsupported_links`, which must hold mechanism names. With too few critiques the decision failed closed: no views.
+- **Fix:** the critic is now `critic_v2`. Its instructions say which fields take IDs or names only and that all reasoning goes in `strongest_objection`. `unsupported_links` is typed to the five mechanism names in `config/mechanism_map.yaml`, so structured output can't hold free text there.
+- **Meaning:** this is the first evidence that the system runs end to end on a real model, with every control working (evidence checks, critic majority, failing closed, uncertainty floor). It is not a performance result: 2 decisions, reduced sampling, a 10-day window.
+- **Report:** Prototype, Evaluation (failure cases), Governance.
+
+### 55 · 2026-12-02 · TEST · Clean-window run on Gemini: the system works; no flags, no forecasting skill, no AI effect
+- **What was run:** the main pipeline on every clean Friday for `gemini-3.1-flash-lite` (entry 53).
+  - 14 decisions, 10 Jul to 9 Oct 2026, with the registered 8/8/5 sampling, about 400 calls.
+  - No news (entry 50). GJR-DCC with the frozen flag rule; τ provisional at 0.05/252.
+  - The agents took 30 minutes and the whole run 31. Frozen in `results/gemini_clean_window_2026-12-02/`.
+- **Result:**
+  - **11 of 14 decisions produced views.** On the other 3, Google's rate limit (429, quota exceeded) left too few valid answers, and they failed closed.
+  - **Critic:** it flagged most views. WTI: 3 pass, 8 flag. Henry Hub: 2 pass, 6 flag, 1 drop.
+  - **No AI regime flag was raised.** The synthesizer's decoupling probability ranged 0.11–0.20 and its volatility-spike probability 0.18–0.24, against a threshold of 0.5. Statistically, `high_vol` fired 5 times (k = 0) and the correlation drop never did. So both flag arms equal plain dynamic.
+  - **Hedge experiment:** dynamic HE 0.407 against static 0.369. Dynamic − static is +0.038, with an interval crossing zero.
+  - **Full engine** (68 days): the AI views' book and the EIA views' book differ trivially. Annualised return 50.4% against 48.4%, max drawdown −7.7% against −7.9%, HE 0.312 against 0.327.
+  - **Forecasts:** Brier 0.244–0.260, where a coin flip scores 0.25, and hit rates 0.50–0.67, on 6–9 matured forecasts per agent. Oil rose in 67–86% of the outcomes.
+- **Why / thinking:**
+  - This is the result to report. The governed system runs on a real model, and every control was exercised on real failures: rate limits, rejected answers, critic flags and drops, the uncertainty floor.
+  - It gives no evidence that the AI forecasts or flags add value. With 14 decisions, it could not show such value if it existed.
+  - Rate limits are an operational risk the report should name: throttle the calls, or use a paid tier.
+- **Next if time allows:**
+  - Rerun the 3 rate-limited Fridays more slowly. The replay resumes, so the finished dates stay.
+  - Run a 51-Friday test on a model with a documented early cutoff.
+- **Report:** Evaluation and Results, Limitations, Implementation (rate limits).
+
+### 56 · 2026-12-02 · TEST · The 3 rate-limited Fridays rerun: 14 of 14 decisions, same conclusion
+- **What:** the 3 Fridays that hit Google's rate limit in entry 55 (31 Jul, 7 Aug, 11 Sep) were rerun.
+  - The run reused the other 11 decisions unchanged, and spaced calls at least 6 seconds apart (new `reuse_agents`, `rerun` and `pace_seconds` options; a test checks that a reused run reproduces the evaluation).
+  - The 3 reruns took 10.5 minutes and all passed. `results/gemini_clean_window_2026-12-02/` now holds the complete run.
+- **Result over all 14 decisions:**
+  - Every decision produced views.
+  - **Critic:** WTI 3 pass and 11 flag; Henry Hub 3 pass, 8 flag and 1 drop.
+  - **Still no AI regime flag:** the decoupling probability ranged 0.11–0.20.
+  - **Hedge experiment:** unchanged, because no flag fired. Dynamic HE 0.407 against static 0.369, not significant.
+  - **Full engine:** AI views against EIA views, annualised return 50.7% against 48.4%, max drawdown −7.6% against −7.9%, HE 0.311 against 0.327.
+  - **Forecasts:** Brier 0.250–0.257 and hit rates 0.40–0.56, on 9–10 matured forecasts per agent. Coin-flip level.
+- **Why it matters:** the rate-limit failures were operational, not the model's, and pacing removes them. The conclusion of entry 55 stands: the system works, and there is no evidence of AI value in 14 decisions.
+- **Report:** Evaluation and Results, Implementation.

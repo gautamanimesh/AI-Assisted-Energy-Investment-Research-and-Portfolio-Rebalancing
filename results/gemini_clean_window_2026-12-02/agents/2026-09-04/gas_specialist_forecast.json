@@ -1,0 +1,84 @@
+{
+  "agent_id": "gas_specialist",
+  "commodity": "henry_hub",
+  "decision_at": "2026-09-04T20:00:00+00:00",
+  "model_id": "gemini-3.1-flash-lite",
+  "model_training_cutoff": "2026-05-31T23:59:59Z",
+  "prompt_version": "gas_specialist_v2",
+  "prompt_sha256": "e8ce6555566f21d0b0d4452f8ceed88953deb212dded0e7a8abb01dd507f2a4f",
+  "packet_sha256": "1ee625c31056a4db3c632a240aba5c3f3fd04f7a4f21c2cebe16c9609392659d",
+  "n_requested": 8,
+  "n_valid": 8,
+  "n_abstain": 0,
+  "rejected": [],
+  "status": "ok",
+  "henry_hub_21d_mean_pct": -0.25625,
+  "henry_hub_21d_std_pct": 0.9424275265807673,
+  "prob_up": 0.475,
+  "share_up": 0.375,
+  "event_probabilities": {
+    "supply_shock": 0.08750000000000001,
+    "demand_shock": 0.12875,
+    "vol_spike": 0.1875
+  },
+  "evidence": {
+    "EIA:RNGWHHD:2026-09-03": "2026-09-03T21:00:00+00:00",
+    "EIA:WNGSR:2026-08-21": "2026-08-27T14:30:00+00:00",
+    "EIA:WNGSR:2026-08-28": "2026-09-03T14:30:00+00:00",
+    "returns:UNG:vol21:2026-09-04": "2026-09-04T20:00:00+00:00"
+  },
+  "drivers": [
+    {
+      "evidence_id": "EIA:WNGSR:2026-08-28",
+      "available_at": "2026-09-03T14:30:00+00:00",
+      "bullish": 3,
+      "bearish": 6,
+      "neutral": 0,
+      "claims": [
+        "Net storage additions have slowed significantly, indicating tighter market balances.",
+        "Storage is at 3214 Bcf, which is 5.48% above the 5-year same-week mean.",
+        "Latest weekly storage build of 30 Bcf suggests adequate supply levels."
+      ]
+    },
+    {
+      "evidence_id": "EIA:RNGWHHD:2026-09-03",
+      "available_at": "2026-09-03T21:00:00+00:00",
+      "bullish": 2,
+      "bearish": 1,
+      "neutral": 5,
+      "claims": [
+        "Henry Hub price has shown momentum with a 13.46% change over the last 21 observations.",
+        "Henry Hub spot price at $2.95 USD/MMBtu with recent volatility.",
+        "Henry Hub spot price of $2.95 follows recent volatility, creating room for mean reversion."
+      ]
+    },
+    {
+      "evidence_id": "returns:UNG:vol21:2026-09-04",
+      "available_at": "2026-09-04T20:00:00+00:00",
+      "bullish": 0,
+      "bearish": 0,
+      "neutral": 3,
+      "claims": [
+        "High annualised volatility of 25.34% reflects uncertainty and potential for sharp price swings.",
+        "Realized volatility is 25.34%, suggesting significant price swings remain possible.",
+        "Realized volatility is elevated, increasing the likelihood of significant price swings."
+      ]
+    },
+    {
+      "evidence_id": "EIA:WNGSR:2026-08-21",
+      "available_at": "2026-08-27T14:30:00+00:00",
+      "bullish": 2,
+      "bearish": 0,
+      "neutral": 0,
+      "claims": [
+        "Previous week's low injection of 15 Bcf highlights potential for supply tightness.",
+        "Notably low weekly net injection of 15 Bcf indicates potential market tightening."
+      ]
+    }
+  ],
+  "provider": "gemini",
+  "temperature": null,
+  "effort": null,
+  "smoke": false,
+  "clean_test": true
+}

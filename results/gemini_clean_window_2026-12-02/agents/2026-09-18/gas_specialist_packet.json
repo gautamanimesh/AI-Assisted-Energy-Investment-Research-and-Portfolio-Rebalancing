@@ -1,0 +1,150 @@
+{
+  "prompt_version": "gas_specialist_v2",
+  "decision_at": "2026-09-18T20:00:00+00:00",
+  "decision_date_new_york": "2026-09-18",
+  "horizon_trading_days": 21,
+  "items": [
+    {
+      "id": "EIA:WNGSR:2026-07-24",
+      "source": "EIA Weekly Natural Gas Storage Report",
+      "week_ending": "2026-07-24",
+      "available_at": "2026-07-30T14:30:00+00:00",
+      "values": {
+        "gas_storage_lower48": {
+          "series_id": "NW2_EPG0_SWO_R48_BCF",
+          "unit": "Bcf",
+          "value": 3084.0,
+          "net_change_1w": 28.0
+        }
+      }
+    },
+    {
+      "id": "EIA:WNGSR:2026-07-31",
+      "source": "EIA Weekly Natural Gas Storage Report",
+      "week_ending": "2026-07-31",
+      "available_at": "2026-08-06T14:30:00+00:00",
+      "values": {
+        "gas_storage_lower48": {
+          "series_id": "NW2_EPG0_SWO_R48_BCF",
+          "unit": "Bcf",
+          "value": 3117.0,
+          "net_change_1w": 33.0
+        }
+      }
+    },
+    {
+      "id": "EIA:WNGSR:2026-08-07",
+      "source": "EIA Weekly Natural Gas Storage Report",
+      "week_ending": "2026-08-07",
+      "available_at": "2026-08-13T14:30:00+00:00",
+      "values": {
+        "gas_storage_lower48": {
+          "series_id": "NW2_EPG0_SWO_R48_BCF",
+          "unit": "Bcf",
+          "value": 3153.0,
+          "net_change_1w": 36.0
+        }
+      }
+    },
+    {
+      "id": "EIA:WNGSR:2026-08-14",
+      "source": "EIA Weekly Natural Gas Storage Report",
+      "week_ending": "2026-08-14",
+      "available_at": "2026-08-20T14:30:00+00:00",
+      "values": {
+        "gas_storage_lower48": {
+          "series_id": "NW2_EPG0_SWO_R48_BCF",
+          "unit": "Bcf",
+          "value": 3169.0,
+          "net_change_1w": 16.0
+        }
+      }
+    },
+    {
+      "id": "EIA:WNGSR:2026-08-21",
+      "source": "EIA Weekly Natural Gas Storage Report",
+      "week_ending": "2026-08-21",
+      "available_at": "2026-08-27T14:30:00+00:00",
+      "values": {
+        "gas_storage_lower48": {
+          "series_id": "NW2_EPG0_SWO_R48_BCF",
+          "unit": "Bcf",
+          "value": 3184.0,
+          "net_change_1w": 15.0
+        }
+      }
+    },
+    {
+      "id": "EIA:WNGSR:2026-08-28",
+      "source": "EIA Weekly Natural Gas Storage Report",
+      "week_ending": "2026-08-28",
+      "available_at": "2026-09-03T14:30:00+00:00",
+      "values": {
+        "gas_storage_lower48": {
+          "series_id": "NW2_EPG0_SWO_R48_BCF",
+          "unit": "Bcf",
+          "value": 3214.0,
+          "net_change_1w": 30.0
+        }
+      }
+    },
+    {
+      "id": "EIA:WNGSR:2026-09-04",
+      "source": "EIA Weekly Natural Gas Storage Report",
+      "week_ending": "2026-09-04",
+      "available_at": "2026-09-11T16:00:00+00:00",
+      "values": {
+        "gas_storage_lower48": {
+          "series_id": "NW2_EPG0_SWO_R48_BCF",
+          "unit": "Bcf",
+          "value": 3254.0,
+          "net_change_1w": 40.0
+        }
+      }
+    },
+    {
+      "id": "EIA:WNGSR:2026-09-11",
+      "source": "EIA Weekly Natural Gas Storage Report",
+      "week_ending": "2026-09-11",
+      "available_at": "2026-09-17T14:30:00+00:00",
+      "values": {
+        "gas_storage_lower48": {
+          "series_id": "NW2_EPG0_SWO_R48_BCF",
+          "unit": "Bcf",
+          "value": 3298.0,
+          "net_change_1w": 44.0
+        }
+      },
+      "pct_vs_5yr_same_week_mean": 4.038,
+      "net_change_vs_5yr_same_week_mean_bcf": -29.0
+    },
+    {
+      "id": "EIA:RNGWHHD:2026-09-17",
+      "source": "EIA daily prices",
+      "series": "henry_hub_spot",
+      "unit": "USD/MMBtu",
+      "date": "2026-09-17",
+      "available_at": "2026-09-17T21:00:00+00:00",
+      "value": 2.9,
+      "change_unit": "percent",
+      "change_5_obs": 5.07,
+      "change_21_obs": 2.84
+    },
+    {
+      "id": "returns:UNG:vol21:2026-09-18",
+      "source": "adjusted ETF returns",
+      "series": "UNG realised volatility over the last 21 sessions",
+      "unit": "percent",
+      "available_at": "2026-09-18T20:00:00+00:00",
+      "annualised_pct": 23.61,
+      "typical_21_session_move_pct": 6.82
+    }
+  ],
+  "not_in_packet": [
+    "NG_C1_C2_LOG: no value published in the last 7 days",
+    "weather forecasts and heating or cooling degree days (not collected)",
+    "LNG export and feedgas flows (not collected)",
+    "gas production data (not collected)",
+    "news headlines (not used in this run)"
+  ]
+}

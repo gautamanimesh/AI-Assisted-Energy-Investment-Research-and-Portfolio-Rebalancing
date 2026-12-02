@@ -22,6 +22,7 @@ from datetime import datetime, timezone
 from hashlib import sha256
 from pathlib import Path
 import json
+import shutil
 import time
 
 import numpy as np
@@ -57,9 +58,16 @@ def write_json(path, value):
     Path(path).write_text(json.dumps(value, indent=2, default=str, allow_nan=False), encoding="utf-8")
 
 
-def data_inputs():
-    """Frozen returns and EIA files, plus the archived news snapshots (under the key ``news``)."""
-    return read_returns(RETURNS), load_eia_frames(EIA)
+def data_inputs(news=False):
+    """Frozen returns and EIA files; with ``news``, also the archived news snapshots (key ``news``).
+
+    News is off by default (PROJECT_LOG entry 50): there is no news history before 7 Nov 2026, so
+    evaluation runs use EIA data and market statistics only, the same for every decision.
+    """
+    eia = load_eia_frames(EIA)
+    if not news:
+        eia.pop("news", None)
+    return read_returns(RETURNS), eia
 
 
 def read_news(live=False):
@@ -95,6 +103,45 @@ def agent_settings(mode, provider=None, model=None, cutoff=None, samples=8, crit
             agent.update(provider=provider, model_id=model, model_training_cutoff=cutoff)
         settings[name] = agent
     return settings
+
+
+class Paced:
+    """Spaces calls to one shared clock, so a per-minute rate limit isn't hit. It doesn't retry."""
+
+    _last = [0.0]
+
+    def __init__(self, client, gap):
+        self.client, self.gap = client, gap
+
+    def __getattr__(self, name):  # provider, model_id, ...
+        return getattr(self.client, name)
+
+    def answer(self, prompt):
+        wait = Paced._last[0] + self.gap - time.monotonic()
+        if wait > 0:
+            time.sleep(wait)
+        Paced._last[0] = time.monotonic()
+        return self.client.answer(prompt)
+
+
+def load_run(folder):
+    """A finished decision's records (as write_run saved them), in the shape run_pipeline returns."""
+    folder = Path(folder)
+    read = lambda name: json.loads((folder / name).read_text(encoding="utf-8"))
+    lines = lambda name: [json.loads(line) for line in (folder / name).read_text(encoding="utf-8").splitlines() if line.strip()]
+    run = {"smoke": read("run_manifest.json")["smoke"], "clean_test": read("run_manifest.json")["clean_test"]}
+    for name in ("crude_specialist", "gas_specialist"):
+        run[name] = {"packet": read(f"{name}_packet.json"), "samples": lines(f"{name}_samples.jsonl"),
+                     "forecast": read(f"{name}_forecast.json")}
+    for name in ("synthesizer", "critic"):
+        run[name] = {"input": read(f"{name}_input.json"), "samples": lines(f"{name}_samples.jsonl"),
+                     "result": read(f"{name}_result.json")}
+    run["view_set"] = None
+    if (folder / "views.json").exists():
+        from stat_core.interfaces import View, ViewSet
+        saved = read("views.json")
+        run["view_set"] = ViewSet(**{**saved, "views": [View(**view) for view in saved["views"]]})
+    return run
 
 
 def agent_clients(mode, settings):
@@ -181,7 +228,7 @@ def summarize_run(run, mode, model, cutoff):
 
 def flag_rules(returns, config, spec, method):
     """The pre-registered rule when the method matches; otherwise a training-window refit, labelled as such."""
-    if method == spec["dynamic_method"]:
+    if method == load_spec()["dynamic_method"]:  # the pre-registered method (gjr_dcc), not the run's override
         frozen = json.loads(FROZEN_RULES.read_text(encoding="utf-8"))
         return frozen["rules"], {"source": str(FROZEN_RULES.relative_to(ROOT)), "spec_sha256": frozen["spec_sha256"]}
     fitted = calibrate(returns, config, {**spec, "dynamic_method": method})
@@ -226,9 +273,14 @@ def _engine_arms(returns, eia, config, rules, spec, decisions, start, end, ai_vi
 
 def run_pipeline(*, mode="fixture", model=None, provider="gemini", cutoff=None, start="2026-09-04", end="2026-10-09",
                  method="gjr_dcc", samples=8, critic_samples=5, live_news=False, full_engine=True, output=None,
-                 tau=PROVISIONAL_TAU, log=print, event=None):
-    """Replay the Fridays from ``start`` to ``end`` and evaluate them. Never places a trade."""
-    returns, eia = data_inputs()
+                 tau=PROVISIONAL_TAU, news=False, reuse_agents=None, rerun=(), pace_seconds=0.0, log=print, event=None):
+    """Replay the Fridays from ``start`` to ``end`` and evaluate them. Never places a trade.
+
+    ``reuse_agents``: the ``agents`` folder of an earlier run with the same settings. Its finished
+    decisions are copied, except the dates in ``rerun`` (YYYY-MM-DD), which are run again; the
+    evaluation then covers every decision. ``pace_seconds``: the least time between model calls.
+    """
+    returns, eia = data_inputs(news)
     if live_news:
         raise ValueError("A historical run uses archived news only")
     # ``method`` is the dynamic hedge of the sleeve-level hedge experiment (pre-registered: gjr_dcc).
@@ -237,13 +289,15 @@ def run_pipeline(*, mode="fixture", model=None, provider="gemini", cutoff=None, 
     spec = {**load_spec(), "dynamic_method": method}
     settings = agent_settings(mode, provider, model, cutoff, samples, critic_samples)
     clients = agent_clients(mode, settings)
+    if pace_seconds:
+        clients = {name: Paced(client, pace_seconds) for name, client in clients.items()}
     decisions = [t for t in decision_dates(returns, start, end) if returns.index.get_loc(t) + 1 < len(returns.index)]
     if len(decisions) < 2:
         raise ValueError("Choose at least two Friday decisions that have a following session")
     out = Path(output or ROOT / "outputs" / datetime.now(timezone.utc).strftime("integrated_%Y%m%d_%H%M%S_%f"))
     out.mkdir(parents=True, exist_ok=False)
     manifest = {"mode": mode, "provider": provider if mode == "model" else None, "model_id": model, "cutoff": cutoff,
-                "start": start, "end": end, "method": method, "engine_hedge_method": config.hedge_method, "samples": samples, "critic_samples": critic_samples,
+                "start": start, "end": end, "news": news, "method": method, "engine_hedge_method": config.hedge_method, "samples": samples, "critic_samples": critic_samples,
                 "research_protocol": samples == 8 and critic_samples == 5, "tau": tau,
                 "tau_decision": "provisional 0.05/252 (daily units); the team has not chosen tau (entry 35)",
                 "config_sha256": config_hash(config), "experiment_spec_sha256": spec_hash(spec),
@@ -253,7 +307,8 @@ def run_pipeline(*, mode="fixture", model=None, provider="gemini", cutoff=None, 
                 "execution": "Friday close decision, next-close fill, returns from the following session",
                 "run_started_at": datetime.now(timezone.utc).isoformat()}
     write_json(out / "manifest.json", manifest)
-    write_json(out / "news_manifest.json", {"source": "archived GDELT snapshots", "records": len(eia.get("news", []))})
+    write_json(out / "news_manifest.json", {"used": news, "source": "archived GDELT snapshots" if news else "none",
+                                            "records": len(eia.get("news", []))})
 
     rules, rule_source = flag_rules(returns, config, spec, method)
     write_json(out / "flag_calibration.json", {"k": rules, "ai_k": ai_rules(spec, rules), **rule_source})
@@ -268,7 +323,16 @@ def run_pipeline(*, mode="fixture", model=None, provider="gemini", cutoff=None, 
         write_json(out / f"agents_{day}.json", record)
         log(f"{day} | {record['status']} | flags {record['flags']} | clean {record['clean_test']}")
 
-    log(f"Running the agents on {len(decisions)} Fridays ({mode})...")
+    if reuse_agents:
+        for folder in sorted(Path(reuse_agents).iterdir()):
+            if folder.is_dir() and not folder.name.endswith(".partial") and folder.name not in set(rerun):
+                shutil.copytree(folder, out / "agents" / folder.name)
+                progress(folder.name, load_run(folder))
+        log(f"Reused {len(runs)} decisions from {reuse_agents}; running {', '.join(rerun) or 'none'} again")
+        manifest["reused_from"], manifest["rerun"] = str(reuse_agents), list(rerun)
+        (out / "manifest.json").unlink()
+        write_json(out / "manifest.json", manifest)
+    log(f"Running the agents on {len(decisions) - len(runs)} Fridays ({mode})...")
     tick = time.monotonic()
     replay(returns, eia, decisions, clients, settings, config, out / "agents", smoke=(mode == "fixture"), progress=progress)
     log(f"Agents finished in {time.monotonic() - tick:.0f} s")
@@ -320,9 +384,9 @@ def run_pipeline(*, mode="fixture", model=None, provider="gemini", cutoff=None, 
 
 def latest_proposal(*, mode="fixture", provider="gemini", model=None, cutoff=None, samples=8, critic_samples=5,
                     live_news=False, refresh_market=False, reviewer="", pm_decision="pending", method="gjr_dcc", k=None,
-                    tau=PROVISIONAL_TAU, output=None):
+                    tau=PROVISIONAL_TAU, news=False, output=None):
     """A proposal at the latest close: agents -> views (or EIA views when no clean AI view exists) -> engine -> PM gate."""
-    returns, eia = data_inputs()
+    returns, eia = data_inputs(news)
     stamp = returns.index[-1]
     if live_news:
         raise ValueError("Collect a dated news snapshot first; proposals read archived news only")

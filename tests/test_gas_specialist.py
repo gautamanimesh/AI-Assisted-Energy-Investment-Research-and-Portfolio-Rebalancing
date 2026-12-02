@@ -124,4 +124,4 @@ def test_prompts_are_pinned_and_real_runs_need_a_pinned_model(returns, eia):
     fields = list(GasAnswer.model_fields)
     assert fields.index("bull_case") < fields.index("expected_pct") and fields.index("bear_case") < fields.index("expected_pct")
     with pytest.raises(ValueError):
-        run_agent(returns, eia, weekly_decisions(returns.index)[-1], FakeCrude(), load_settings())
+        run_agent(returns, eia, weekly_decisions(returns.index)[-1], FakeCrude(), {**load_settings(), **{"provider": None, "model_id": None, "model_training_cutoff": None}})

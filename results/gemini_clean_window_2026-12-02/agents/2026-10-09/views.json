@@ -1,0 +1,43 @@
+{
+  "available_at": "2026-10-09T20:00:00+00:00",
+  "views": [
+    {
+      "view_id": "synthesis_wti:2026-10-09T20:00:00+00:00",
+      "agent_id": "synthesis_wti",
+      "assets": {
+        "COP": 0.25,
+        "EOG": 0.25,
+        "OXY": 0.25,
+        "DVN": 0.25,
+        "VLO": -0.5,
+        "MPC": -0.5
+      },
+      "expected_return": 0.0002110811096412748,
+      "sample_std": 0.0013573135566823063,
+      "horizon_days": 21,
+      "available_at": "2026-10-09T20:00:00+00:00",
+      "evidence_ids": [
+        "EIA:RBRTE:2026-10-08",
+        "EIA:WPSR:2026-09-25",
+        "EIA:WPSR:2026-10-02",
+        "returns:USO~COP+EOG+OXY+DVN+VLO+MPC:beta252:through:2026-10-09T20:00:00+00:00"
+      ],
+      "evidence_available_at": [
+        "2026-10-08T21:00:00+00:00",
+        "2026-09-30T14:30:00+00:00",
+        "2026-10-07T14:30:00+00:00",
+        "2026-10-09T20:00:00+00:00"
+      ],
+      "gate_passed": true,
+      "origin": "llm",
+      "model_id": "critic=gemini-3.1-flash-lite;crude_specialist=gemini-3.1-flash-lite;gas_specialist=gemini-3.1-flash-lite;synthesizer=gemini-3.1-flash-lite",
+      "model_training_cutoff": "2026-05-31T23:59:59+00:00"
+    }
+  ],
+  "regime_flags": [],
+  "disagreement": 0.24375,
+  "gate_passed": true,
+  "origin": "llm",
+  "model_id": "critic=gemini-3.1-flash-lite;crude_specialist=gemini-3.1-flash-lite;gas_specialist=gemini-3.1-flash-lite;synthesizer=gemini-3.1-flash-lite",
+  "model_training_cutoff": "2026-05-31T23:59:59+00:00"
+}

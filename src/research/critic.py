@@ -31,7 +31,10 @@ from .agent_common import json_hash, require_pinned, sample, screen, text_hash, 
 
 ROOT = Path(__file__).resolve().parents[2]
 SETTINGS = ROOT / "config" / "critic.yaml"
-PROMPT_VERSION = "critic_v1"
+PROMPT_VERSION = "critic_v2"
+# The mechanism names the critic may cite, from the map (read once, so the answer schema can enforce them).
+MechanismName = Literal[tuple(yaml.safe_load((Path(__file__).resolve().parents[2] / "config/mechanism_map.yaml")
+                                             .read_text(encoding="utf-8"))["mechanisms"])]
 MARKER = "\nINPUT (JSON):\n"
 REQUIRED = ("agent_id", "provider", "samples", "min_valid_samples", "abstain_share", "majority", "flag_std_multiplier")
 
@@ -43,10 +46,10 @@ Rules:
 - Do not forecast and do not suggest new numbers. Judge only whether the evidence supports each view.
 
 For each view, in this order:
-1. strongest_objection: the strongest case that the view is wrong, or not supported by its evidence.
-2. unsupported_evidence_ids: evidence IDs whose claims the evidence item does not support.
-3. mismatched_numbers: evidence IDs where a number in a claim does not match the evidence item.
-4. unsupported_links: mechanisms of links that the evidence does not support.
+1. strongest_objection: the strongest case that the view is wrong, or not supported by its evidence. All of your reasoning goes here.
+2. unsupported_evidence_ids: the exact IDs of evidence items (as written in the view) whose claims the item does not support. IDs only, no explanations; an empty list if none.
+3. mismatched_numbers: the exact IDs of evidence items where a number in a claim does not match the item. IDs only; an empty list if none.
+4. unsupported_links: the mechanism names (as written in the view's links, for example heating_demand) of links the evidence does not support. Names only, no sentences; an empty list if the view has no links or all are supported.
 5. verdict: pass (the evidence supports the view), flag (supported, but weaker or less certain than it looks), or drop (not supported, or contradicted by its own evidence).
 """
 
@@ -57,7 +60,7 @@ class ViewCritique(BaseModel):
     strongest_objection: str
     unsupported_evidence_ids: list[str]
     mismatched_numbers: list[str]
-    unsupported_links: list[str]
+    unsupported_links: list[MechanismName]  # names only: structured output can't put a sentence here
     verdict: Literal["pass", "flag", "drop"]
 
 

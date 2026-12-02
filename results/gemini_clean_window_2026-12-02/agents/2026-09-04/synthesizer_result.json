@@ -1,0 +1,79 @@
+{
+  "agent_id": "synthesizer",
+  "decision_at": "2026-09-04T20:00:00+00:00",
+  "model_id": "gemini-3.1-flash-lite",
+  "model_training_cutoff": "2026-05-31T23:59:59Z",
+  "prompt_version": "synthesizer_v2",
+  "prompt_sha256": "1743e0e31f19afcce5d1c35e3755371fbfa1cbdfd9566346f8607845dab102a0",
+  "input_sha256": "f392753eb330021b367f89fe22f9a817f4d6fd50db025d28d8c92883f7d2a789",
+  "in_scope": [
+    "wti",
+    "henry_hub"
+  ],
+  "n_requested": 8,
+  "n_valid": 8,
+  "n_abstain": 0,
+  "rejected": [],
+  "status": "ok",
+  "commodities": {
+    "wti": {
+      "mean_pct": 0.145625,
+      "synthesizer_std_pct": 0.01801537042163084,
+      "specialist_mean_pct": 0.17500000000000004,
+      "specialist_std_pct": 1.0964227547542311,
+      "combined_std_pct": 1.0965707504371458,
+      "prob_up": 0.45625000000000004,
+      "share_up": 1.0,
+      "evidence": {
+        "EIA:CRACK321_NYH:2026-09-03": "2026-09-03T21:00:00+00:00",
+        "EIA:RNGWHHD:2026-09-03": "2026-09-03T21:00:00+00:00",
+        "EIA:RWTC:2026-09-03": "2026-09-03T21:00:00+00:00",
+        "EIA:WNGSR:2026-08-28": "2026-09-03T14:30:00+00:00",
+        "EIA:WPSR:2026-08-28": "2026-09-02T14:30:00+00:00",
+        "returns:USO:vol21:2026-09-04": "2026-09-04T20:00:00+00:00"
+      }
+    },
+    "henry_hub": {
+      "mean_pct": -0.2173125,
+      "synthesizer_std_pct": 0.05972119000584537,
+      "specialist_mean_pct": -0.25625,
+      "specialist_std_pct": 0.9424275265807673,
+      "combined_std_pct": 0.944317882597199,
+      "prob_up": 0.45499999999999996,
+      "share_up": 0.0,
+      "evidence": {
+        "EIA:RNGWHHD:2026-09-03": "2026-09-03T21:00:00+00:00",
+        "EIA:WNGSR:2026-08-21": "2026-08-27T14:30:00+00:00",
+        "EIA:WNGSR:2026-08-28": "2026-09-03T14:30:00+00:00",
+        "returns:UNG:vol21:2026-09-04": "2026-09-04T20:00:00+00:00"
+      }
+    }
+  },
+  "conflict": 0.3375,
+  "regime_probabilities": {
+    "supply_shock": 0.10975,
+    "demand_shock": 0.1255,
+    "vol_spike": 0.236,
+    "regional_gas_decoupling": 0.15625,
+    "oil_equity_decoupling": 0.11875
+  },
+  "links": [
+    {
+      "mechanism": "heating_demand",
+      "from_move": "down",
+      "to_commodity": "wti",
+      "effect": "bearish",
+      "share": 0.875,
+      "evidence_ids": [
+        "EIA:RNGWHHD:2026-09-03",
+        "EIA:WNGSR:2026-08-28"
+      ],
+      "explanations": [
+        "With Henry Hub forecast to decline, the secondary mechanism of energy demand coupling exerts slight downward pressure on WTI via reduced expectations for associated distillate demand.",
+        "With Henry Hub forecast to decline due to adequate storage and slowing net injections, the secondary reduction in heating-related demand for crude products exerts downward pressure on WTI."
+      ]
+    }
+  ],
+  "provider": "gemini",
+  "smoke": false
+}

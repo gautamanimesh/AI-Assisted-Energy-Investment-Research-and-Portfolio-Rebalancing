@@ -1,0 +1,416 @@
+{
+  "prompt_version": "crude_specialist_v2",
+  "decision_at": "2026-10-02T20:00:00+00:00",
+  "decision_date_new_york": "2026-10-02",
+  "horizon_trading_days": 21,
+  "items": [
+    {
+      "id": "EIA:WPSR:2026-08-07",
+      "source": "EIA Weekly Petroleum Status Report",
+      "week_ending": "2026-08-07",
+      "available_at": "2026-08-12T14:30:00+00:00",
+      "values": {
+        "crude_stocks_ex_spr": {
+          "series_id": "WCESTUS1",
+          "unit": "thousand bbl",
+          "value": 424410.0,
+          "change_1w": 17423.0
+        },
+        "crude_stocks_cushing": {
+          "series_id": "W_EPC0_SAX_YCUOK_MBBL",
+          "unit": "thousand bbl",
+          "value": 22566.0,
+          "change_1w": 1611.0
+        },
+        "gasoline_stocks": {
+          "series_id": "WGTSTUS1",
+          "unit": "thousand bbl",
+          "value": 208690.0,
+          "change_1w": -968.0
+        },
+        "distillate_stocks": {
+          "series_id": "WDISTUS1",
+          "unit": "thousand bbl",
+          "value": 107149.0,
+          "change_1w": -10.0
+        },
+        "crude_production": {
+          "series_id": "WCRFPUS2",
+          "unit": "thousand bbl/day",
+          "value": 13805.0,
+          "change_1w": 1.0
+        },
+        "refinery_utilization": {
+          "series_id": "WPULEUS3",
+          "unit": "percent",
+          "value": 96.2,
+          "change_1w": -0.3
+        }
+      }
+    },
+    {
+      "id": "EIA:WPSR:2026-08-14",
+      "source": "EIA Weekly Petroleum Status Report",
+      "week_ending": "2026-08-14",
+      "available_at": "2026-08-19T14:30:00+00:00",
+      "values": {
+        "crude_stocks_ex_spr": {
+          "series_id": "WCESTUS1",
+          "unit": "thousand bbl",
+          "value": 428815.0,
+          "change_1w": 4405.0
+        },
+        "crude_stocks_cushing": {
+          "series_id": "W_EPC0_SAX_YCUOK_MBBL",
+          "unit": "thousand bbl",
+          "value": 21252.0,
+          "change_1w": -1314.0
+        },
+        "gasoline_stocks": {
+          "series_id": "WGTSTUS1",
+          "unit": "thousand bbl",
+          "value": 209378.0,
+          "change_1w": 688.0
+        },
+        "distillate_stocks": {
+          "series_id": "WDISTUS1",
+          "unit": "thousand bbl",
+          "value": 105619.0,
+          "change_1w": -1530.0
+        },
+        "crude_production": {
+          "series_id": "WCRFPUS2",
+          "unit": "thousand bbl/day",
+          "value": 13830.0,
+          "change_1w": 25.0
+        },
+        "refinery_utilization": {
+          "series_id": "WPULEUS3",
+          "unit": "percent",
+          "value": 97.2,
+          "change_1w": 1.0
+        }
+      }
+    },
+    {
+      "id": "EIA:WPSR:2026-08-21",
+      "source": "EIA Weekly Petroleum Status Report",
+      "week_ending": "2026-08-21",
+      "available_at": "2026-08-26T14:30:00+00:00",
+      "values": {
+        "crude_stocks_ex_spr": {
+          "series_id": "WCESTUS1",
+          "unit": "thousand bbl",
+          "value": 428910.0,
+          "change_1w": 95.0
+        },
+        "crude_stocks_cushing": {
+          "series_id": "W_EPC0_SAX_YCUOK_MBBL",
+          "unit": "thousand bbl",
+          "value": 22428.0,
+          "change_1w": 1176.0
+        },
+        "gasoline_stocks": {
+          "series_id": "WGTSTUS1",
+          "unit": "thousand bbl",
+          "value": 206842.0,
+          "change_1w": -2536.0
+        },
+        "distillate_stocks": {
+          "series_id": "WDISTUS1",
+          "unit": "thousand bbl",
+          "value": 103391.0,
+          "change_1w": -2228.0
+        },
+        "crude_production": {
+          "series_id": "WCRFPUS2",
+          "unit": "thousand bbl/day",
+          "value": 13843.0,
+          "change_1w": 13.0
+        },
+        "refinery_utilization": {
+          "series_id": "WPULEUS3",
+          "unit": "percent",
+          "value": 97.4,
+          "change_1w": 0.2
+        }
+      }
+    },
+    {
+      "id": "EIA:WPSR:2026-08-28",
+      "source": "EIA Weekly Petroleum Status Report",
+      "week_ending": "2026-08-28",
+      "available_at": "2026-09-02T14:30:00+00:00",
+      "values": {
+        "crude_stocks_ex_spr": {
+          "series_id": "WCESTUS1",
+          "unit": "thousand bbl",
+          "value": 424460.0,
+          "change_1w": -4450.0
+        },
+        "crude_stocks_cushing": {
+          "series_id": "W_EPC0_SAX_YCUOK_MBBL",
+          "unit": "thousand bbl",
+          "value": 22508.0,
+          "change_1w": 80.0
+        },
+        "gasoline_stocks": {
+          "series_id": "WGTSTUS1",
+          "unit": "thousand bbl",
+          "value": 205669.0,
+          "change_1w": -1173.0
+        },
+        "distillate_stocks": {
+          "series_id": "WDISTUS1",
+          "unit": "thousand bbl",
+          "value": 104187.0,
+          "change_1w": 796.0
+        },
+        "crude_production": {
+          "series_id": "WCRFPUS2",
+          "unit": "thousand bbl/day",
+          "value": 13862.0,
+          "change_1w": 19.0
+        },
+        "refinery_utilization": {
+          "series_id": "WPULEUS3",
+          "unit": "percent",
+          "value": 98.0,
+          "change_1w": 0.6
+        }
+      }
+    },
+    {
+      "id": "EIA:WPSR:2026-09-04",
+      "source": "EIA Weekly Petroleum Status Report",
+      "week_ending": "2026-09-04",
+      "available_at": "2026-09-11T16:00:00+00:00",
+      "values": {
+        "crude_stocks_ex_spr": {
+          "series_id": "WCESTUS1",
+          "unit": "thousand bbl",
+          "value": 424069.0,
+          "change_1w": -391.0
+        },
+        "crude_stocks_cushing": {
+          "series_id": "W_EPC0_SAX_YCUOK_MBBL",
+          "unit": "thousand bbl",
+          "value": 21824.0,
+          "change_1w": -684.0
+        },
+        "gasoline_stocks": {
+          "series_id": "WGTSTUS1",
+          "unit": "thousand bbl",
+          "value": 206938.0,
+          "change_1w": 1269.0
+        },
+        "distillate_stocks": {
+          "series_id": "WDISTUS1",
+          "unit": "thousand bbl",
+          "value": 106274.0,
+          "change_1w": 2087.0
+        },
+        "crude_production": {
+          "series_id": "WCRFPUS2",
+          "unit": "thousand bbl/day",
+          "value": 13947.0,
+          "change_1w": 85.0
+        },
+        "refinery_utilization": {
+          "series_id": "WPULEUS3",
+          "unit": "percent",
+          "value": 97.8,
+          "change_1w": -0.2
+        }
+      }
+    },
+    {
+      "id": "EIA:WPSR:2026-09-11",
+      "source": "EIA Weekly Petroleum Status Report",
+      "week_ending": "2026-09-11",
+      "available_at": "2026-09-16T14:30:00+00:00",
+      "values": {
+        "crude_stocks_ex_spr": {
+          "series_id": "WCESTUS1",
+          "unit": "thousand bbl",
+          "value": 423429.0,
+          "change_1w": -640.0
+        },
+        "crude_stocks_cushing": {
+          "series_id": "W_EPC0_SAX_YCUOK_MBBL",
+          "unit": "thousand bbl",
+          "value": 21482.0,
+          "change_1w": -342.0
+        },
+        "gasoline_stocks": {
+          "series_id": "WGTSTUS1",
+          "unit": "thousand bbl",
+          "value": 207732.0,
+          "change_1w": 794.0
+        },
+        "distillate_stocks": {
+          "series_id": "WDISTUS1",
+          "unit": "thousand bbl",
+          "value": 107859.0,
+          "change_1w": 1585.0
+        },
+        "crude_production": {
+          "series_id": "WCRFPUS2",
+          "unit": "thousand bbl/day",
+          "value": 13944.0,
+          "change_1w": -3.0
+        },
+        "refinery_utilization": {
+          "series_id": "WPULEUS3",
+          "unit": "percent",
+          "value": 96.8,
+          "change_1w": -1.0
+        }
+      }
+    },
+    {
+      "id": "EIA:WPSR:2026-09-18",
+      "source": "EIA Weekly Petroleum Status Report",
+      "week_ending": "2026-09-18",
+      "available_at": "2026-09-23T14:30:00+00:00",
+      "values": {
+        "crude_stocks_ex_spr": {
+          "series_id": "WCESTUS1",
+          "unit": "thousand bbl",
+          "value": 426398.0,
+          "change_1w": 2969.0
+        },
+        "crude_stocks_cushing": {
+          "series_id": "W_EPC0_SAX_YCUOK_MBBL",
+          "unit": "thousand bbl",
+          "value": 23748.0,
+          "change_1w": 2266.0
+        },
+        "gasoline_stocks": {
+          "series_id": "WGTSTUS1",
+          "unit": "thousand bbl",
+          "value": 206046.0,
+          "change_1w": -1686.0
+        },
+        "distillate_stocks": {
+          "series_id": "WDISTUS1",
+          "unit": "thousand bbl",
+          "value": 107431.0,
+          "change_1w": -428.0
+        },
+        "crude_production": {
+          "series_id": "WCRFPUS2",
+          "unit": "thousand bbl/day",
+          "value": 13939.0,
+          "change_1w": -5.0
+        },
+        "refinery_utilization": {
+          "series_id": "WPULEUS3",
+          "unit": "percent",
+          "value": 94.0,
+          "change_1w": -2.8
+        }
+      }
+    },
+    {
+      "id": "EIA:WPSR:2026-09-25",
+      "source": "EIA Weekly Petroleum Status Report",
+      "week_ending": "2026-09-25",
+      "available_at": "2026-09-30T14:30:00+00:00",
+      "values": {
+        "crude_stocks_ex_spr": {
+          "series_id": "WCESTUS1",
+          "unit": "thousand bbl",
+          "value": 427320.0,
+          "change_1w": 922.0
+        },
+        "crude_stocks_cushing": {
+          "series_id": "W_EPC0_SAX_YCUOK_MBBL",
+          "unit": "thousand bbl",
+          "value": 24301.0,
+          "change_1w": 553.0
+        },
+        "gasoline_stocks": {
+          "series_id": "WGTSTUS1",
+          "unit": "thousand bbl",
+          "value": 204362.0,
+          "change_1w": -1684.0
+        },
+        "distillate_stocks": {
+          "series_id": "WDISTUS1",
+          "unit": "thousand bbl",
+          "value": 105180.0,
+          "change_1w": -2251.0
+        },
+        "crude_production": {
+          "series_id": "WCRFPUS2",
+          "unit": "thousand bbl/day",
+          "value": 13955.0,
+          "change_1w": 16.0
+        },
+        "refinery_utilization": {
+          "series_id": "WPULEUS3",
+          "unit": "percent",
+          "value": 92.5,
+          "change_1w": -1.5
+        }
+      },
+      "pct_vs_5yr_same_week_mean": {
+        "crude_stocks_ex_spr": 1.798,
+        "crude_stocks_cushing": -5.624,
+        "gasoline_stocks": -6.803,
+        "distillate_stocks": -13.697
+      }
+    },
+    {
+      "id": "EIA:RWTC:2026-10-01",
+      "source": "EIA daily prices",
+      "series": "wti_spot",
+      "unit": "USD/bbl",
+      "date": "2026-10-01",
+      "available_at": "2026-10-01T21:00:00+00:00",
+      "value": 99.77,
+      "change_unit": "percent",
+      "change_5_obs": 4.06,
+      "change_21_obs": 9.06
+    },
+    {
+      "id": "EIA:RBRTE:2026-10-01",
+      "source": "EIA daily prices",
+      "series": "brent_spot",
+      "unit": "USD/bbl",
+      "date": "2026-10-01",
+      "available_at": "2026-10-01T21:00:00+00:00",
+      "value": 114.82,
+      "change_unit": "percent",
+      "change_5_obs": -5.04,
+      "change_21_obs": 17.66
+    },
+    {
+      "id": "EIA:CRACK321_NYH:2026-10-01",
+      "source": "EIA daily prices",
+      "series": "crack_321_nyh_spot",
+      "unit": "USD/bbl",
+      "date": "2026-10-01",
+      "available_at": "2026-10-01T21:00:00+00:00",
+      "value": 64.338,
+      "change_unit": "USD/bbl",
+      "change_5_obs": -10.148,
+      "change_21_obs": -0.002
+    },
+    {
+      "id": "returns:USO:vol21:2026-10-02",
+      "source": "adjusted ETF returns",
+      "series": "USO realised volatility over the last 21 sessions",
+      "unit": "percent",
+      "available_at": "2026-10-02T20:00:00+00:00",
+      "annualised_pct": 45.23,
+      "typical_21_session_move_pct": 13.06
+    }
+  ],
+  "not_in_packet": [
+    "WTI_C1_C2_LOG: no value published in the last 7 days",
+    "EIA weekly commentary text (not collected yet)",
+    "news headlines (not used in this run)"
+  ]
+}

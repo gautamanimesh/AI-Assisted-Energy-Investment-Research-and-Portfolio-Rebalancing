@@ -1,0 +1,72 @@
+{
+  "agent_id": "gas_specialist",
+  "commodity": "henry_hub",
+  "decision_at": "2026-07-17T20:00:00+00:00",
+  "model_id": "gemini-3.1-flash-lite",
+  "model_training_cutoff": "2026-05-31T23:59:59Z",
+  "prompt_version": "gas_specialist_v2",
+  "prompt_sha256": "e8ce6555566f21d0b0d4452f8ceed88953deb212dded0e7a8abb01dd507f2a4f",
+  "packet_sha256": "d8380f1e5cf450d3bc8c4f49a31bc650902d395240b7762b64e6fed5deb978a3",
+  "n_requested": 8,
+  "n_valid": 8,
+  "n_abstain": 0,
+  "rejected": [],
+  "status": "ok",
+  "henry_hub_21d_mean_pct": 0.575,
+  "henry_hub_21d_std_pct": 0.6164414002968976,
+  "prob_up": 0.50125,
+  "share_up": 0.875,
+  "event_probabilities": {
+    "supply_shock": 0.11875,
+    "demand_shock": 0.15625,
+    "vol_spike": 0.21250000000000002
+  },
+  "evidence": {
+    "EIA:RNGWHHD:2026-07-16": "2026-07-16T21:00:00+00:00",
+    "EIA:WNGSR:2026-07-10": "2026-07-16T14:30:00+00:00",
+    "returns:UNG:vol21:2026-07-17": "2026-07-17T20:00:00+00:00"
+  },
+  "drivers": [
+    {
+      "evidence_id": "EIA:WNGSR:2026-07-10",
+      "available_at": "2026-07-16T14:30:00+00:00",
+      "bullish": 8,
+      "bearish": 1,
+      "neutral": 0,
+      "claims": [
+        "Net storage injection of 41 Bcf is below the 5-year average, indicating tightening market fundamentals.",
+        "Net storage injection of 41 Bcf is 2.6 Bcf lower than the 5-year average.",
+        "Net storage change for the week was 2.6 Bcf below the 5-year average, indicating a tightening in supply-demand balances."
+      ]
+    },
+    {
+      "evidence_id": "EIA:RNGWHHD:2026-07-16",
+      "available_at": "2026-07-16T21:00:00+00:00",
+      "bullish": 0,
+      "bearish": 8,
+      "neutral": 0,
+      "claims": [
+        "Henry Hub spot prices have dropped 7.52% over the last 21 trading days, showing strong bearish momentum.",
+        "Recent price action shows a 7.52% decline over the last 21 trading days.",
+        "Henry Hub spot price has declined 7.52% over the trailing 21 observations, reflecting bearish momentum."
+      ]
+    },
+    {
+      "evidence_id": "returns:UNG:vol21:2026-07-17",
+      "available_at": "2026-07-17T20:00:00+00:00",
+      "bullish": 0,
+      "bearish": 0,
+      "neutral": 4,
+      "claims": [
+        "Realized volatility remains significant, suggesting potential for continued price swings.",
+        "Realised volatility of 34.43% suggests a wide range of potential outcomes over the next 21 days.",
+        "High realized volatility of 34.43% suggests a wider range of potential outcomes for the upcoming period."
+      ]
+    }
+  ],
+  "provider": "gemini",
+  "temperature": null,
+  "effort": null,
+  "smoke": false,
+  "clean_test": true
+}

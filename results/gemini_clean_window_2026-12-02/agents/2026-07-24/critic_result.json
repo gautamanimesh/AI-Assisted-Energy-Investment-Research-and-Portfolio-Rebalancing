@@ -1,0 +1,50 @@
+{
+  "agent_id": "critic",
+  "decision_at": "2026-07-24T20:00:00+00:00",
+  "model_id": "gemini-3.1-flash-lite",
+  "model_training_cutoff": "2026-05-31T23:59:59Z",
+  "prompt_version": "critic_v2",
+  "prompt_sha256": "0abdda0a4a522339c69d3fe7f04c273182f38a4b0b780a4292a39afcfbd3b204",
+  "input_sha256": "5062b85ec4a16678718f1e80a485adf94d40656089cc9532df79958e6340fb4d",
+  "n_requested": 5,
+  "n_valid": 5,
+  "rejected": [],
+  "status": "ok",
+  "verdicts": {
+    "wti": {
+      "decision": "flag",
+      "share_drop": 0.0,
+      "share_flag_or_drop": 1.0,
+      "code_problems": [],
+      "objections": [
+        "The claim regarding the cooling effect of natural gas prices on WTI via 'heating_demand' is fundamentally flawed as a transmission mechanism for mid-summer crude oil prices. Furthermore, the volatility statistics for USO (47.91% annualized) are cited as a predictor for directional price swings, which is a conceptual misapplication of volatility metrics.",
+        "The link between Henry Hub prices and WTI via heating_demand is conceptually weak for a summer trading period, as natural gas heating demand is seasonally insignificant in late July, making the bearish argument for WTI based on gas price declines structurally unsupported.",
+        "The claim linking Henry Hub price declines to WTI via 'heating_demand' is fundamentally flawed. Henry Hub is a natural gas benchmark, and while there is an associated gas relationship, attributing WTI price cooling specifically to 'heating_demand' for natural gas is not supported by standard energy market logic, especially in July."
+      ],
+      "unsupported_evidence_ids": {},
+      "mismatched_numbers": {},
+      "unsupported_links": {
+        "heating_demand": 5
+      }
+    },
+    "henry_hub": {
+      "decision": "flag",
+      "share_drop": 0.0,
+      "share_flag_or_drop": 0.8,
+      "code_problems": [],
+      "objections": [
+        "The claim that 32 Bcf is the lowest injection 'in the period provided' cannot be verified against the provided evidence, as only one storage data point was included in the evidence set. Additionally, there is no evidence provided to support the inference that high realized volatility implies specific future directional price swings.",
+        "The claim that the weekly net injection rate of 32 Bcf is the lowest in the provided period is unsupported, as no historical context or prior data points are provided in the evidence to substantiate the 'lowest in the period' claim.",
+        "The claim regarding the 'lowest in the period provided' for the injection rate is not supported by the evidence, as the evidence only provides data for one specific week (week ending 2026-07-17) and does not provide historical context to support that it is the lowest within a broader period."
+      ],
+      "unsupported_evidence_ids": {
+        "EIA:WNGSR:2026-07-17": 5,
+        "returns:UNG:vol21:2026-07-24": 1
+      },
+      "mismatched_numbers": {},
+      "unsupported_links": {}
+    }
+  },
+  "provider": "gemini",
+  "smoke": false
+}

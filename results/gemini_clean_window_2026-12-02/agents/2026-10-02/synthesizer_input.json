@@ -1,0 +1,169 @@
+{
+  "prompt_version": "synthesizer_v2",
+  "decision_at": "2026-10-02T20:00:00+00:00",
+  "decision_date_new_york": "2026-10-02",
+  "horizon_trading_days": 21,
+  "in_scope": [
+    "wti",
+    "henry_hub"
+  ],
+  "specialists": [
+    {
+      "agent_id": "crude_specialist",
+      "commodity": "wti",
+      "forecast_mean_pct": -0.32499999999999996,
+      "forecast_std_pct": 0.846421036735602,
+      "prob_up": 0.4825,
+      "share_up": 0.25,
+      "n_answers": 8,
+      "event_probabilities": {
+        "supply_shock": 0.10625000000000001,
+        "demand_shock": 0.1175,
+        "vol_spike": 0.21875
+      },
+      "drivers": [
+        {
+          "evidence_id": "EIA:WPSR:2026-09-25",
+          "available_at": "2026-09-30T14:30:00+00:00",
+          "bullish": 10,
+          "bearish": 19,
+          "neutral": 0,
+          "claims": [
+            "Crude production continues to climb to new highs at 13.955M bbl/day.",
+            "Refinery utilization dropped to 92.5%, indicating a reduction in throughput demand for crude.",
+            "Distillate stocks remain 13.697% below the 5-year same-week mean."
+          ]
+        },
+        {
+          "evidence_id": "EIA:RWTC:2026-10-01",
+          "available_at": "2026-10-01T21:00:00+00:00",
+          "bullish": 3,
+          "bearish": 0,
+          "neutral": 0,
+          "claims": [
+            "Strong 21-day momentum in WTI prices.",
+            "WTI spot price at 99.77 shows a strong recent momentum move.",
+            "WTI spot price at 99.77 shows a strong recent 21-day positive momentum."
+          ]
+        },
+        {
+          "evidence_id": "EIA:WPSR:2026-09-18",
+          "available_at": "2026-09-23T14:30:00+00:00",
+          "bullish": 0,
+          "bearish": 1,
+          "neutral": 0,
+          "claims": [
+            "Significant build in Cushing stocks suggests regional supply pressure."
+          ]
+        }
+      ]
+    },
+    {
+      "agent_id": "gas_specialist",
+      "commodity": "henry_hub",
+      "forecast_mean_pct": -0.8250000000000001,
+      "forecast_std_pct": 0.1889822365046136,
+      "prob_up": 0.4575,
+      "share_up": 0.0,
+      "n_answers": 8,
+      "event_probabilities": {
+        "supply_shock": 0.1,
+        "demand_shock": 0.125,
+        "vol_spike": 0.19375
+      },
+      "drivers": [
+        {
+          "evidence_id": "EIA:WNGSR:2026-09-25",
+          "available_at": "2026-10-01T14:30:00+00:00",
+          "bullish": 1,
+          "bearish": 11,
+          "neutral": 0,
+          "claims": [
+            "Strong weekly injection of 64 Bcf suggests comfortable supply conditions.",
+            "Total storage at 3415 Bcf remains robust for the start of October.",
+            "Weekly injection of 64 Bcf is significantly higher than previous weeks, indicating ample supply."
+          ]
+        },
+        {
+          "evidence_id": "EIA:RNGWHHD:2026-10-01",
+          "available_at": "2026-10-01T21:00:00+00:00",
+          "bullish": 1,
+          "bearish": 0,
+          "neutral": 6,
+          "claims": [
+            "Henry Hub spot price at USD 3.00 shows stability with recent modest volatility.",
+            "Henry Hub spot price of $3.00, with a 3.45% change over the last 21 sessions, reflecting a stable to slightly rising trend that may now face resistance.",
+            "Henry Hub spot price of 3.00 USD/MMBtu provides a baseline from which prices could oscillate based on inventory pressure."
+          ]
+        },
+        {
+          "evidence_id": "returns:UNG:vol21:2026-10-02",
+          "available_at": "2026-10-02T20:00:00+00:00",
+          "bullish": 0,
+          "bearish": 0,
+          "neutral": 3,
+          "claims": [
+            "Typical 21-session move of 12.91% indicates moderate market volatility.",
+            "High annualized volatility of 44.73% creates significant potential for rapid price shifts.",
+            "High annualized volatility of 44.73% suggests significant potential for price movement in either direction."
+          ]
+        },
+        {
+          "evidence_id": "EIA:WNGSR:2026-09-18",
+          "available_at": "2026-09-24T14:30:00+00:00",
+          "bullish": 0,
+          "bearish": 1,
+          "neutral": 0,
+          "claims": [
+            "Accelerating weekly storage builds indicate weakening immediate demand pressure."
+          ]
+        }
+      ]
+    }
+  ],
+  "mechanism_map": {
+    "heating_demand": {
+      "from": "henry_hub",
+      "to": "wti",
+      "sign": "positive",
+      "acts_within_horizon": true,
+      "lag": "days to weeks",
+      "description": "Cold spells draw down gas storage and distillate (heating oil) stocks together, so a weather-driven gas draw tends to come with stronger demand for crude-based heating fuel."
+    },
+    "crack_spread_runs": {
+      "from": "refined_products",
+      "to": "wti",
+      "sign": "positive",
+      "acts_within_horizon": true,
+      "lag": "weeks",
+      "description": "Wide crack spreads (product prices well above crude) lead refiners to run harder and buy more crude."
+    },
+    "lng_arbitrage": {
+      "from": "global_gas",
+      "to": "henry_hub",
+      "sign": "positive",
+      "acts_within_horizon": true,
+      "lag": "weeks",
+      "description": "Large Europe and Asia gas premiums keep US LNG export plants running at full feedgas, adding US gas demand."
+    },
+    "associated_gas": {
+      "from": "wti",
+      "to": "henry_hub",
+      "sign": "negative",
+      "acts_within_horizon": false,
+      "lag": "6-9 months",
+      "description": "Oil-directed shale drilling produces gas as a by-product, so higher oil prices and more oil rigs add gas supply months later. Too slow for a 21-day forecast."
+    },
+    "refinery_fuel": {
+      "from": "henry_hub",
+      "to": "refiner_margins",
+      "sign": "negative",
+      "acts_within_horizon": true,
+      "lag": "immediate",
+      "description": "Gas is a refinery fuel, so higher gas prices raise refining costs. This moves refiners' margins, not a commodity forecast in scope, so it cannot change a forecast here."
+    }
+  },
+  "not_in_input": [
+    "the specialists' full evidence packets (only the items they cited are summarised)"
+  ]
+}
