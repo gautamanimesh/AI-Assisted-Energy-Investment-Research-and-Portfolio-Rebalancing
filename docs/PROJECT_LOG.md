@@ -61,6 +61,9 @@ Entries are not edited after the fact. If something changes, add a new entry tha
 | 36 | 2026-11-15 | DECISION | Agents: specialists plus a synthesizer; debate only as the critic | Method |
 | 37 | 2026-11-15 | BUILD | Crude-oil specialist agent built; no real model run yet | Method |
 | 38 | 2026-11-15 | DECISION | Agents can use any provider; the model is chosen by training cutoff first | Method, Limitations |
+| 39 | 2026-11-15 | BUILD | Synthesis agent built; it needs a second specialist to matter | Method |
+| 40 | 2026-11-15 | BUILD | Critic agent, final view set and pipeline command; no verdict means no views | Method, Evaluation, Limitations |
+| 41 | 2026-11-16 | BUILD | Natural-gas specialist built; the synthesizer now has two commodities | Method, Data |
 
 ---
 
@@ -669,3 +672,166 @@ Entries are not edited after the fact. If something changes, add a new entry tha
   - both providers feeding the same checks.
 - **Also:** `google-genai` 3.3.0 and `anthropic` 2.8.0 are now installed in the local venv. Both were already listed in `requirements.txt`.
 - **Report:** Method (model choice and the clean window), Limitations.
+
+### 39 · 2026-11-15 · BUILD · Synthesis agent built; it needs a second specialist to matter
+- **Built:**
+  - `src/research/synthesizer.py`, with its settings in `config/synthesizer.yaml` and the mechanism map in `config/mechanism_map.yaml`.
+  - The shared agent machinery moved into `src/research/agent_common.py`: settings checks, pinning, independent sampling, the answer-status rule and the evidence summaries. The crude specialist now uses it, and its prompt hash is unchanged (`17f22a83…`).
+- **How it works:**
+  - **Input.** Each usable specialist forecast (mean, spread, probability up, event probabilities) plus a summary of the evidence it cited: the IDs with their public times, how many answers cited each one and in which direction, and example claims. The mechanism map is included too.
+    - A commodity is in scope only if its specialist gave a usable forecast.
+    - With nothing in scope, the model isn't called.
+  - **Answers.** 8 independent answers. Each writes its reconciliation and links before any number, then gives:
+    - a forecast and a probability up for each in-scope commodity;
+    - a conflict score from 0 to 1;
+    - the probabilities of four regimes: supply shock, demand shock, volatility spike and regional gas decoupling.
+  - **Code checks.**
+    - Exactly the in-scope commodities, each once, with sane numbers.
+    - Every link must:
+      - name a mechanism in the map that acts within 21 days;
+      - point at an in-scope commodity;
+      - have the direction the map implies (effect = the map's sign × the move in the source);
+      - cite evidence the synthesizer was given.
+  - **Aggregation.**
+    - The mean of the valid answers is the reconciled forecast.
+    - Its uncertainty is sqrt(sd_specialist² + sd_synthesizer²).
+    - The mean conflict score becomes the view set's disagreement.
+    - A link is reported if at least half the answers propose it.
+- **Mechanism map v1:**
+
+  | Mechanism | From → to | Sign | Within 21 days? |
+  |---|---|---|---|
+  | `heating_demand` | Henry Hub → WTI | + | yes |
+  | `crack_spread_runs` | refined products → WTI | + | yes |
+  | `lng_arbitrage` | global gas → Henry Hub | + | yes |
+  | `associated_gas` | WTI → Henry Hub | − | no (6–9 months), so excluded |
+  | `refinery_fuel` | Henry Hub → refiner margins | − | not a commodity in scope, so it can't change a forecast |
+
+- **Why / thinking:**
+  - **Combined uncertainty.** The synthesizer sees only the specialists' summaries. If it simply copied a specialist's mean, its own spread would be near zero, and the view would look far more certain than the evidence behind it. Adding the variances keeps both sources of uncertainty.
+  - **One horizon.** The workflow's "split horizons" job doesn't fit the engine's single-horizon rule (entry 22). So the synthesizer restates everything at 21 days, and the map says which effects are too slow.
+  - **No views from thin air.** Only commodities with a specialist forecast can be forecast. The synthesizer can't invent a gas view from crude evidence alone.
+  - **Direction check.** Code, not the model, decides whether a link contradicts the map's sign.
+  - **Limited for now.** Until the gas specialist exists, only WTI is in scope, and the link job has nothing to link.
+- **Tests:** 15 new. They cover:
+  - which specialists are in scope;
+  - 11 kinds of rule-breaking answer;
+  - the combined-uncertainty arithmetic;
+  - the link-reporting share;
+  - no model call when nothing is in scope;
+  - the pinning requirement;
+  - field order.
+- **Report:** Method.
+
+### 40 · 2026-11-15 · BUILD · Critic agent, final view set and pipeline command; no verdict means no views
+- **Built:**
+  - `src/research/critic.py`, with its settings in `config/critic.yaml`;
+  - `unified_view_set` in `stat_core/views_llm.py`;
+  - the command `python -m src.research.pipeline`.
+- **How the critic works:**
+  - **Input for each view:**
+    - the reconciled forecast and its uncertainty;
+    - the specialist's forecast;
+    - the claims, with the evidence IDs they cite;
+    - **the evidence items themselves**, taken from the specialists' packets, with their public times;
+    - the links the view relies on.
+  - **Code checks first.** If any cited evidence is missing from the packets, or became public after the decision, the view is dropped whatever the model says.
+  - **Five independent critiques.** For each view, a critique gives:
+    - the strongest objection;
+    - evidence that doesn't support its claim;
+    - numbers that don't match their evidence item;
+    - unsupported links;
+    - a verdict of pass, flag or drop.
+
+    The objection comes before the verdict. A critique that names evidence or links the view doesn't use is rejected.
+  - **Decision rule.** Drop if more than half the valid critiques say drop. Otherwise flag if more than half say flag or drop. Otherwise pass. With fewer than 3 valid critiques there is no verdict.
+- **The final view set (a formula, not a model):**
+  - **What each verdict does:**
+    - a dropped view is removed;
+    - a flagged view keeps its forecast, with its uncertainty × 1.5;
+    - a passed view is unchanged;
+    - with no verdict, there are no views and no flags.
+  - **How a view is sized:** Q = β × the reconciled forecast. WTI maps to "oil E&P vs refiners" via USO; Henry Hub maps to "gas E&P vs oil E&P" via UNG.
+  - **Disagreement:** the synthesizer's conflict score becomes the disagreement, which scales the uncertainty by (1 + d).
+  - **Model record:** the views carry all three model IDs and **the latest of the three training cutoffs**.
+- **The pipeline command:**
+  - It runs crude specialist → synthesizer → critic → views, and writes every intermediate record to a new folder.
+  - Real runs refuse until all three agents are pinned.
+  - Views are written only if the decision is after the latest cutoff. `--smoke` never writes views.
+- **Why / thinking:**
+  - **The critic can't move a forecast.** It never averages or changes a forecast (entry 36). Its only levers are dropping a view or widening its uncertainty, so it can never make a view more confident or shift its size.
+  - **It fails closed.** The workflow says a view the critic can't trace never reaches the portfolio. If the critic itself fails, nothing passes.
+  - **The latest cutoff.** The clean-test rule must cover every model that touched a view.
+  - **Preset values.** The 1.5 multiplier and the majority rule are set in advance, not tuned. They must be frozen with the prompts before evaluation.
+- **Checks:**
+  - **Tests:** 15 new, and all 114 pass. They cover:
+    - the critic's input carrying the evidence items;
+    - code dropping views with missing or late evidence;
+    - four cases of the majority rule;
+    - five kinds of bad critique rejected;
+    - too few critiques giving no verdict;
+    - the final view arithmetic for pass, flag and drop across both groups;
+    - failing closed;
+    - the latest cutoff and the combined model ID;
+    - end to end with stand-in models, future data changing no view and no weight;
+    - no views unless the decision is a clean test;
+    - smoke runs never producing views;
+    - a critic drop leaving no view.
+  - **Real data** (stand-in models, 2026-11-13):
+    - the crude forecast was usable;
+    - synthesis succeeded, on WTI only, and noted that gas is missing;
+    - the critic passed the view;
+    - the result was one view, `synthesis_wti`, plus the flag `llm_vol_spike`;
+    - the engine returned `ready_for_risk_and_pm_review`.
+- **Still to do:**
+  - the gas specialist, which is what makes synthesis meaningful;
+  - pinning the models;
+  - collecting text evidence;
+  - the human-in-the-loop arm, where an analyst reviews the critic's output;
+  - the specialists-only vs full-pipeline comparison, as an ablation.
+- **Report:** Method, Evaluation (arms), Limitations.
+
+### 41 · 2026-11-16 · BUILD · Natural-gas specialist built; the synthesizer now has two commodities
+- **Built:**
+  - `src/research/gas_specialist.py` and its settings, `config/gas_specialist.yaml`.
+  - `src/research/specialist.py`: what every commodity specialist shares (the answer schema, the checks, aggregation, the run, the command and the packet helpers).
+    - The crude specialist now uses it.
+    - Its prompt hash (`17f22a83…`), its schema and its 2026-11-13 packet are unchanged; the packet was compared with the one built before either refactor.
+  - **Pipeline:** both specialists now run, independently, before the synthesizer. All four agents must be pinned, and the views carry all four model IDs and the latest cutoff.
+- **Gas packet v1** (each item with an ID and its public time):
+  - **Storage:** the latest 8 EIA Weekly Natural Gas Storage Reports, each with Lower-48 working gas and the week's net injection (+) or withdrawal (−). The latest report also gets two seasonal comparisons:
+    - its level against the 5-year same-week mean (the same calculation as the `eia_gas_storage` view);
+    - its net change against the 5-year mean change for that week, which is how traders read the report.
+  - **Prices:** EIA's Henry Hub spot (RNGWHHD) with its 5- and 21-observation changes, plus the gas curve slope while EIA published it (to 2024-04-05).
+  - **Volatility:** UNG over the last 21 sessions.
+  - **Not in the packet:** weather and degree days, LNG export and feedgas flows, production data and news. The packet lists them as missing.
+- **The same rules as crude:**
+  - 8 independent answers, each with a bull and a bear case first;
+  - every citation must be in the packet;
+  - forecasts must stay within ±60% (gas moves more than oil).
+  - The formula view is "gas E&P (EQT) vs oil E&P", via the spread's 252-day beta to UNG. That's the same group view as the `eia_gas_storage` rule, so the LLM and the statistical rule can be compared like for like.
+- **Pre-registration:** the prompt is `gas_specialist_v1`, hash `afb08f0f…`. Both specialists' prompt hashes are now pinned in a test, so editing a prompt fails until it gets a new version and a log entry.
+- **Real data** (no model called):
+  - **The 2026-11-13 gas packet** has 10 items, all public by Friday 16:00 ET.
+    - The latest report is for the week ending 2026-11-06, released Friday at 12:00 ET because of Veterans Day. It shows 3,862 Bcf, an injection of +61 Bcf.
+    - That level is 2.2% above the 5-year same-week mean; the EIA view computes 2.207, the same.
+    - The injection is 27.8 Bcf above the 5-year average for that week.
+    - Henry Hub was $3.00 on 2026-11-11. UNG volatility was 45.4%. There is no gas curve slope after 2024.
+  - **The full pipeline with stand-in models:**
+    - both specialists gave usable forecasts;
+    - synthesis had WTI and Henry Hub in scope, and reported the link `heating_demand`;
+    - the critic passed both views;
+    - the result was two views, "oil producers vs refiners" and "EQT vs oil producers";
+    - the engine returned `ready_for_risk_and_pm_review`.
+- **Tests:** 6 new, and all 120 pass. They cover:
+  - the Thursday 10:30 ET release cut;
+  - both seasonal comparisons, on constructed data;
+  - the net-change comparison needing all 5 prior years;
+  - the packet listing what it lacks and holding no unpublished price;
+  - the formula view via UNG;
+  - no look-ahead through the view;
+  - the pinned prompt hashes;
+  - refusal without a pinned model.
+
+  The pipeline tests now cover both specialists: the link is reported, and when the critic drops WTI, the Henry Hub view remains.
+- **Report:** Method, Data.
