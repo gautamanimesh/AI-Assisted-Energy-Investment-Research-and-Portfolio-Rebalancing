@@ -4,6 +4,7 @@ Run **`FINAL_PIPELINE.ipynb`** or `python dashboard.py`. Both run the project's 
 
 archived news and EIA packets → crude and gas specialists → synthesizer → critic → formula views and flags → hedging engine → hedge experiment and engine backtest → PM gate.
 
+- [LOGBOOK.md](LOGBOOK.md): what has changed and where things stand. Start here if you've been away.
 - [RUN_DEMO.md](RUN_DEMO.md): setup and real-model mode.
 - [Integration notes](docs/INTEGRATION_NOTES.md): what was merged from which branch.
 

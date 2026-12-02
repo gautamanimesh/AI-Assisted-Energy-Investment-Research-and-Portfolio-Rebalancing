@@ -70,6 +70,7 @@ Entries are not edited after the fact. If something changes, add a new entry tha
 | 45 | 2026-12-01 | BUILD | First full draft of the report, written from this log | All |
 | 46 | 2026-12-01 | DECISION | One main pipeline: the project's agents and experiments, with the teammate branch's demo layer on top | Prototype, Governance, Method |
 | 47 | 2026-12-01 | DECISION | Revised before any clean AI evaluation: news in packets, an uncertainty floor, a cutoff margin | Method, Limitations |
+| 48 | 2026-12-02 | BUILD | Repository logbook for anyone opening the repo | — |
 
 ---
 
@@ -975,3 +976,11 @@ Entries are not edited after the fact. If something changes, add a new entry tha
   - The news archive covers only around 7 Nov 2026, so earlier decisions have no news.
   - The 1-point floor is a judgement, not a fitted value.
 - **Report:** Method, Limitations.
+
+### 48 · 2026-12-02 · BUILD · Repository logbook for anyone opening the repo
+- **What:** `LOGBOOK.md` at the repository root (PR #10, to `master`). It has two parts:
+  - **Where things stand:** the deadlines, what `master` holds, the open PR stack (#7 → #8 → #9) and its merge order, that `final_pipeline_generation` is superseded, and the open team decisions;
+  - **A log:** every PR and branch, newest first, with its status, author, what changed and the entries of this log behind it.
+- **Rule:** every PR adds a dated entry at the top of the logbook. This log stays the record of why.
+- **Why:** with three stacked PRs and a superseded branch, teammates couldn't tell from the repo what was current or what to build on.
+- **Report:** none (repository practice).
