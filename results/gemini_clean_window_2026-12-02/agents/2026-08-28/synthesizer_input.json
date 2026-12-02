@@ -1,0 +1,109 @@
+{
+  "prompt_version": "synthesizer_v2",
+  "decision_at": "2026-08-28T20:00:00+00:00",
+  "decision_date_new_york": "2026-08-28",
+  "horizon_trading_days": 21,
+  "in_scope": [
+    "wti"
+  ],
+  "specialists": [
+    {
+      "agent_id": "crude_specialist",
+      "commodity": "wti",
+      "forecast_mean_pct": -0.625,
+      "forecast_std_pct": 0.5777110004145671,
+      "prob_up": 0.4666666666666666,
+      "share_up": 0.16666666666666666,
+      "n_answers": 6,
+      "event_probabilities": {
+        "supply_shock": 0.09166666666666667,
+        "demand_shock": 0.11333333333333334,
+        "vol_spike": 0.18333333333333335
+      },
+      "drivers": [
+        {
+          "evidence_id": "EIA:WPSR:2026-08-21",
+          "available_at": "2026-08-26T14:30:00+00:00",
+          "bullish": 9,
+          "bearish": 6,
+          "neutral": 0,
+          "claims": [
+            "Distillate and gasoline stocks remain below 5-year averages, supporting refined product prices.",
+            "Refinery utilization reached 97.4%, the highest level in the observed period.",
+            "US crude oil production remains elevated at 13.84 million bbl/day."
+          ]
+        },
+        {
+          "evidence_id": "EIA:RWTC:2026-08-27",
+          "available_at": "2026-08-27T21:00:00+00:00",
+          "bullish": 0,
+          "bearish": 6,
+          "neutral": 0,
+          "claims": [
+            "WTI spot price has seen negative momentum with a 5-day decline of 5.5%.",
+            "Negative 21-day and 5-day spot price trends indicate persistent selling pressure.",
+            "Negative momentum in spot prices suggests weak short-term trend."
+          ]
+        },
+        {
+          "evidence_id": "EIA:WPSR:2026-08-07",
+          "available_at": "2026-08-12T14:30:00+00:00",
+          "bullish": 0,
+          "bearish": 4,
+          "neutral": 0,
+          "claims": [
+            "Large weekly crude stock build of 17.4 million barrels indicated temporary oversupply.",
+            "Sharp one-week increase in crude stocks ex-SPR of 17.4 million bbl.",
+            "Massive build in crude stocks demonstrates underlying oversupply in the physical market."
+          ]
+        }
+      ]
+    }
+  ],
+  "mechanism_map": {
+    "heating_demand": {
+      "from": "henry_hub",
+      "to": "wti",
+      "sign": "positive",
+      "acts_within_horizon": true,
+      "lag": "days to weeks",
+      "description": "Cold spells draw down gas storage and distillate (heating oil) stocks together, so a weather-driven gas draw tends to come with stronger demand for crude-based heating fuel."
+    },
+    "crack_spread_runs": {
+      "from": "refined_products",
+      "to": "wti",
+      "sign": "positive",
+      "acts_within_horizon": true,
+      "lag": "weeks",
+      "description": "Wide crack spreads (product prices well above crude) lead refiners to run harder and buy more crude."
+    },
+    "lng_arbitrage": {
+      "from": "global_gas",
+      "to": "henry_hub",
+      "sign": "positive",
+      "acts_within_horizon": true,
+      "lag": "weeks",
+      "description": "Large Europe and Asia gas premiums keep US LNG export plants running at full feedgas, adding US gas demand."
+    },
+    "associated_gas": {
+      "from": "wti",
+      "to": "henry_hub",
+      "sign": "negative",
+      "acts_within_horizon": false,
+      "lag": "6-9 months",
+      "description": "Oil-directed shale drilling produces gas as a by-product, so higher oil prices and more oil rigs add gas supply months later. Too slow for a 21-day forecast."
+    },
+    "refinery_fuel": {
+      "from": "henry_hub",
+      "to": "refiner_margins",
+      "sign": "negative",
+      "acts_within_horizon": true,
+      "lag": "immediate",
+      "description": "Gas is a refinery fuel, so higher gas prices raise refining costs. This moves refiners' margins, not a commodity forecast in scope, so it cannot change a forecast here."
+    }
+  },
+  "not_in_input": [
+    "henry_hub: gas_specialist gave no usable forecast (too_few_valid)",
+    "the specialists' full evidence packets (only the items they cited are summarised)"
+  ]
+}

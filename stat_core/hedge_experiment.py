@@ -26,15 +26,17 @@ from .hedges import hedge_matrix, hedge_schedule
 
 
 def run_hedge_experiment(returns, config, spec, statistical_rules, window, output=None, ai_flags=None,
-                         base_schedule=None):
+                         base_schedule=None, min_sessions=20):
     start, end = window
     sessions = _window_sessions(returns.index, start, end)
     before = returns.index[returns.index < sessions[0]]
-    if len(sessions) < 20 or len(before) < config.static_window + 10:
+    if len(sessions) < min_sessions or len(before) < config.static_window + 10:
         raise ValueError("Window too short or too little history before it")
     inputs = sleeve_inputs(returns, config, sessions[-1])
     training_end = before[-1]
-    dynamic = base_schedule if base_schedule is not None else hedge_schedule(inputs, sessions[-1], config, spec["dynamic_method"])
+    # Start 40 days early: the decision before the window sets the dynamic arms' first-day hedge.
+    dynamic = base_schedule if base_schedule is not None else hedge_schedule(
+        inputs, sessions[-1], config, spec["dynamic_method"], start=sessions[0] - pd.Timedelta(days=40))
     # Keep earlier rows so the dynamic arms already hold a hedge on the window's first day,
     # as in the stress test; the static arm fills at the window's first close.
     dynamic = dynamic.loc[dynamic.index <= sessions[-1]]
@@ -55,8 +57,10 @@ def run_hedge_experiment(returns, config, spec, statistical_rules, window, outpu
         ai_at = {d: list(ai_flags[day]) for d, day in days.items()}  # before the window: no AI flags
         schedules["dynamic_ai_flags"] = apply_rules(dynamic, inputs.index, ai_at, ai_rules(spec, statistical_rules),
                                                     config.hedge_band)
-    simulated = {arm: simulate_hedges(inputs, schedule, config.hedges, config.cost_bps)[0].loc[sessions]
-                 for arm, schedule in schedules.items()}
+    simulated, active = {}, {}
+    for arm, schedule in schedules.items():
+        frame, held = simulate_hedges(inputs, schedule, config.hedges, config.cost_bps)
+        simulated[arm], active[arm] = frame.loc[sessions], held.loc[sessions]
     rows = []
     for arm, frame in simulated.items():
         vs_static = bootstrap_intervals(frame.unhedged, frame.net_hedged, simulated["static_ols"].net_hedged,
@@ -86,4 +90,4 @@ def run_hedge_experiment(returns, config, spec, statistical_rules, window, outpu
         flag_log.to_csv(output / "flags_by_decision.csv", index=False)
         for arm, schedule in schedules.items():
             schedule.to_csv(output / f"{arm}_target_hedges.csv")
-    return {"results": results, "flags": flag_log, "schedules": schedules, "simulated": simulated}
+    return {"results": results, "flags": flag_log, "schedules": schedules, "simulated": simulated, "active": active}

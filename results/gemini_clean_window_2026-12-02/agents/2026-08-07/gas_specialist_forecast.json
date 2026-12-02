@@ -1,0 +1,82 @@
+{
+  "agent_id": "gas_specialist",
+  "commodity": "henry_hub",
+  "decision_at": "2026-08-07T20:00:00+00:00",
+  "model_id": "gemini-3.1-flash-lite",
+  "model_training_cutoff": "2026-05-31T23:59:59Z",
+  "prompt_version": "gas_specialist_v2",
+  "prompt_sha256": "e8ce6555566f21d0b0d4452f8ceed88953deb212dded0e7a8abb01dd507f2a4f",
+  "packet_sha256": "ced5c690f41b591be512b4103a23ac90e1fdeaecf744d59dc47c22a5f5ddc3a8",
+  "n_requested": 8,
+  "n_valid": 8,
+  "n_abstain": 0,
+  "rejected": [],
+  "status": "ok",
+  "henry_hub_21d_mean_pct": -0.34375,
+  "henry_hub_21d_std_pct": 0.9290692346952097,
+  "prob_up": 0.4675,
+  "share_up": 0.375,
+  "event_probabilities": {
+    "supply_shock": 0.06875,
+    "demand_shock": 0.1125,
+    "vol_spike": 0.18125
+  },
+  "evidence": {
+    "EIA:RNGWHHD:2026-08-06": "2026-08-06T21:00:00+00:00",
+    "EIA:WNGSR:2026-07-24": "2026-07-30T14:30:00+00:00",
+    "EIA:WNGSR:2026-07-31": "2026-08-06T14:30:00+00:00",
+    "returns:UNG:vol21:2026-08-07": "2026-08-07T20:00:00+00:00"
+  },
+  "drivers": [
+    {
+      "evidence_id": "EIA:WNGSR:2026-07-31",
+      "available_at": "2026-08-06T14:30:00+00:00",
+      "bullish": 7,
+      "bearish": 6,
+      "neutral": 0,
+      "claims": [
+        "Storage injection rates have slowed significantly compared to June levels, signaling a tighter market.",
+        "Storage inventories are currently 6.856% higher than the 5-year mean for this week, providing a bearish cushion.",
+        "Storage is 6.856% above the 5-year mean, indicating a surplus."
+      ]
+    },
+    {
+      "evidence_id": "EIA:RNGWHHD:2026-08-06",
+      "available_at": "2026-08-06T21:00:00+00:00",
+      "bullish": 2,
+      "bearish": 6,
+      "neutral": 0,
+      "claims": [
+        "The price has already dropped 16.93% over the last 21 trading days, suggesting an oversold condition.",
+        "Recent 21-day price drop of 16.93% reflects strong bearish sentiment.",
+        "Henry Hub spot price has declined 16.93% over the last 21 trading days."
+      ]
+    },
+    {
+      "evidence_id": "EIA:WNGSR:2026-07-24",
+      "available_at": "2026-07-30T14:30:00+00:00",
+      "bullish": 1,
+      "bearish": 1,
+      "neutral": 0,
+      "claims": [
+        "Weekly injections have shown a persistent trend of deceleration, falling from 87 Bcf in late June to 33 Bcf in the most recent report.",
+        "Weekly injections remain positive, contributing to a total inventory level of 3117 Bcf, which is above the 5-year mean."
+      ]
+    },
+    {
+      "evidence_id": "returns:UNG:vol21:2026-08-07",
+      "available_at": "2026-08-07T20:00:00+00:00",
+      "bullish": 0,
+      "bearish": 0,
+      "neutral": 1,
+      "claims": [
+        "Realized volatility is elevated, suggesting continued potential for large price swings."
+      ]
+    }
+  ],
+  "provider": "gemini",
+  "temperature": null,
+  "effort": null,
+  "smoke": false,
+  "clean_test": true
+}

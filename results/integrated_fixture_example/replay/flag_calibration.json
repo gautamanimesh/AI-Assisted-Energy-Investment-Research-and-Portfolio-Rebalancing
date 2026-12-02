@@ -1,0 +1,12 @@
+{
+  "k": {
+    "high_vol": 0.0,
+    "oil_correlation_drop": -0.125
+  },
+  "ai_k": {
+    "llm_vol_spike": 0.0,
+    "llm_oil_equity_decoupling": -0.125
+  },
+  "source": "results\\flag_rules_2026-11-30\\flag_rules.json",
+  "spec_sha256": "9a51aafcd4a59ca004bf1bdee77571aa77fc8636b3ca6a0206f5632a3be57150"
+}

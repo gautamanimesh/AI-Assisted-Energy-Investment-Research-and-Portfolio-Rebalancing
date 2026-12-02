@@ -5,7 +5,6 @@ import numpy as np
 import pandas as pd
 from scipy.optimize import minimize
 from sklearn.covariance import LedoitWolf
-from arch import arch_model
 
 
 def positive_definite(matrix, floor=1e-12):
@@ -50,6 +49,7 @@ class GJRDCC:
     min_history: int = 126
 
     def fit(self, history):
+        from arch import arch_model
         if len(history) < self.min_history:
             raise ValueError("Insufficient GJR-DCC training history")
         z, means, parameters, variances = [], [], [], []
@@ -100,12 +100,22 @@ class GJRDCC:
         return pd.DataFrame(matrix, index=self.columns, columns=self.columns)
 
 
-def gjr_dcc_path(history, min_history=126):
-    """Covariances indexed by decision time, forecasting the next observation."""
+def gjr_dcc_path(history, min_history=126, start=None):
+    """Covariances indexed by decision time, forecasting the next observation.
+
+    The model is refitted from scratch on all history at the first session of each month and
+    only updated within it. So a path that begins at the first session of ``start``'s month
+    gives exactly the same covariances from there on, without refitting every earlier month.
+    """
     model = GJRDCC(min_history)
-    for i in range(min_history - 1, len(history)):
+    first = min_history - 1
+    if start is not None:
+        stamp = pd.Timestamp(start)
+        stamp = stamp.tz_convert(history.index.tz) if stamp.tzinfo else stamp.tz_localize(history.index.tz)
+        first = max(first, int(history.index.searchsorted(stamp.normalize().replace(day=1))))
+    for i in range(first, len(history)):
         stamp = history.index[i]
-        if i == min_history - 1 or (stamp.year, stamp.month) != (model.fit_at.year, model.fit_at.month):
+        if i == first or (stamp.year, stamp.month) != (model.fit_at.year, model.fit_at.month):
             model.fit(history.iloc[:i + 1])
         else:
             model.update(stamp, history.iloc[i].to_numpy())

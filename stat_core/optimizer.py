@@ -1,6 +1,5 @@
 """Long-only alpha allocation with constraints on the combined equity/hedge book."""
 
-import cvxpy as cp
 import numpy as np
 
 
@@ -9,6 +8,14 @@ class InfeasiblePortfolio(ValueError):
 
 
 def optimize(mu, covariance, hedge_map, exposure_map, groups, current_equity, current_hedges, config, initial_allocation=False):
+    try:
+        import cvxpy as cp
+    except ImportError:
+        from .scipy_optimizer import optimize_scipy
+        try:
+            return optimize_scipy(mu,covariance,hedge_map,exposure_map,groups,current_equity,current_hedges,config,initial_allocation)
+        except ValueError as exc:
+            raise InfeasiblePortfolio(str(exc)) from exc
     n = len(mu)
     weight = cp.Variable(n)
     h = hedge_map @ weight

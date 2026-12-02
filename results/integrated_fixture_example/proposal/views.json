@@ -1,0 +1,92 @@
+{
+  "available_at": "2026-11-13T21:00:00+00:00",
+  "views": [
+    {
+      "view_id": "eia_crude_inventory:2026-11-13T21:00:00+00:00",
+      "agent_id": "eia_crude_inventory",
+      "assets": {
+        "COP": 0.25,
+        "EOG": 0.25,
+        "OXY": 0.25,
+        "DVN": 0.25,
+        "VLO": -0.5,
+        "MPC": -0.5
+      },
+      "expected_return": 0.0005511647239565631,
+      "sample_std": 0.00673460599263597,
+      "horizon_days": 21,
+      "available_at": "2026-11-13T21:00:00+00:00",
+      "evidence_ids": [
+        "EIA:WCESTUS1:2026-11-06",
+        "returns:COP+EOG+OXY+DVN+VLO+MPC:through:2026-11-10T21:00:00+00:00"
+      ],
+      "evidence_available_at": [
+        "2026-11-13T17:00:00+00:00",
+        "2026-11-10T21:00:00+00:00"
+      ],
+      "gate_passed": true,
+      "origin": "statistical",
+      "model_id": null,
+      "model_training_cutoff": null
+    },
+    {
+      "view_id": "eia_gas_storage:2026-11-13T21:00:00+00:00",
+      "agent_id": "eia_gas_storage",
+      "assets": {
+        "EQT": 1.0,
+        "COP": -0.25,
+        "EOG": -0.25,
+        "OXY": -0.25,
+        "DVN": -0.25
+      },
+      "expected_return": -0.00028672512650131424,
+      "sample_std": 0.011344898505781228,
+      "horizon_days": 21,
+      "available_at": "2026-11-13T21:00:00+00:00",
+      "evidence_ids": [
+        "EIA:NW2_EPG0_SWO_R48_BCF:2026-11-06",
+        "returns:EQT+COP+EOG+OXY+DVN:through:2026-11-10T21:00:00+00:00"
+      ],
+      "evidence_available_at": [
+        "2026-11-13T17:00:00+00:00",
+        "2026-11-10T21:00:00+00:00"
+      ],
+      "gate_passed": true,
+      "origin": "statistical",
+      "model_id": null,
+      "model_training_cutoff": null
+    },
+    {
+      "view_id": "eia_crack_spread:2026-11-13T21:00:00+00:00",
+      "agent_id": "eia_crack_spread",
+      "assets": {
+        "VLO": 0.5,
+        "MPC": 0.5,
+        "XOM": -0.5,
+        "CVX": -0.5
+      },
+      "expected_return": 5.877794673309627e-05,
+      "sample_std": 0.005214318058307897,
+      "horizon_days": 21,
+      "available_at": "2026-11-13T21:00:00+00:00",
+      "evidence_ids": [
+        "EIA:3-2-1 NYH spot (RWTC, EER_EPMRU_PF4_Y35NY_DPG, EER_EPD2DXL0_PF4_Y35NY_DPG):2026-11-11",
+        "returns:VLO+MPC+XOM+CVX:through:2026-11-10T21:00:00+00:00"
+      ],
+      "evidence_available_at": [
+        "2026-11-11T22:00:00+00:00",
+        "2026-11-10T21:00:00+00:00"
+      ],
+      "gate_passed": true,
+      "origin": "statistical",
+      "model_id": null,
+      "model_training_cutoff": null
+    }
+  ],
+  "regime_flags": [],
+  "disagreement": 0.0,
+  "gate_passed": true,
+  "origin": "statistical",
+  "model_id": null,
+  "model_training_cutoff": null
+}

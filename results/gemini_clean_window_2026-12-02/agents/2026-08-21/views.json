@@ -1,0 +1,78 @@
+{
+  "available_at": "2026-08-21T20:00:00+00:00",
+  "views": [
+    {
+      "view_id": "synthesis_wti:2026-08-21T20:00:00+00:00",
+      "agent_id": "synthesis_wti",
+      "assets": {
+        "COP": 0.25,
+        "EOG": 0.25,
+        "OXY": 0.25,
+        "DVN": 0.25,
+        "VLO": -0.5,
+        "MPC": -0.5
+      },
+      "expected_return": -0.00015977163755181848,
+      "sample_std": 0.0014201923337939417,
+      "horizon_days": 21,
+      "available_at": "2026-08-21T20:00:00+00:00",
+      "evidence_ids": [
+        "EIA:CRACK321_NYH:2026-08-20",
+        "EIA:RWTC:2026-08-20",
+        "EIA:WNGSR:2026-08-14",
+        "EIA:WPSR:2026-08-07",
+        "EIA:WPSR:2026-08-14",
+        "returns:USO~COP+EOG+OXY+DVN+VLO+MPC:beta252:through:2026-08-21T20:00:00+00:00"
+      ],
+      "evidence_available_at": [
+        "2026-08-20T21:00:00+00:00",
+        "2026-08-20T21:00:00+00:00",
+        "2026-08-20T14:30:00+00:00",
+        "2026-08-12T14:30:00+00:00",
+        "2026-08-19T14:30:00+00:00",
+        "2026-08-21T20:00:00+00:00"
+      ],
+      "gate_passed": true,
+      "origin": "llm",
+      "model_id": "critic=gemini-3.1-flash-lite;crude_specialist=gemini-3.1-flash-lite;gas_specialist=gemini-3.1-flash-lite;synthesizer=gemini-3.1-flash-lite",
+      "model_training_cutoff": "2026-05-31T23:59:59+00:00"
+    },
+    {
+      "view_id": "synthesis_henry_hub:2026-08-21T20:00:00+00:00",
+      "agent_id": "synthesis_henry_hub",
+      "assets": {
+        "EQT": 1.0,
+        "COP": -0.25,
+        "EOG": -0.25,
+        "OXY": -0.25,
+        "DVN": -0.25
+      },
+      "expected_return": 0.0013602582111687208,
+      "sample_std": 0.0016881889061976059,
+      "horizon_days": 21,
+      "available_at": "2026-08-21T20:00:00+00:00",
+      "evidence_ids": [
+        "EIA:RNGWHHD:2026-08-20",
+        "EIA:WNGSR:2026-08-14",
+        "returns:UNG:vol21:2026-08-21",
+        "returns:UNG~EQT+COP+EOG+OXY+DVN:beta252:through:2026-08-21T20:00:00+00:00"
+      ],
+      "evidence_available_at": [
+        "2026-08-20T21:00:00+00:00",
+        "2026-08-20T14:30:00+00:00",
+        "2026-08-21T20:00:00+00:00",
+        "2026-08-21T20:00:00+00:00"
+      ],
+      "gate_passed": true,
+      "origin": "llm",
+      "model_id": "critic=gemini-3.1-flash-lite;crude_specialist=gemini-3.1-flash-lite;gas_specialist=gemini-3.1-flash-lite;synthesizer=gemini-3.1-flash-lite",
+      "model_training_cutoff": "2026-05-31T23:59:59+00:00"
+    }
+  ],
+  "regime_flags": [],
+  "disagreement": 0.24375000000000002,
+  "gate_passed": true,
+  "origin": "llm",
+  "model_id": "critic=gemini-3.1-flash-lite;crude_specialist=gemini-3.1-flash-lite;gas_specialist=gemini-3.1-flash-lite;synthesizer=gemini-3.1-flash-lite",
+  "model_training_cutoff": "2026-05-31T23:59:59+00:00"
+}

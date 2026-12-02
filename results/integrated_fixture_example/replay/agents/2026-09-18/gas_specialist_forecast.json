@@ -1,0 +1,44 @@
+{
+  "agent_id": "gas_specialist",
+  "commodity": "henry_hub",
+  "decision_at": "2026-09-18T20:00:00+00:00",
+  "model_id": "scripted-specialist",
+  "model_training_cutoff": null,
+  "prompt_version": "gas_specialist_v2",
+  "prompt_sha256": "e8ce6555566f21d0b0d4452f8ceed88953deb212dded0e7a8abb01dd507f2a4f",
+  "packet_sha256": "d8c5a3feb3f13399a86ceb090be599d8701656be920d5fa84c1d49bd0d7c69da",
+  "n_requested": 8,
+  "n_valid": 8,
+  "n_abstain": 0,
+  "rejected": [],
+  "status": "ok",
+  "henry_hub_21d_mean_pct": 0.42398339555196507,
+  "henry_hub_21d_std_pct": 1.5923290722496601,
+  "prob_up": 0.4739557456440997,
+  "share_up": 0.625,
+  "event_probabilities": {
+    "supply_shock": 0.1,
+    "demand_shock": 0.2,
+    "vol_spike": 0.3
+  },
+  "evidence": {
+    "EIA:WNGSR:2026-07-24": "2026-07-30T14:30:00+00:00"
+  },
+  "drivers": [
+    {
+      "evidence_id": "EIA:WNGSR:2026-07-24",
+      "available_at": "2026-07-30T14:30:00+00:00",
+      "bullish": 0,
+      "bearish": 8,
+      "neutral": 0,
+      "claims": [
+        "Stocks moved."
+      ]
+    }
+  ],
+  "provider": "scripted",
+  "temperature": null,
+  "effort": null,
+  "smoke": true,
+  "clean_test": false
+}

@@ -175,7 +175,7 @@ def test_views_need_a_pinned_model_and_a_decision_after_its_cutoff(returns, conf
 
 
 def test_real_runs_refuse_an_unpinned_model_and_label_pre_cutoff_runs(returns, eia):
-    unpinned = load_settings()
+    unpinned = {**load_settings(), **{"provider": None, "model_id": None, "model_training_cutoff": None}}
     stamp = weekly_decisions(returns.index)[-1]
     with pytest.raises(ValueError):
         run_agent(returns, eia, stamp, FakeModel(), unpinned)

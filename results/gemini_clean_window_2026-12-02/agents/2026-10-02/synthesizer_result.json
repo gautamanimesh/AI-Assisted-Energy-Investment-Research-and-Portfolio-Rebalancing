@@ -1,0 +1,78 @@
+{
+  "agent_id": "synthesizer",
+  "decision_at": "2026-10-02T20:00:00+00:00",
+  "model_id": "gemini-3.1-flash-lite",
+  "model_training_cutoff": "2026-05-31T23:59:59Z",
+  "prompt_version": "synthesizer_v2",
+  "prompt_sha256": "1743e0e31f19afcce5d1c35e3755371fbfa1cbdfd9566346f8607845dab102a0",
+  "input_sha256": "fcdf464b3284431ea6335af50f5662ef7f3ff41136c28a0eee82e6b1da40393d",
+  "in_scope": [
+    "wti",
+    "henry_hub"
+  ],
+  "n_requested": 8,
+  "n_valid": 8,
+  "n_abstain": 0,
+  "rejected": [],
+  "status": "ok",
+  "commodities": {
+    "wti": {
+      "mean_pct": -0.340625,
+      "synthesizer_std_pct": 0.04419417382415922,
+      "specialist_mean_pct": -0.32499999999999996,
+      "specialist_std_pct": 0.846421036735602,
+      "combined_std_pct": 0.8475740064611298,
+      "prob_up": 0.47843749999999996,
+      "share_up": 0.0,
+      "evidence": {
+        "EIA:RWTC:2026-10-01": "2026-10-01T21:00:00+00:00",
+        "EIA:WNGSR:2026-09-18": "2026-09-24T14:30:00+00:00",
+        "EIA:WNGSR:2026-09-25": "2026-10-01T14:30:00+00:00",
+        "EIA:WPSR:2026-09-18": "2026-09-23T14:30:00+00:00",
+        "EIA:WPSR:2026-09-25": "2026-09-30T14:30:00+00:00"
+      }
+    },
+    "henry_hub": {
+      "mean_pct": -0.825,
+      "synthesizer_std_pct": 0.0,
+      "specialist_mean_pct": -0.8250000000000001,
+      "specialist_std_pct": 0.1889822365046136,
+      "combined_std_pct": 0.1889822365046136,
+      "prob_up": 0.4575,
+      "share_up": 0.0,
+      "evidence": {
+        "EIA:RNGWHHD:2026-10-01": "2026-10-01T21:00:00+00:00",
+        "EIA:WNGSR:2026-09-18": "2026-09-24T14:30:00+00:00",
+        "EIA:WNGSR:2026-09-25": "2026-10-01T14:30:00+00:00",
+        "returns:UNG:vol21:2026-10-02": "2026-10-02T20:00:00+00:00"
+      }
+    }
+  },
+  "conflict": 0.17500000000000002,
+  "regime_probabilities": {
+    "supply_shock": 0.10305624999999999,
+    "demand_shock": 0.1211375,
+    "vol_spike": 0.20613749999999997,
+    "regional_gas_decoupling": 0.19999999999999998,
+    "oil_equity_decoupling": 0.175
+  },
+  "links": [
+    {
+      "mechanism": "heating_demand",
+      "from_move": "down",
+      "to_commodity": "wti",
+      "effect": "bearish",
+      "share": 0.625,
+      "evidence_ids": [
+        "EIA:WNGSR:2026-09-18",
+        "EIA:WNGSR:2026-09-25"
+      ],
+      "explanations": [
+        "Weakening natural gas demand and strong storage injections imply moderate weather-driven demand, which reduces the bullish pressure on crude-based distillates, reinforcing the bearish outlook for WTI.",
+        "Weakening natural gas demand and rising inventory levels imply a lack of heating-related distillate demand pull, providing marginal downside pressure on WTI beyond inventory-specific data."
+      ]
+    }
+  ],
+  "provider": "gemini",
+  "smoke": false
+}

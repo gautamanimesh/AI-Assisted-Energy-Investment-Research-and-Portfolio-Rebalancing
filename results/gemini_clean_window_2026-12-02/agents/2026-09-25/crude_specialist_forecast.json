@@ -1,0 +1,70 @@
+{
+  "agent_id": "crude_specialist",
+  "commodity": "wti",
+  "decision_at": "2026-09-25T20:00:00+00:00",
+  "model_id": "gemini-3.1-flash-lite",
+  "model_training_cutoff": "2026-05-31T23:59:59Z",
+  "prompt_version": "crude_specialist_v2",
+  "prompt_sha256": "9bf3ebb95a4e250a391741b5ba4bf167054bd09e81e8f968c84b3b5090054c06",
+  "packet_sha256": "503053737d663e3ce474833314893e95042894b4d0a5fce7143649b58217cdbd",
+  "n_requested": 8,
+  "n_valid": 8,
+  "n_abstain": 0,
+  "rejected": [],
+  "status": "ok",
+  "wti_21d_mean_pct": -0.7625,
+  "wti_21d_std_pct": 0.5356904756613522,
+  "prob_up": 0.47,
+  "share_up": 0.125,
+  "event_probabilities": {
+    "supply_shock": 0.10625000000000001,
+    "demand_shock": 0.125,
+    "vol_spike": 0.20625
+  },
+  "evidence": {
+    "EIA:CRACK321_NYH:2026-09-24": "2026-09-24T21:00:00+00:00",
+    "EIA:RWTC:2026-09-24": "2026-09-24T21:00:00+00:00",
+    "EIA:WPSR:2026-09-18": "2026-09-23T14:30:00+00:00"
+  },
+  "drivers": [
+    {
+      "evidence_id": "EIA:WPSR:2026-09-18",
+      "available_at": "2026-09-23T14:30:00+00:00",
+      "bullish": 8,
+      "bearish": 13,
+      "neutral": 0,
+      "claims": [
+        "Cushing crude stocks increased by 2.26 million barrels, signaling localized oversupply.",
+        "Refinery utilization dropped significantly to 94%, reducing immediate demand for crude feedstocks.",
+        "Distillate stocks remain substantially below their 5-year average, providing a structural floor to prices."
+      ]
+    },
+    {
+      "evidence_id": "EIA:CRACK321_NYH:2026-09-24",
+      "available_at": "2026-09-24T21:00:00+00:00",
+      "bullish": 7,
+      "bearish": 0,
+      "neutral": 0,
+      "claims": [
+        "Strong 3-2-1 crack spreads indicate robust demand for refined products.",
+        "Crack spread remains robust at 74.48 USD/bbl",
+        "High crack spreads indicate continued strength in product demand."
+      ]
+    },
+    {
+      "evidence_id": "EIA:RWTC:2026-09-24",
+      "available_at": "2026-09-24T21:00:00+00:00",
+      "bullish": 1,
+      "bearish": 0,
+      "neutral": 0,
+      "claims": [
+        "WTI spot price has shown high momentum with a 14.28% 21-day change leading into the decision date."
+      ]
+    }
+  ],
+  "provider": "gemini",
+  "temperature": null,
+  "effort": null,
+  "smoke": false,
+  "clean_test": true
+}

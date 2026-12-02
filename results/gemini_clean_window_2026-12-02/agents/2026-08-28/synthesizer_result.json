@@ -1,0 +1,44 @@
+{
+  "agent_id": "synthesizer",
+  "decision_at": "2026-08-28T20:00:00+00:00",
+  "model_id": "gemini-3.1-flash-lite",
+  "model_training_cutoff": "2026-05-31T23:59:59Z",
+  "prompt_version": "synthesizer_v2",
+  "prompt_sha256": "1743e0e31f19afcce5d1c35e3755371fbfa1cbdfd9566346f8607845dab102a0",
+  "input_sha256": "71c55e513cfeab99df5fe61a428eae94e40a47bd989a67e01492fbfe2d37d5c6",
+  "in_scope": [
+    "wti"
+  ],
+  "n_requested": 8,
+  "n_valid": 8,
+  "n_abstain": 0,
+  "rejected": [],
+  "status": "ok",
+  "commodities": {
+    "wti": {
+      "mean_pct": -0.625,
+      "synthesizer_std_pct": 0.0,
+      "specialist_mean_pct": -0.625,
+      "specialist_std_pct": 0.5777110004145671,
+      "combined_std_pct": 0.5777110004145671,
+      "prob_up": 0.4666666666666666,
+      "share_up": 0.0,
+      "evidence": {
+        "EIA:RWTC:2026-08-27": "2026-08-27T21:00:00+00:00",
+        "EIA:WPSR:2026-08-07": "2026-08-12T14:30:00+00:00",
+        "EIA:WPSR:2026-08-21": "2026-08-26T14:30:00+00:00"
+      }
+    }
+  },
+  "conflict": 0.3125,
+  "regime_probabilities": {
+    "supply_shock": 0.09166666666666667,
+    "demand_shock": 0.11333333333333334,
+    "vol_spike": 0.18333333333333335,
+    "regional_gas_decoupling": 0.19375,
+    "oil_equity_decoupling": 0.2
+  },
+  "links": [],
+  "provider": "gemini",
+  "smoke": false
+}

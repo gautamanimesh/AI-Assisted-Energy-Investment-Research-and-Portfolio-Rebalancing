@@ -1,0 +1,76 @@
+{
+  "agent_id": "synthesizer",
+  "decision_at": "2026-08-21T20:00:00+00:00",
+  "model_id": "gemini-3.1-flash-lite",
+  "model_training_cutoff": "2026-05-31T23:59:59Z",
+  "prompt_version": "synthesizer_v2",
+  "prompt_sha256": "1743e0e31f19afcce5d1c35e3755371fbfa1cbdfd9566346f8607845dab102a0",
+  "input_sha256": "b82354b01a3d0ab02235310065dcca33b3344c651ba680ed652d9c27c22364e2",
+  "in_scope": [
+    "wti",
+    "henry_hub"
+  ],
+  "n_requested": 8,
+  "n_valid": 8,
+  "n_abstain": 0,
+  "rejected": [],
+  "status": "ok",
+  "commodities": {
+    "wti": {
+      "mean_pct": -0.16875,
+      "synthesizer_std_pct": 0.2404423007708918,
+      "specialist_mean_pct": -0.50625,
+      "specialist_std_pct": 0.6061809607228333,
+      "combined_std_pct": 0.6521256452117622,
+      "prob_up": 0.51125,
+      "share_up": 0.25,
+      "evidence": {
+        "EIA:CRACK321_NYH:2026-08-20": "2026-08-20T21:00:00+00:00",
+        "EIA:RWTC:2026-08-20": "2026-08-20T21:00:00+00:00",
+        "EIA:WNGSR:2026-08-14": "2026-08-20T14:30:00+00:00",
+        "EIA:WPSR:2026-08-07": "2026-08-12T14:30:00+00:00",
+        "EIA:WPSR:2026-08-14": "2026-08-19T14:30:00+00:00"
+      }
+    },
+    "henry_hub": {
+      "mean_pct": 0.80575,
+      "synthesizer_std_pct": 0.004949747468305838,
+      "specialist_mean_pct": 0.80625,
+      "specialist_std_pct": 0.34686092313779016,
+      "combined_std_pct": 0.3468962380885673,
+      "prob_up": 0.52209375,
+      "share_up": 1.0,
+      "evidence": {
+        "EIA:RNGWHHD:2026-08-20": "2026-08-20T21:00:00+00:00",
+        "EIA:WNGSR:2026-08-14": "2026-08-20T14:30:00+00:00",
+        "returns:UNG:vol21:2026-08-21": "2026-08-21T20:00:00+00:00"
+      }
+    }
+  },
+  "conflict": 0.24375000000000002,
+  "regime_probabilities": {
+    "supply_shock": 0.125,
+    "demand_shock": 0.14925,
+    "vol_spike": 0.211,
+    "regional_gas_decoupling": 0.14375,
+    "oil_equity_decoupling": 0.125
+  },
+  "links": [
+    {
+      "mechanism": "heating_demand",
+      "from_move": "up",
+      "to_commodity": "wti",
+      "effect": "bullish",
+      "share": 0.875,
+      "evidence_ids": [
+        "EIA:WNGSR:2026-08-14"
+      ],
+      "explanations": [
+        "Tightening natural gas balances, as evidenced by lower-than-mean storage injections, imply an increase in gas demand that historically correlates with increased demand for distillate-based heating fuels, providing a bullish tailwind for WTI.",
+        "Tightening gas storage balances indicate potential for higher demand for heating fuels, which exerts upward pressure on WTI prices via the heating demand link."
+      ]
+    }
+  ],
+  "provider": "gemini",
+  "smoke": false
+}

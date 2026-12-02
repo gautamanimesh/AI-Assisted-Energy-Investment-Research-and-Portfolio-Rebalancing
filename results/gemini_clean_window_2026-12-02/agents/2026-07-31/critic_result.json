@@ -1,0 +1,49 @@
+{
+  "agent_id": "critic",
+  "decision_at": "2026-07-31T20:00:00+00:00",
+  "model_id": "gemini-3.1-flash-lite",
+  "model_training_cutoff": "2026-05-31T23:59:59Z",
+  "prompt_version": "critic_v2",
+  "prompt_sha256": "0abdda0a4a522339c69d3fe7f04c273182f38a4b0b780a4292a39afcfbd3b204",
+  "input_sha256": "c86e3f54baa87a52df783a551e2972760747fd673f6ace728092e75c5be11dc8",
+  "n_requested": 5,
+  "n_valid": 5,
+  "rejected": [],
+  "status": "ok",
+  "verdicts": {
+    "wti": {
+      "decision": "flag",
+      "share_drop": 0.0,
+      "share_flag_or_drop": 1.0,
+      "code_problems": [],
+      "objections": [
+        "The claim regarding refinery utilization (97.2%) is presented as evidence for robust crude demand, but this is a static metric that does not inherently imply future tightening without assessing refined product stock draws, and the linkage to 'heating_demand' is conceptually weak for July as there is no seasonal heating demand during this period.",
+        "The evidence does not substantiate the link between Henry Hub spot price movements and WTI prices; the claim that negative Henry Hub momentum reduces demand for crude-based heating fuels is theoretically weak and lacks empirical support.",
+        "The claim regarding Henry Hub price weakness as a leading indicator for WTI demand via the heating_demand link is fundamentally flawed for a late-July forecast; heating demand is seasonally negligible in the Northern Hemisphere at this time of year."
+      ],
+      "unsupported_evidence_ids": {},
+      "mismatched_numbers": {},
+      "unsupported_links": {
+        "heating_demand": 5
+      }
+    },
+    "henry_hub": {
+      "decision": "flag",
+      "share_drop": 0.0,
+      "share_flag_or_drop": 0.6,
+      "code_problems": [],
+      "objections": [
+        "The view claims a 'consistent deceleration' in weekly storage builds, yet providing only a single week's data point (28 Bcf) is insufficient to establish a trend of 'consistent' deceleration. Furthermore, while the claim notes a 'significant reduction in supply surplus', it does not address that the storage levels remain 6.426% above the 5-year mean, indicating that the market is still net-long co",
+        "The claim regarding a 'significant reduction in supply surplus' is contradicted by the storage data which shows the gas_storage_lower48 net_change_vs_5yr_same_week_mean_bcf is positive (1.4 Bcf), indicating that storage injections remain above the five-year average.",
+        "The claim that the weekly storage injection of 28 Bcf indicates market tightening is weak evidence; the data explicitly states the storage level is 6.426% above the 5-year same-week mean, suggesting a persistent surplus rather than a tightening trend."
+      ],
+      "unsupported_evidence_ids": {
+        "EIA:WNGSR:2026-07-24": 1
+      },
+      "mismatched_numbers": {},
+      "unsupported_links": {}
+    }
+  },
+  "provider": "gemini",
+  "smoke": false
+}

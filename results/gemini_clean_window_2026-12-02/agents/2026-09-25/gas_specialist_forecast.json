@@ -1,0 +1,72 @@
+{
+  "agent_id": "gas_specialist",
+  "commodity": "henry_hub",
+  "decision_at": "2026-09-25T20:00:00+00:00",
+  "model_id": "gemini-3.1-flash-lite",
+  "model_training_cutoff": "2026-05-31T23:59:59Z",
+  "prompt_version": "gas_specialist_v2",
+  "prompt_sha256": "e8ce6555566f21d0b0d4452f8ceed88953deb212dded0e7a8abb01dd507f2a4f",
+  "packet_sha256": "edc4ac037b6cbaedb04915ddb7a6c3c9c25d81d351a872f47f7d3b5ad548da01",
+  "n_requested": 8,
+  "n_valid": 8,
+  "n_abstain": 0,
+  "rejected": [],
+  "status": "ok",
+  "henry_hub_21d_mean_pct": 0.0062500000000000056,
+  "henry_hub_21d_std_pct": 0.9431851431642222,
+  "prob_up": 0.475,
+  "share_up": 0.5,
+  "event_probabilities": {
+    "supply_shock": 0.1,
+    "demand_shock": 0.11875,
+    "vol_spike": 0.25
+  },
+  "evidence": {
+    "EIA:RNGWHHD:2026-09-24": "2026-09-24T21:00:00+00:00",
+    "EIA:WNGSR:2026-09-18": "2026-09-24T14:30:00+00:00",
+    "returns:UNG:vol21:2026-09-25": "2026-09-25T20:00:00+00:00"
+  },
+  "drivers": [
+    {
+      "evidence_id": "EIA:WNGSR:2026-09-18",
+      "available_at": "2026-09-24T14:30:00+00:00",
+      "bullish": 1,
+      "bearish": 9,
+      "neutral": 0,
+      "claims": [
+        "Continuous storage builds indicate healthy supply levels.",
+        "Weekly storage build of 53 Bcf suggests healthy supply availability.",
+        "Storage is 3.318% above the 5-year same-week mean."
+      ]
+    },
+    {
+      "evidence_id": "EIA:RNGWHHD:2026-09-24",
+      "available_at": "2026-09-24T21:00:00+00:00",
+      "bullish": 5,
+      "bearish": 3,
+      "neutral": 0,
+      "claims": [
+        "Strong 21-day momentum in Henry Hub spot prices.",
+        "Recent short-term price momentum (11.11% over 21 sessions) may face exhaustion.",
+        "Strong short-term price momentum with 11.11% gain in 21 trading days."
+      ]
+    },
+    {
+      "evidence_id": "returns:UNG:vol21:2026-09-25",
+      "available_at": "2026-09-25T20:00:00+00:00",
+      "bullish": 0,
+      "bearish": 0,
+      "neutral": 5,
+      "claims": [
+        "High realized volatility of 39.66% indicates potential for significant price swings.",
+        "High realized volatility at 39.66% annualised.",
+        "High annualized volatility of 39.66% indicates heightened uncertainty in the current market environment."
+      ]
+    }
+  ],
+  "provider": "gemini",
+  "temperature": null,
+  "effort": null,
+  "smoke": false,
+  "clean_test": true
+}

@@ -1,0 +1,1073 @@
+{
+  "decision_at": "2026-09-18T20:00:00+00:00",
+  "mode": "fixture",
+  "model_id": "SCRIPTED",
+  "model_training_cutoff": null,
+  "clean_test": false,
+  "status": "scripted_no_views",
+  "packets": {
+    "oil": {
+      "prompt_version": "crude_specialist_v2",
+      "decision_at": "2026-09-18T20:00:00+00:00",
+      "decision_date_new_york": "2026-09-18",
+      "horizon_trading_days": 21,
+      "items": [
+        {
+          "id": "EIA:WPSR:2026-07-24",
+          "source": "EIA Weekly Petroleum Status Report",
+          "week_ending": "2026-07-24",
+          "available_at": "2026-07-29T14:30:00+00:00",
+          "values": {
+            "crude_stocks_ex_spr": {
+              "series_id": "WCESTUS1",
+              "unit": "thousand bbl",
+              "value": 404508.0,
+              "change_1w": -7167.0
+            },
+            "crude_stocks_cushing": {
+              "series_id": "W_EPC0_SAX_YCUOK_MBBL",
+              "unit": "thousand bbl",
+              "value": 18599.0,
+              "change_1w": -771.0
+            },
+            "gasoline_stocks": {
+              "series_id": "WGTSTUS1",
+              "unit": "thousand bbl",
+              "value": 211301.0,
+              "change_1w": 7.0
+            },
+            "distillate_stocks": {
+              "series_id": "WDISTUS1",
+              "unit": "thousand bbl",
+              "value": 110632.0,
+              "change_1w": 1062.0
+            },
+            "crude_production": {
+              "series_id": "WCRFPUS2",
+              "unit": "thousand bbl/day",
+              "value": 13796.0,
+              "change_1w": -2.0
+            },
+            "refinery_utilization": {
+              "series_id": "WPULEUS3",
+              "unit": "percent",
+              "value": 97.2,
+              "change_1w": 1.1
+            }
+          }
+        },
+        {
+          "id": "EIA:WPSR:2026-07-31",
+          "source": "EIA Weekly Petroleum Status Report",
+          "week_ending": "2026-07-31",
+          "available_at": "2026-08-05T14:30:00+00:00",
+          "values": {
+            "crude_stocks_ex_spr": {
+              "series_id": "WCESTUS1",
+              "unit": "thousand bbl",
+              "value": 406987.0,
+              "change_1w": 2479.0
+            },
+            "crude_stocks_cushing": {
+              "series_id": "W_EPC0_SAX_YCUOK_MBBL",
+              "unit": "thousand bbl",
+              "value": 20955.0,
+              "change_1w": 2356.0
+            },
+            "gasoline_stocks": {
+              "series_id": "WGTSTUS1",
+              "unit": "thousand bbl",
+              "value": 209658.0,
+              "change_1w": -1643.0
+            },
+            "distillate_stocks": {
+              "series_id": "WDISTUS1",
+              "unit": "thousand bbl",
+              "value": 107159.0,
+              "change_1w": -3473.0
+            },
+            "crude_production": {
+              "series_id": "WCRFPUS2",
+              "unit": "thousand bbl/day",
+              "value": 13804.0,
+              "change_1w": 8.0
+            },
+            "refinery_utilization": {
+              "series_id": "WPULEUS3",
+              "unit": "percent",
+              "value": 96.5,
+              "change_1w": -0.7
+            }
+          }
+        },
+        {
+          "id": "EIA:WPSR:2026-08-07",
+          "source": "EIA Weekly Petroleum Status Report",
+          "week_ending": "2026-08-07",
+          "available_at": "2026-08-12T14:30:00+00:00",
+          "values": {
+            "crude_stocks_ex_spr": {
+              "series_id": "WCESTUS1",
+              "unit": "thousand bbl",
+              "value": 424410.0,
+              "change_1w": 17423.0
+            },
+            "crude_stocks_cushing": {
+              "series_id": "W_EPC0_SAX_YCUOK_MBBL",
+              "unit": "thousand bbl",
+              "value": 22566.0,
+              "change_1w": 1611.0
+            },
+            "gasoline_stocks": {
+              "series_id": "WGTSTUS1",
+              "unit": "thousand bbl",
+              "value": 208690.0,
+              "change_1w": -968.0
+            },
+            "distillate_stocks": {
+              "series_id": "WDISTUS1",
+              "unit": "thousand bbl",
+              "value": 107149.0,
+              "change_1w": -10.0
+            },
+            "crude_production": {
+              "series_id": "WCRFPUS2",
+              "unit": "thousand bbl/day",
+              "value": 13805.0,
+              "change_1w": 1.0
+            },
+            "refinery_utilization": {
+              "series_id": "WPULEUS3",
+              "unit": "percent",
+              "value": 96.2,
+              "change_1w": -0.3
+            }
+          }
+        },
+        {
+          "id": "EIA:WPSR:2026-08-14",
+          "source": "EIA Weekly Petroleum Status Report",
+          "week_ending": "2026-08-14",
+          "available_at": "2026-08-19T14:30:00+00:00",
+          "values": {
+            "crude_stocks_ex_spr": {
+              "series_id": "WCESTUS1",
+              "unit": "thousand bbl",
+              "value": 428815.0,
+              "change_1w": 4405.0
+            },
+            "crude_stocks_cushing": {
+              "series_id": "W_EPC0_SAX_YCUOK_MBBL",
+              "unit": "thousand bbl",
+              "value": 21252.0,
+              "change_1w": -1314.0
+            },
+            "gasoline_stocks": {
+              "series_id": "WGTSTUS1",
+              "unit": "thousand bbl",
+              "value": 209378.0,
+              "change_1w": 688.0
+            },
+            "distillate_stocks": {
+              "series_id": "WDISTUS1",
+              "unit": "thousand bbl",
+              "value": 105619.0,
+              "change_1w": -1530.0
+            },
+            "crude_production": {
+              "series_id": "WCRFPUS2",
+              "unit": "thousand bbl/day",
+              "value": 13830.0,
+              "change_1w": 25.0
+            },
+            "refinery_utilization": {
+              "series_id": "WPULEUS3",
+              "unit": "percent",
+              "value": 97.2,
+              "change_1w": 1.0
+            }
+          }
+        },
+        {
+          "id": "EIA:WPSR:2026-08-21",
+          "source": "EIA Weekly Petroleum Status Report",
+          "week_ending": "2026-08-21",
+          "available_at": "2026-08-26T14:30:00+00:00",
+          "values": {
+            "crude_stocks_ex_spr": {
+              "series_id": "WCESTUS1",
+              "unit": "thousand bbl",
+              "value": 428910.0,
+              "change_1w": 95.0
+            },
+            "crude_stocks_cushing": {
+              "series_id": "W_EPC0_SAX_YCUOK_MBBL",
+              "unit": "thousand bbl",
+              "value": 22428.0,
+              "change_1w": 1176.0
+            },
+            "gasoline_stocks": {
+              "series_id": "WGTSTUS1",
+              "unit": "thousand bbl",
+              "value": 206842.0,
+              "change_1w": -2536.0
+            },
+            "distillate_stocks": {
+              "series_id": "WDISTUS1",
+              "unit": "thousand bbl",
+              "value": 103391.0,
+              "change_1w": -2228.0
+            },
+            "crude_production": {
+              "series_id": "WCRFPUS2",
+              "unit": "thousand bbl/day",
+              "value": 13843.0,
+              "change_1w": 13.0
+            },
+            "refinery_utilization": {
+              "series_id": "WPULEUS3",
+              "unit": "percent",
+              "value": 97.4,
+              "change_1w": 0.2
+            }
+          }
+        },
+        {
+          "id": "EIA:WPSR:2026-08-28",
+          "source": "EIA Weekly Petroleum Status Report",
+          "week_ending": "2026-08-28",
+          "available_at": "2026-09-02T14:30:00+00:00",
+          "values": {
+            "crude_stocks_ex_spr": {
+              "series_id": "WCESTUS1",
+              "unit": "thousand bbl",
+              "value": 424460.0,
+              "change_1w": -4450.0
+            },
+            "crude_stocks_cushing": {
+              "series_id": "W_EPC0_SAX_YCUOK_MBBL",
+              "unit": "thousand bbl",
+              "value": 22508.0,
+              "change_1w": 80.0
+            },
+            "gasoline_stocks": {
+              "series_id": "WGTSTUS1",
+              "unit": "thousand bbl",
+              "value": 205669.0,
+              "change_1w": -1173.0
+            },
+            "distillate_stocks": {
+              "series_id": "WDISTUS1",
+              "unit": "thousand bbl",
+              "value": 104187.0,
+              "change_1w": 796.0
+            },
+            "crude_production": {
+              "series_id": "WCRFPUS2",
+              "unit": "thousand bbl/day",
+              "value": 13862.0,
+              "change_1w": 19.0
+            },
+            "refinery_utilization": {
+              "series_id": "WPULEUS3",
+              "unit": "percent",
+              "value": 98.0,
+              "change_1w": 0.6
+            }
+          }
+        },
+        {
+          "id": "EIA:WPSR:2026-09-04",
+          "source": "EIA Weekly Petroleum Status Report",
+          "week_ending": "2026-09-04",
+          "available_at": "2026-09-11T16:00:00+00:00",
+          "values": {
+            "crude_stocks_ex_spr": {
+              "series_id": "WCESTUS1",
+              "unit": "thousand bbl",
+              "value": 424069.0,
+              "change_1w": -391.0
+            },
+            "crude_stocks_cushing": {
+              "series_id": "W_EPC0_SAX_YCUOK_MBBL",
+              "unit": "thousand bbl",
+              "value": 21824.0,
+              "change_1w": -684.0
+            },
+            "gasoline_stocks": {
+              "series_id": "WGTSTUS1",
+              "unit": "thousand bbl",
+              "value": 206938.0,
+              "change_1w": 1269.0
+            },
+            "distillate_stocks": {
+              "series_id": "WDISTUS1",
+              "unit": "thousand bbl",
+              "value": 106274.0,
+              "change_1w": 2087.0
+            },
+            "crude_production": {
+              "series_id": "WCRFPUS2",
+              "unit": "thousand bbl/day",
+              "value": 13947.0,
+              "change_1w": 85.0
+            },
+            "refinery_utilization": {
+              "series_id": "WPULEUS3",
+              "unit": "percent",
+              "value": 97.8,
+              "change_1w": -0.2
+            }
+          }
+        },
+        {
+          "id": "EIA:WPSR:2026-09-11",
+          "source": "EIA Weekly Petroleum Status Report",
+          "week_ending": "2026-09-11",
+          "available_at": "2026-09-16T14:30:00+00:00",
+          "values": {
+            "crude_stocks_ex_spr": {
+              "series_id": "WCESTUS1",
+              "unit": "thousand bbl",
+              "value": 423429.0,
+              "change_1w": -640.0
+            },
+            "crude_stocks_cushing": {
+              "series_id": "W_EPC0_SAX_YCUOK_MBBL",
+              "unit": "thousand bbl",
+              "value": 21482.0,
+              "change_1w": -342.0
+            },
+            "gasoline_stocks": {
+              "series_id": "WGTSTUS1",
+              "unit": "thousand bbl",
+              "value": 207732.0,
+              "change_1w": 794.0
+            },
+            "distillate_stocks": {
+              "series_id": "WDISTUS1",
+              "unit": "thousand bbl",
+              "value": 107859.0,
+              "change_1w": 1585.0
+            },
+            "crude_production": {
+              "series_id": "WCRFPUS2",
+              "unit": "thousand bbl/day",
+              "value": 13944.0,
+              "change_1w": -3.0
+            },
+            "refinery_utilization": {
+              "series_id": "WPULEUS3",
+              "unit": "percent",
+              "value": 96.8,
+              "change_1w": -1.0
+            }
+          },
+          "pct_vs_5yr_same_week_mean": {
+            "crude_stocks_ex_spr": 0.79,
+            "crude_stocks_cushing": -18.133,
+            "gasoline_stocks": -4.776,
+            "distillate_stocks": -13.056
+          }
+        },
+        {
+          "id": "EIA:RWTC:2026-09-17",
+          "source": "EIA daily prices",
+          "series": "wti_spot",
+          "unit": "USD/bbl",
+          "date": "2026-09-17",
+          "available_at": "2026-09-17T21:00:00+00:00",
+          "value": 103.21,
+          "change_unit": "percent",
+          "change_5_obs": -0.35,
+          "change_21_obs": 19.35
+        },
+        {
+          "id": "EIA:RBRTE:2026-09-17",
+          "source": "EIA daily prices",
+          "series": "brent_spot",
+          "unit": "USD/bbl",
+          "date": "2026-09-17",
+          "available_at": "2026-09-17T21:00:00+00:00",
+          "value": 121.18,
+          "change_unit": "percent",
+          "change_5_obs": 0.17,
+          "change_21_obs": 27.17
+        },
+        {
+          "id": "EIA:CRACK321_NYH:2026-09-17",
+          "source": "EIA daily prices",
+          "series": "crack_321_nyh_spot",
+          "unit": "USD/bbl",
+          "date": "2026-09-17",
+          "available_at": "2026-09-17T21:00:00+00:00",
+          "value": 68.934,
+          "change_unit": "USD/bbl",
+          "change_5_obs": 2.992,
+          "change_21_obs": -2.394
+        },
+        {
+          "id": "returns:USO:vol21:2026-09-18",
+          "source": "adjusted ETF returns",
+          "series": "USO realised volatility over the last 21 sessions",
+          "unit": "percent",
+          "available_at": "2026-09-18T20:00:00+00:00",
+          "annualised_pct": 42.17,
+          "typical_21_session_move_pct": 12.17
+        }
+      ],
+      "not_in_packet": [
+        "WTI_C1_C2_LOG: no value published in the last 7 days",
+        "EIA weekly commentary text (not collected yet)",
+        "news headlines (none archived in the 7 days before the decision)"
+      ]
+    },
+    "gas": {
+      "prompt_version": "gas_specialist_v2",
+      "decision_at": "2026-09-18T20:00:00+00:00",
+      "decision_date_new_york": "2026-09-18",
+      "horizon_trading_days": 21,
+      "items": [
+        {
+          "id": "EIA:WNGSR:2026-07-24",
+          "source": "EIA Weekly Natural Gas Storage Report",
+          "week_ending": "2026-07-24",
+          "available_at": "2026-07-30T14:30:00+00:00",
+          "values": {
+            "gas_storage_lower48": {
+              "series_id": "NW2_EPG0_SWO_R48_BCF",
+              "unit": "Bcf",
+              "value": 3084.0,
+              "net_change_1w": 28.0
+            }
+          }
+        },
+        {
+          "id": "EIA:WNGSR:2026-07-31",
+          "source": "EIA Weekly Natural Gas Storage Report",
+          "week_ending": "2026-07-31",
+          "available_at": "2026-08-06T14:30:00+00:00",
+          "values": {
+            "gas_storage_lower48": {
+              "series_id": "NW2_EPG0_SWO_R48_BCF",
+              "unit": "Bcf",
+              "value": 3117.0,
+              "net_change_1w": 33.0
+            }
+          }
+        },
+        {
+          "id": "EIA:WNGSR:2026-08-07",
+          "source": "EIA Weekly Natural Gas Storage Report",
+          "week_ending": "2026-08-07",
+          "available_at": "2026-08-13T14:30:00+00:00",
+          "values": {
+            "gas_storage_lower48": {
+              "series_id": "NW2_EPG0_SWO_R48_BCF",
+              "unit": "Bcf",
+              "value": 3153.0,
+              "net_change_1w": 36.0
+            }
+          }
+        },
+        {
+          "id": "EIA:WNGSR:2026-08-14",
+          "source": "EIA Weekly Natural Gas Storage Report",
+          "week_ending": "2026-08-14",
+          "available_at": "2026-08-20T14:30:00+00:00",
+          "values": {
+            "gas_storage_lower48": {
+              "series_id": "NW2_EPG0_SWO_R48_BCF",
+              "unit": "Bcf",
+              "value": 3169.0,
+              "net_change_1w": 16.0
+            }
+          }
+        },
+        {
+          "id": "EIA:WNGSR:2026-08-21",
+          "source": "EIA Weekly Natural Gas Storage Report",
+          "week_ending": "2026-08-21",
+          "available_at": "2026-08-27T14:30:00+00:00",
+          "values": {
+            "gas_storage_lower48": {
+              "series_id": "NW2_EPG0_SWO_R48_BCF",
+              "unit": "Bcf",
+              "value": 3184.0,
+              "net_change_1w": 15.0
+            }
+          }
+        },
+        {
+          "id": "EIA:WNGSR:2026-08-28",
+          "source": "EIA Weekly Natural Gas Storage Report",
+          "week_ending": "2026-08-28",
+          "available_at": "2026-09-03T14:30:00+00:00",
+          "values": {
+            "gas_storage_lower48": {
+              "series_id": "NW2_EPG0_SWO_R48_BCF",
+              "unit": "Bcf",
+              "value": 3214.0,
+              "net_change_1w": 30.0
+            }
+          }
+        },
+        {
+          "id": "EIA:WNGSR:2026-09-04",
+          "source": "EIA Weekly Natural Gas Storage Report",
+          "week_ending": "2026-09-04",
+          "available_at": "2026-09-11T16:00:00+00:00",
+          "values": {
+            "gas_storage_lower48": {
+              "series_id": "NW2_EPG0_SWO_R48_BCF",
+              "unit": "Bcf",
+              "value": 3254.0,
+              "net_change_1w": 40.0
+            }
+          }
+        },
+        {
+          "id": "EIA:WNGSR:2026-09-11",
+          "source": "EIA Weekly Natural Gas Storage Report",
+          "week_ending": "2026-09-11",
+          "available_at": "2026-09-17T14:30:00+00:00",
+          "values": {
+            "gas_storage_lower48": {
+              "series_id": "NW2_EPG0_SWO_R48_BCF",
+              "unit": "Bcf",
+              "value": 3298.0,
+              "net_change_1w": 44.0
+            }
+          },
+          "pct_vs_5yr_same_week_mean": 4.038,
+          "net_change_vs_5yr_same_week_mean_bcf": -29.0
+        },
+        {
+          "id": "EIA:RNGWHHD:2026-09-17",
+          "source": "EIA daily prices",
+          "series": "henry_hub_spot",
+          "unit": "USD/MMBtu",
+          "date": "2026-09-17",
+          "available_at": "2026-09-17T21:00:00+00:00",
+          "value": 2.9,
+          "change_unit": "percent",
+          "change_5_obs": 5.07,
+          "change_21_obs": 2.84
+        },
+        {
+          "id": "returns:UNG:vol21:2026-09-18",
+          "source": "adjusted ETF returns",
+          "series": "UNG realised volatility over the last 21 sessions",
+          "unit": "percent",
+          "available_at": "2026-09-18T20:00:00+00:00",
+          "annualised_pct": 23.61,
+          "typical_21_session_move_pct": 6.82
+        }
+      ],
+      "not_in_packet": [
+        "NG_C1_C2_LOG: no value published in the last 7 days",
+        "weather forecasts and heating or cooling degree days (not collected)",
+        "LNG export and feedgas flows (not collected)",
+        "gas production data (not collected)",
+        "news headlines (none archived in the 7 days before the decision)"
+      ]
+    }
+  },
+  "trace": [
+    {
+      "role": "oil specialist (WTI)",
+      "requested": 8,
+      "valid": 8,
+      "samples": [
+        {
+          "sample": 0,
+          "accepted": true,
+          "answer": {
+            "expected_pct": -1.9598970188286025,
+            "prob_up": 0.34540753910032546,
+            "bull_case": "Cushing draws.",
+            "bear_case": "Crude builds.",
+            "evidence_ids": [
+              "EIA:WPSR:2026-07-24"
+            ]
+          }
+        },
+        {
+          "sample": 1,
+          "accepted": true,
+          "answer": {
+            "expected_pct": -1.7152112720560524,
+            "prob_up": 0.41584280129323764,
+            "bull_case": "Cushing draws.",
+            "bear_case": "Crude builds.",
+            "evidence_ids": [
+              "EIA:WPSR:2026-07-24"
+            ]
+          }
+        },
+        {
+          "sample": 2,
+          "accepted": true,
+          "answer": {
+            "expected_pct": 0.8308631527943213,
+            "prob_up": 0.4602862917878009,
+            "bull_case": "Cushing draws.",
+            "bear_case": "Crude builds.",
+            "evidence_ids": [
+              "EIA:WPSR:2026-07-24"
+            ]
+          }
+        },
+        {
+          "sample": 3,
+          "accepted": true,
+          "answer": {
+            "expected_pct": 0.7806590839293546,
+            "prob_up": 0.5966397681403263,
+            "bull_case": "Cushing draws.",
+            "bear_case": "Crude builds.",
+            "evidence_ids": [
+              "EIA:WPSR:2026-07-24"
+            ]
+          }
+        },
+        {
+          "sample": 4,
+          "accepted": true,
+          "answer": {
+            "expected_pct": 0.619849694550028,
+            "prob_up": 0.5135496913116444,
+            "bull_case": "Cushing draws.",
+            "bear_case": "Crude builds.",
+            "evidence_ids": [
+              "EIA:WPSR:2026-07-24"
+            ]
+          }
+        },
+        {
+          "sample": 5,
+          "accepted": true,
+          "answer": {
+            "expected_pct": 2.072849036259951,
+            "prob_up": 0.4160207390709372,
+            "bull_case": "Cushing draws.",
+            "bear_case": "Crude builds.",
+            "evidence_ids": [
+              "EIA:WPSR:2026-07-24"
+            ]
+          }
+        },
+        {
+          "sample": 6,
+          "accepted": true,
+          "answer": {
+            "expected_pct": -3.431279059216338,
+            "prob_up": 0.5178632632016084,
+            "bull_case": "Cushing draws.",
+            "bear_case": "Crude builds.",
+            "evidence_ids": [
+              "EIA:WPSR:2026-07-24"
+            ]
+          }
+        },
+        {
+          "sample": 7,
+          "accepted": true,
+          "answer": {
+            "expected_pct": -1.4226923277913324,
+            "prob_up": 0.5825357694101634,
+            "bull_case": "Cushing draws.",
+            "bear_case": "Crude builds.",
+            "evidence_ids": [
+              "EIA:WPSR:2026-07-24"
+            ]
+          }
+        }
+      ],
+      "prompt_sha256": "9bf3ebb95a4e250a391741b5ba4bf167054bd09e81e8f968c84b3b5090054c06"
+    },
+    {
+      "role": "gas specialist (Henry Hub)",
+      "requested": 8,
+      "valid": 8,
+      "samples": [
+        {
+          "sample": 0,
+          "accepted": true,
+          "answer": {
+            "expected_pct": 1.9903834687376154,
+            "prob_up": 0.5146472576471236,
+            "bull_case": "Cushing draws.",
+            "bear_case": "Crude builds.",
+            "evidence_ids": [
+              "EIA:WNGSR:2026-07-24"
+            ]
+          }
+        },
+        {
+          "sample": 1,
+          "accepted": true,
+          "answer": {
+            "expected_pct": -1.4299808356610888,
+            "prob_up": 0.492785051392565,
+            "bull_case": "Cushing draws.",
+            "bear_case": "Crude builds.",
+            "evidence_ids": [
+              "EIA:WNGSR:2026-07-24"
+            ]
+          }
+        },
+        {
+          "sample": 2,
+          "accepted": true,
+          "answer": {
+            "expected_pct": 1.3948441792309736,
+            "prob_up": 0.44623665871232177,
+            "bull_case": "Cushing draws.",
+            "bear_case": "Crude builds.",
+            "evidence_ids": [
+              "EIA:WNGSR:2026-07-24"
+            ]
+          }
+        },
+        {
+          "sample": 3,
+          "accepted": true,
+          "answer": {
+            "expected_pct": -1.5076740396642434,
+            "prob_up": 0.5245893927664734,
+            "bull_case": "Cushing draws.",
+            "bear_case": "Crude builds.",
+            "evidence_ids": [
+              "EIA:WNGSR:2026-07-24"
+            ]
+          }
+        },
+        {
+          "sample": 4,
+          "accepted": true,
+          "answer": {
+            "expected_pct": 0.14858696311082964,
+            "prob_up": 0.47644990089832284,
+            "bull_case": "Cushing draws.",
+            "bear_case": "Crude builds.",
+            "evidence_ids": [
+              "EIA:WNGSR:2026-07-24"
+            ]
+          }
+        },
+        {
+          "sample": 5,
+          "accepted": true,
+          "answer": {
+            "expected_pct": 0.12140704712524064,
+            "prob_up": 0.36445376050825906,
+            "bull_case": "Cushing draws.",
+            "bear_case": "Crude builds.",
+            "evidence_ids": [
+              "EIA:WNGSR:2026-07-24"
+            ]
+          }
+        },
+        {
+          "sample": 6,
+          "accepted": true,
+          "answer": {
+            "expected_pct": -0.2982055226341541,
+            "prob_up": 0.44223414033734537,
+            "bull_case": "Cushing draws.",
+            "bear_case": "Crude builds.",
+            "evidence_ids": [
+              "EIA:WNGSR:2026-07-24"
+            ]
+          }
+        },
+        {
+          "sample": 7,
+          "accepted": true,
+          "answer": {
+            "expected_pct": 2.9725059041705477,
+            "prob_up": 0.5302498028903865,
+            "bull_case": "Cushing draws.",
+            "bear_case": "Crude builds.",
+            "evidence_ids": [
+              "EIA:WNGSR:2026-07-24"
+            ]
+          }
+        }
+      ],
+      "prompt_sha256": "e8ce6555566f21d0b0d4452f8ceed88953deb212dded0e7a8abb01dd507f2a4f"
+    },
+    {
+      "role": "synthesizer",
+      "requested": 8,
+      "valid": 8,
+      "samples": [
+        {
+          "sample": 0,
+          "accepted": true,
+          "answer": {
+            "oil": {
+              "expected_pct": -0.5699965124397379,
+              "prob_up": 0.4651947339938855,
+              "bull_case": "The specialists agree on direction.",
+              "bear_case": ""
+            },
+            "gas": {
+              "expected_pct": 1.1067963124909261,
+              "prob_up": 0.5147763789809645,
+              "bull_case": "The specialists agree on direction.",
+              "bear_case": ""
+            },
+            "conflict": 0.18661172003809656,
+            "mechanisms": [
+              "heating_demand"
+            ]
+          }
+        },
+        {
+          "sample": 1,
+          "accepted": true,
+          "answer": {
+            "oil": {
+              "expected_pct": 0.6587150547974341,
+              "prob_up": 0.4854292129408329,
+              "bull_case": "The specialists agree on direction.",
+              "bear_case": ""
+            },
+            "gas": {
+              "expected_pct": 1.0573022942961086,
+              "prob_up": 0.48845628734787033,
+              "bull_case": "The specialists agree on direction.",
+              "bear_case": ""
+            },
+            "conflict": 0.19659392468772996,
+            "mechanisms": [
+              "heating_demand"
+            ]
+          }
+        },
+        {
+          "sample": 2,
+          "accepted": true,
+          "answer": {
+            "oil": {
+              "expected_pct": -1.3250909192432931,
+              "prob_up": 0.5263409177286567,
+              "bull_case": "The specialists agree on direction.",
+              "bear_case": ""
+            },
+            "gas": {
+              "expected_pct": 0.2945709416696749,
+              "prob_up": 0.3857560152967826,
+              "bull_case": "The specialists agree on direction.",
+              "bear_case": ""
+            },
+            "conflict": 0.0706404339698616,
+            "mechanisms": [
+              "heating_demand"
+            ]
+          }
+        },
+        {
+          "sample": 3,
+          "accepted": true,
+          "answer": {
+            "oil": {
+              "expected_pct": -0.5945864002336784,
+              "prob_up": 0.4374169000505314,
+              "bull_case": "The specialists agree on direction.",
+              "bear_case": ""
+            },
+            "gas": {
+              "expected_pct": 1.206292585565497,
+              "prob_up": 0.4773082962010083,
+              "bull_case": "The specialists agree on direction.",
+              "bear_case": ""
+            },
+            "conflict": 0.34352028809558793,
+            "mechanisms": [
+              "heating_demand"
+            ]
+          }
+        },
+        {
+          "sample": 4,
+          "accepted": true,
+          "answer": {
+            "oil": {
+              "expected_pct": -0.8915529866393582,
+              "prob_up": 0.514129367896519,
+              "bull_case": "The specialists agree on direction.",
+              "bear_case": ""
+            },
+            "gas": {
+              "expected_pct": 0.7806316931679209,
+              "prob_up": 0.5198200985882192,
+              "bull_case": "The specialists agree on direction.",
+              "bear_case": ""
+            },
+            "conflict": 0.271159211675285,
+            "mechanisms": [
+              "heating_demand"
+            ]
+          }
+        },
+        {
+          "sample": 5,
+          "accepted": true,
+          "answer": {
+            "oil": {
+              "expected_pct": -0.007384500748847667,
+              "prob_up": 0.5421261591530274,
+              "bull_case": "The specialists agree on direction.",
+              "bear_case": ""
+            },
+            "gas": {
+              "expected_pct": 1.5262978745412172,
+              "prob_up": 0.46633535361811407,
+              "bull_case": "The specialists agree on direction.",
+              "bear_case": ""
+            },
+            "conflict": 0.13631612472380458,
+            "mechanisms": [
+              "heating_demand"
+            ]
+          }
+        },
+        {
+          "sample": 6,
+          "accepted": true,
+          "answer": {
+            "oil": {
+              "expected_pct": -0.16765510128558375,
+              "prob_up": 0.4855470691106652,
+              "bull_case": "The specialists agree on direction.",
+              "bear_case": ""
+            },
+            "gas": {
+              "expected_pct": 0.21675989172333338,
+              "prob_up": 0.4517864505517384,
+              "bull_case": "The specialists agree on direction.",
+              "bear_case": ""
+            },
+            "conflict": 0.22610185946468656,
+            "mechanisms": [
+              "heating_demand"
+            ]
+          }
+        },
+        {
+          "sample": 7,
+          "accepted": true,
+          "answer": {
+            "oil": {
+              "expected_pct": -1.4272495567959735,
+              "prob_up": 0.5909099077299746,
+              "bull_case": "The specialists agree on direction.",
+              "bear_case": ""
+            },
+            "gas": {
+              "expected_pct": 0.10501858763960187,
+              "prob_up": 0.46309553696691674,
+              "bull_case": "The specialists agree on direction.",
+              "bear_case": ""
+            },
+            "conflict": 0.023909513158273256,
+            "mechanisms": [
+              "heating_demand"
+            ]
+          }
+        }
+      ],
+      "prompt_sha256": "1743e0e31f19afcce5d1c35e3755371fbfa1cbdfd9566346f8607845dab102a0"
+    },
+    {
+      "role": "critic",
+      "requested": 5,
+      "valid": 5,
+      "samples": [
+        {
+          "sample": 0,
+          "accepted": true,
+          "answer": {
+            "oil": "pass",
+            "gas": "pass",
+            "reason": "The build may be seasonal, not a demand shift. | The build may be seasonal, not a demand shift.",
+            "oil_evidence_ids": [],
+            "gas_evidence_ids": []
+          }
+        },
+        {
+          "sample": 1,
+          "accepted": true,
+          "answer": {
+            "oil": "pass",
+            "gas": "pass",
+            "reason": "The build may be seasonal, not a demand shift. | The build may be seasonal, not a demand shift.",
+            "oil_evidence_ids": [],
+            "gas_evidence_ids": []
+          }
+        },
+        {
+          "sample": 2,
+          "accepted": true,
+          "answer": {
+            "oil": "pass",
+            "gas": "pass",
+            "reason": "The build may be seasonal, not a demand shift. | The build may be seasonal, not a demand shift.",
+            "oil_evidence_ids": [],
+            "gas_evidence_ids": []
+          }
+        },
+        {
+          "sample": 3,
+          "accepted": true,
+          "answer": {
+            "oil": "pass",
+            "gas": "pass",
+            "reason": "The build may be seasonal, not a demand shift. | The build may be seasonal, not a demand shift.",
+            "oil_evidence_ids": [],
+            "gas_evidence_ids": []
+          }
+        },
+        {
+          "sample": 4,
+          "accepted": true,
+          "answer": {
+            "oil": "pass",
+            "gas": "pass",
+            "reason": "The build may be seasonal, not a demand shift. | The build may be seasonal, not a demand shift.",
+            "oil_evidence_ids": [],
+            "gas_evidence_ids": []
+          }
+        }
+      ],
+      "prompt_sha256": "bc9a11ca62778b193d77b599f9c8adfb19f24ce8db890241d1ebbd9253a86a5f"
+    }
+  ],
+  "forecasts": {
+    "oil": {
+      "expected_pct": -0.5406001153236298,
+      "std_pct": 1.989998525825796,
+      "prob_up": 0.5058867835755116,
+      "verdict": "pass",
+      "evidence_ids": [
+        "EIA:WNGSR:2026-07-24",
+        "EIA:WPSR:2026-07-24"
+      ]
+    },
+    "gas": {
+      "expected_pct": 0.786708772636785,
+      "std_pct": 1.6766924257478553,
+      "prob_up": 0.4709168021939518,
+      "verdict": "pass",
+      "evidence_ids": [
+        "EIA:WNGSR:2026-07-24"
+      ]
+    }
+  },
+  "flags": [],
+  "conflict": 0.18185663447666567,
+  "view_set": null
+}

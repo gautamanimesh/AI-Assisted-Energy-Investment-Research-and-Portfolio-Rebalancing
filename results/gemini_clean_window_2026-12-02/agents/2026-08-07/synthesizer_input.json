@@ -1,0 +1,190 @@
+{
+  "prompt_version": "synthesizer_v2",
+  "decision_at": "2026-08-07T20:00:00+00:00",
+  "decision_date_new_york": "2026-08-07",
+  "horizon_trading_days": 21,
+  "in_scope": [
+    "wti",
+    "henry_hub"
+  ],
+  "specialists": [
+    {
+      "agent_id": "crude_specialist",
+      "commodity": "wti",
+      "forecast_mean_pct": -0.2875,
+      "forecast_std_pct": 0.7410176400445153,
+      "prob_up": 0.49124999999999996,
+      "share_up": 0.375,
+      "n_answers": 8,
+      "event_probabilities": {
+        "supply_shock": 0.11875000000000001,
+        "demand_shock": 0.14625,
+        "vol_spike": 0.2625
+      },
+      "drivers": [
+        {
+          "evidence_id": "EIA:WPSR:2026-07-31",
+          "available_at": "2026-08-05T14:30:00+00:00",
+          "bullish": 7,
+          "bearish": 8,
+          "neutral": 1,
+          "claims": [
+            "Inventory levels remain significantly below 5-year averages for crude and distillates, indicating a persistent supply-demand deficit.",
+            "Recent weekly increase in crude stocks and lower refinery utilization indicate a potential slowdown in processing capacity.",
+            "Stocks are significantly below 5-year averages"
+          ]
+        },
+        {
+          "evidence_id": "EIA:CRACK321_NYH:2026-08-06",
+          "available_at": "2026-08-06T21:00:00+00:00",
+          "bullish": 0,
+          "bearish": 7,
+          "neutral": 0,
+          "claims": [
+            "The crack spread has seen a recent decline, suggesting weaker refinery margins and potential demand cooling.",
+            "Crack spreads have fallen, indicating weaker refiner demand",
+            "Crack spreads have seen negative movement over 21 days."
+          ]
+        },
+        {
+          "evidence_id": "EIA:WPSR:2026-07-24",
+          "available_at": "2026-07-29T14:30:00+00:00",
+          "bullish": 2,
+          "bearish": 0,
+          "neutral": 0,
+          "claims": [
+            "High refinery utilization rates reflect strong operational demand for crude.",
+            "Refinery utilization remains robust at 97.2%, supporting underlying crude demand."
+          ]
+        },
+        {
+          "evidence_id": "returns:USO:vol21:2026-08-07",
+          "available_at": "2026-08-07T20:00:00+00:00",
+          "bullish": 0,
+          "bearish": 0,
+          "neutral": 2,
+          "claims": [
+            "High realized volatility environment.",
+            "High realized volatility (67% annualized) suggests potential for sharp price swings"
+          ]
+        },
+        {
+          "evidence_id": "EIA:RWTC:2026-08-06",
+          "available_at": "2026-08-06T21:00:00+00:00",
+          "bullish": 0,
+          "bearish": 1,
+          "neutral": 0,
+          "claims": [
+            "Recent price action shows a 5-day decline, suggesting momentum is currently to the downside."
+          ]
+        }
+      ]
+    },
+    {
+      "agent_id": "gas_specialist",
+      "commodity": "henry_hub",
+      "forecast_mean_pct": -0.34375,
+      "forecast_std_pct": 0.9290692346952097,
+      "prob_up": 0.4675,
+      "share_up": 0.375,
+      "n_answers": 8,
+      "event_probabilities": {
+        "supply_shock": 0.06875,
+        "demand_shock": 0.1125,
+        "vol_spike": 0.18125
+      },
+      "drivers": [
+        {
+          "evidence_id": "EIA:WNGSR:2026-07-31",
+          "available_at": "2026-08-06T14:30:00+00:00",
+          "bullish": 7,
+          "bearish": 6,
+          "neutral": 0,
+          "claims": [
+            "Storage injection rates have slowed significantly compared to June levels, signaling a tighter market.",
+            "Storage inventories are currently 6.856% higher than the 5-year mean for this week, providing a bearish cushion.",
+            "Storage is 6.856% above the 5-year mean, indicating a surplus."
+          ]
+        },
+        {
+          "evidence_id": "EIA:RNGWHHD:2026-08-06",
+          "available_at": "2026-08-06T21:00:00+00:00",
+          "bullish": 2,
+          "bearish": 6,
+          "neutral": 0,
+          "claims": [
+            "The price has already dropped 16.93% over the last 21 trading days, suggesting an oversold condition.",
+            "Recent 21-day price drop of 16.93% reflects strong bearish sentiment.",
+            "Henry Hub spot price has declined 16.93% over the last 21 trading days."
+          ]
+        },
+        {
+          "evidence_id": "EIA:WNGSR:2026-07-24",
+          "available_at": "2026-07-30T14:30:00+00:00",
+          "bullish": 1,
+          "bearish": 1,
+          "neutral": 0,
+          "claims": [
+            "Weekly injections have shown a persistent trend of deceleration, falling from 87 Bcf in late June to 33 Bcf in the most recent report.",
+            "Weekly injections remain positive, contributing to a total inventory level of 3117 Bcf, which is above the 5-year mean."
+          ]
+        },
+        {
+          "evidence_id": "returns:UNG:vol21:2026-08-07",
+          "available_at": "2026-08-07T20:00:00+00:00",
+          "bullish": 0,
+          "bearish": 0,
+          "neutral": 1,
+          "claims": [
+            "Realized volatility is elevated, suggesting continued potential for large price swings."
+          ]
+        }
+      ]
+    }
+  ],
+  "mechanism_map": {
+    "heating_demand": {
+      "from": "henry_hub",
+      "to": "wti",
+      "sign": "positive",
+      "acts_within_horizon": true,
+      "lag": "days to weeks",
+      "description": "Cold spells draw down gas storage and distillate (heating oil) stocks together, so a weather-driven gas draw tends to come with stronger demand for crude-based heating fuel."
+    },
+    "crack_spread_runs": {
+      "from": "refined_products",
+      "to": "wti",
+      "sign": "positive",
+      "acts_within_horizon": true,
+      "lag": "weeks",
+      "description": "Wide crack spreads (product prices well above crude) lead refiners to run harder and buy more crude."
+    },
+    "lng_arbitrage": {
+      "from": "global_gas",
+      "to": "henry_hub",
+      "sign": "positive",
+      "acts_within_horizon": true,
+      "lag": "weeks",
+      "description": "Large Europe and Asia gas premiums keep US LNG export plants running at full feedgas, adding US gas demand."
+    },
+    "associated_gas": {
+      "from": "wti",
+      "to": "henry_hub",
+      "sign": "negative",
+      "acts_within_horizon": false,
+      "lag": "6-9 months",
+      "description": "Oil-directed shale drilling produces gas as a by-product, so higher oil prices and more oil rigs add gas supply months later. Too slow for a 21-day forecast."
+    },
+    "refinery_fuel": {
+      "from": "henry_hub",
+      "to": "refiner_margins",
+      "sign": "negative",
+      "acts_within_horizon": true,
+      "lag": "immediate",
+      "description": "Gas is a refinery fuel, so higher gas prices raise refining costs. This moves refiners' margins, not a commodity forecast in scope, so it cannot change a forecast here."
+    }
+  },
+  "not_in_input": [
+    "the specialists' full evidence packets (only the items they cited are summarised)"
+  ]
+}

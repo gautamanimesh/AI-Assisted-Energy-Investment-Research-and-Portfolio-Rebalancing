@@ -1,0 +1,70 @@
+{
+  "agent_id": "crude_specialist",
+  "commodity": "wti",
+  "decision_at": "2026-10-02T20:00:00+00:00",
+  "model_id": "gemini-3.1-flash-lite",
+  "model_training_cutoff": "2026-05-31T23:59:59Z",
+  "prompt_version": "crude_specialist_v2",
+  "prompt_sha256": "9bf3ebb95a4e250a391741b5ba4bf167054bd09e81e8f968c84b3b5090054c06",
+  "packet_sha256": "412579f4e36a71d8615cdfcc7c2877b6abd780be5173d835b0a3e38c31eeaa07",
+  "n_requested": 8,
+  "n_valid": 8,
+  "n_abstain": 0,
+  "rejected": [],
+  "status": "ok",
+  "wti_21d_mean_pct": -0.32499999999999996,
+  "wti_21d_std_pct": 0.846421036735602,
+  "prob_up": 0.4825,
+  "share_up": 0.25,
+  "event_probabilities": {
+    "supply_shock": 0.10625000000000001,
+    "demand_shock": 0.1175,
+    "vol_spike": 0.21875
+  },
+  "evidence": {
+    "EIA:RWTC:2026-10-01": "2026-10-01T21:00:00+00:00",
+    "EIA:WPSR:2026-09-18": "2026-09-23T14:30:00+00:00",
+    "EIA:WPSR:2026-09-25": "2026-09-30T14:30:00+00:00"
+  },
+  "drivers": [
+    {
+      "evidence_id": "EIA:WPSR:2026-09-25",
+      "available_at": "2026-09-30T14:30:00+00:00",
+      "bullish": 10,
+      "bearish": 19,
+      "neutral": 0,
+      "claims": [
+        "Crude production continues to climb to new highs at 13.955M bbl/day.",
+        "Refinery utilization dropped to 92.5%, indicating a reduction in throughput demand for crude.",
+        "Distillate stocks remain 13.697% below the 5-year same-week mean."
+      ]
+    },
+    {
+      "evidence_id": "EIA:RWTC:2026-10-01",
+      "available_at": "2026-10-01T21:00:00+00:00",
+      "bullish": 3,
+      "bearish": 0,
+      "neutral": 0,
+      "claims": [
+        "Strong 21-day momentum in WTI prices.",
+        "WTI spot price at 99.77 shows a strong recent momentum move.",
+        "WTI spot price at 99.77 shows a strong recent 21-day positive momentum."
+      ]
+    },
+    {
+      "evidence_id": "EIA:WPSR:2026-09-18",
+      "available_at": "2026-09-23T14:30:00+00:00",
+      "bullish": 0,
+      "bearish": 1,
+      "neutral": 0,
+      "claims": [
+        "Significant build in Cushing stocks suggests regional supply pressure."
+      ]
+    }
+  ],
+  "provider": "gemini",
+  "temperature": null,
+  "effort": null,
+  "smoke": false,
+  "clean_test": true
+}

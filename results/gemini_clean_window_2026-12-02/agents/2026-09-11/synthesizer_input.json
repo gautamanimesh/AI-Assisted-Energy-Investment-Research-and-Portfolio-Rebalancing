@@ -1,0 +1,172 @@
+{
+  "prompt_version": "synthesizer_v2",
+  "decision_at": "2026-09-11T20:00:00+00:00",
+  "decision_date_new_york": "2026-09-11",
+  "horizon_trading_days": 21,
+  "in_scope": [
+    "wti",
+    "henry_hub"
+  ],
+  "specialists": [
+    {
+      "agent_id": "crude_specialist",
+      "commodity": "wti",
+      "forecast_mean_pct": 0.41250000000000003,
+      "forecast_std_pct": 0.823212348928617,
+      "prob_up": 0.5025,
+      "share_up": 0.75,
+      "n_answers": 8,
+      "event_probabilities": {
+        "supply_shock": 0.1375,
+        "demand_shock": 0.12125,
+        "vol_spike": 0.24375
+      },
+      "drivers": [
+        {
+          "evidence_id": "EIA:WPSR:2026-09-04",
+          "available_at": "2026-09-11T16:00:00+00:00",
+          "bullish": 14,
+          "bearish": 8,
+          "neutral": 0,
+          "claims": [
+            "Domestic crude production rose to 13.947 million bbl/day.",
+            "Cushing stocks are 20.44% below the 5-year mean for the same week.",
+            "Refinery utilization remains elevated at 97.8%."
+          ]
+        },
+        {
+          "evidence_id": "EIA:RWTC:2026-09-10",
+          "available_at": "2026-09-10T21:00:00+00:00",
+          "bullish": 3,
+          "bearish": 5,
+          "neutral": 0,
+          "claims": [
+            "WTI spot price at 103.57 USD/bbl reflecting strong recent momentum.",
+            "WTI spot price experienced a significant 21-day gain of 22.18%.",
+            "WTI spot price at $103.57 represents a significant recent appreciation."
+          ]
+        },
+        {
+          "evidence_id": "returns:USO:vol21:2026-09-11",
+          "available_at": "2026-09-11T20:00:00+00:00",
+          "bullish": 0,
+          "bearish": 0,
+          "neutral": 4,
+          "claims": [
+            "Annualised realized volatility is at 39.29%, creating high uncertainty.",
+            "High annualised volatility of 39.29%.",
+            "High annualized volatility of 39.29%"
+          ]
+        },
+        {
+          "evidence_id": "EIA:CRACK321_NYH:2026-09-10",
+          "available_at": "2026-09-10T21:00:00+00:00",
+          "bullish": 2,
+          "bearish": 0,
+          "neutral": 0,
+          "claims": [
+            "Strong crack 321 NYH spot at $65.94/bbl supports high refinery throughput.",
+            "Strong crack spreads at 65.942 USD/bbl support refinery margins."
+          ]
+        }
+      ]
+    },
+    {
+      "agent_id": "gas_specialist",
+      "commodity": "henry_hub",
+      "forecast_mean_pct": -0.84375,
+      "forecast_std_pct": 0.017677669529663664,
+      "prob_up": 0.45375,
+      "share_up": 0.0,
+      "n_answers": 8,
+      "event_probabilities": {
+        "supply_shock": 0.08125000000000002,
+        "demand_shock": 0.10625000000000001,
+        "vol_spike": 0.175
+      },
+      "drivers": [
+        {
+          "evidence_id": "EIA:WNGSR:2026-09-04",
+          "available_at": "2026-09-11T16:00:00+00:00",
+          "bullish": 1,
+          "bearish": 9,
+          "neutral": 0,
+          "claims": [
+            "Natural gas storage is 5.069% above the 5-year same-week mean.",
+            "Recent weekly storage injection was 40 Bcf, suggesting ongoing accumulation.",
+            "Current natural gas storage is 5.069% above the 5-year same-week mean."
+          ]
+        },
+        {
+          "evidence_id": "EIA:RNGWHHD:2026-09-10",
+          "available_at": "2026-09-10T21:00:00+00:00",
+          "bullish": 0,
+          "bearish": 8,
+          "neutral": 0,
+          "claims": [
+            "The henry_hub_spot price shows a downward trend over the 21-day observation period.",
+            "Henry Hub spot price has declined by 1.08% over the last 21 trading days.",
+            "Henry Hub spot price is exhibiting a negative short-term trend."
+          ]
+        },
+        {
+          "evidence_id": "returns:UNG:vol21:2026-09-11",
+          "available_at": "2026-09-11T20:00:00+00:00",
+          "bullish": 0,
+          "bearish": 0,
+          "neutral": 5,
+          "claims": [
+            "Realised volatility of 24.94% suggests a moderate range of movement for the underlying asset.",
+            "The market is exhibiting moderate annualized volatility of 24.94%, reflecting ongoing uncertainty.",
+            "Realised volatility of 24.94% suggests continued price oscillation without a clear trend."
+          ]
+        }
+      ]
+    }
+  ],
+  "mechanism_map": {
+    "heating_demand": {
+      "from": "henry_hub",
+      "to": "wti",
+      "sign": "positive",
+      "acts_within_horizon": true,
+      "lag": "days to weeks",
+      "description": "Cold spells draw down gas storage and distillate (heating oil) stocks together, so a weather-driven gas draw tends to come with stronger demand for crude-based heating fuel."
+    },
+    "crack_spread_runs": {
+      "from": "refined_products",
+      "to": "wti",
+      "sign": "positive",
+      "acts_within_horizon": true,
+      "lag": "weeks",
+      "description": "Wide crack spreads (product prices well above crude) lead refiners to run harder and buy more crude."
+    },
+    "lng_arbitrage": {
+      "from": "global_gas",
+      "to": "henry_hub",
+      "sign": "positive",
+      "acts_within_horizon": true,
+      "lag": "weeks",
+      "description": "Large Europe and Asia gas premiums keep US LNG export plants running at full feedgas, adding US gas demand."
+    },
+    "associated_gas": {
+      "from": "wti",
+      "to": "henry_hub",
+      "sign": "negative",
+      "acts_within_horizon": false,
+      "lag": "6-9 months",
+      "description": "Oil-directed shale drilling produces gas as a by-product, so higher oil prices and more oil rigs add gas supply months later. Too slow for a 21-day forecast."
+    },
+    "refinery_fuel": {
+      "from": "henry_hub",
+      "to": "refiner_margins",
+      "sign": "negative",
+      "acts_within_horizon": true,
+      "lag": "immediate",
+      "description": "Gas is a refinery fuel, so higher gas prices raise refining costs. This moves refiners' margins, not a commodity forecast in scope, so it cannot change a forecast here."
+    }
+  },
+  "not_in_input": [
+    "the specialists' full evidence packets (only the items they cited are summarised)"
+  ]
+}

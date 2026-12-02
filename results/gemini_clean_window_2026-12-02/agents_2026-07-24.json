@@ -1,0 +1,1172 @@
+{
+  "decision_at": "2026-07-24T20:00:00+00:00",
+  "mode": "model",
+  "model_id": "gemini-3.1-flash-lite",
+  "model_training_cutoff": "2026-05-31T23:59:59Z",
+  "clean_test": true,
+  "status": "approved_evidence",
+  "packets": {
+    "oil": {
+      "prompt_version": "crude_specialist_v2",
+      "decision_at": "2026-07-24T20:00:00+00:00",
+      "decision_date_new_york": "2026-07-24",
+      "horizon_trading_days": 21,
+      "items": [
+        {
+          "id": "EIA:WPSR:2026-05-29",
+          "source": "EIA Weekly Petroleum Status Report",
+          "week_ending": "2026-05-29",
+          "available_at": "2026-06-03T14:30:00+00:00",
+          "values": {
+            "crude_stocks_ex_spr": {
+              "series_id": "WCESTUS1",
+              "unit": "thousand bbl",
+              "value": 433712.0,
+              "change_1w": -7974.0
+            },
+            "crude_stocks_cushing": {
+              "series_id": "W_EPC0_SAX_YCUOK_MBBL",
+              "unit": "thousand bbl",
+              "value": 22441.0,
+              "change_1w": -583.0
+            },
+            "gasoline_stocks": {
+              "series_id": "WGTSTUS1",
+              "unit": "thousand bbl",
+              "value": 214955.0,
+              "change_1w": 3364.0
+            },
+            "distillate_stocks": {
+              "series_id": "WDISTUS1",
+              "unit": "thousand bbl",
+              "value": 102301.0,
+              "change_1w": 1502.0
+            },
+            "crude_production": {
+              "series_id": "WCRFPUS2",
+              "unit": "thousand bbl/day",
+              "value": 13707.0,
+              "change_1w": -8.0
+            },
+            "refinery_utilization": {
+              "series_id": "WPULEUS3",
+              "unit": "percent",
+              "value": 94.7,
+              "change_1w": 0.2
+            }
+          }
+        },
+        {
+          "id": "EIA:WPSR:2026-06-05",
+          "source": "EIA Weekly Petroleum Status Report",
+          "week_ending": "2026-06-05",
+          "available_at": "2026-06-10T14:30:00+00:00",
+          "values": {
+            "crude_stocks_ex_spr": {
+              "series_id": "WCESTUS1",
+              "unit": "thousand bbl",
+              "value": 426485.0,
+              "change_1w": -7227.0
+            },
+            "crude_stocks_cushing": {
+              "series_id": "W_EPC0_SAX_YCUOK_MBBL",
+              "unit": "thousand bbl",
+              "value": 21640.0,
+              "change_1w": -801.0
+            },
+            "gasoline_stocks": {
+              "series_id": "WGTSTUS1",
+              "unit": "thousand bbl",
+              "value": 215141.0,
+              "change_1w": 186.0
+            },
+            "distillate_stocks": {
+              "series_id": "WDISTUS1",
+              "unit": "thousand bbl",
+              "value": 102101.0,
+              "change_1w": -200.0
+            },
+            "crude_production": {
+              "series_id": "WCRFPUS2",
+              "unit": "thousand bbl/day",
+              "value": 13799.0,
+              "change_1w": 92.0
+            },
+            "refinery_utilization": {
+              "series_id": "WPULEUS3",
+              "unit": "percent",
+              "value": 95.3,
+              "change_1w": 0.6
+            }
+          }
+        },
+        {
+          "id": "EIA:WPSR:2026-06-12",
+          "source": "EIA Weekly Petroleum Status Report",
+          "week_ending": "2026-06-12",
+          "available_at": "2026-06-17T14:30:00+00:00",
+          "values": {
+            "crude_stocks_ex_spr": {
+              "series_id": "WCESTUS1",
+              "unit": "thousand bbl",
+              "value": 418222.0,
+              "change_1w": -8263.0
+            },
+            "crude_stocks_cushing": {
+              "series_id": "W_EPC0_SAX_YCUOK_MBBL",
+              "unit": "thousand bbl",
+              "value": 20034.0,
+              "change_1w": -1606.0
+            },
+            "gasoline_stocks": {
+              "series_id": "WGTSTUS1",
+              "unit": "thousand bbl",
+              "value": 214235.0,
+              "change_1w": -906.0
+            },
+            "distillate_stocks": {
+              "series_id": "WDISTUS1",
+              "unit": "thousand bbl",
+              "value": 103052.0,
+              "change_1w": 951.0
+            },
+            "crude_production": {
+              "series_id": "WCRFPUS2",
+              "unit": "thousand bbl/day",
+              "value": 13806.0,
+              "change_1w": 7.0
+            },
+            "refinery_utilization": {
+              "series_id": "WPULEUS3",
+              "unit": "percent",
+              "value": 96.7,
+              "change_1w": 1.4
+            }
+          }
+        },
+        {
+          "id": "EIA:WPSR:2026-06-19",
+          "source": "EIA Weekly Petroleum Status Report",
+          "week_ending": "2026-06-19",
+          "available_at": "2026-06-24T14:30:00+00:00",
+          "values": {
+            "crude_stocks_ex_spr": {
+              "series_id": "WCESTUS1",
+              "unit": "thousand bbl",
+              "value": 412134.0,
+              "change_1w": -6088.0
+            },
+            "crude_stocks_cushing": {
+              "series_id": "W_EPC0_SAX_YCUOK_MBBL",
+              "unit": "thousand bbl",
+              "value": 18957.0,
+              "change_1w": -1077.0
+            },
+            "gasoline_stocks": {
+              "series_id": "WGTSTUS1",
+              "unit": "thousand bbl",
+              "value": 216299.0,
+              "change_1w": 2064.0
+            },
+            "distillate_stocks": {
+              "series_id": "WDISTUS1",
+              "unit": "thousand bbl",
+              "value": 106116.0,
+              "change_1w": 3064.0
+            },
+            "crude_production": {
+              "series_id": "WCRFPUS2",
+              "unit": "thousand bbl/day",
+              "value": 13819.0,
+              "change_1w": 13.0
+            },
+            "refinery_utilization": {
+              "series_id": "WPULEUS3",
+              "unit": "percent",
+              "value": 96.1,
+              "change_1w": -0.6
+            }
+          }
+        },
+        {
+          "id": "EIA:WPSR:2026-06-26",
+          "source": "EIA Weekly Petroleum Status Report",
+          "week_ending": "2026-06-26",
+          "available_at": "2026-07-01T14:30:00+00:00",
+          "values": {
+            "crude_stocks_ex_spr": {
+              "series_id": "WCESTUS1",
+              "unit": "thousand bbl",
+              "value": 408359.0,
+              "change_1w": -3775.0
+            },
+            "crude_stocks_cushing": {
+              "series_id": "W_EPC0_SAX_YCUOK_MBBL",
+              "unit": "thousand bbl",
+              "value": 19666.0,
+              "change_1w": 709.0
+            },
+            "gasoline_stocks": {
+              "series_id": "WGTSTUS1",
+              "unit": "thousand bbl",
+              "value": 213966.0,
+              "change_1w": -2333.0
+            },
+            "distillate_stocks": {
+              "series_id": "WDISTUS1",
+              "unit": "thousand bbl",
+              "value": 108599.0,
+              "change_1w": 2483.0
+            },
+            "crude_production": {
+              "series_id": "WCRFPUS2",
+              "unit": "thousand bbl/day",
+              "value": 13810.0,
+              "change_1w": -9.0
+            },
+            "refinery_utilization": {
+              "series_id": "WPULEUS3",
+              "unit": "percent",
+              "value": 96.6,
+              "change_1w": 0.5
+            }
+          }
+        },
+        {
+          "id": "EIA:WPSR:2026-07-03",
+          "source": "EIA Weekly Petroleum Status Report",
+          "week_ending": "2026-07-03",
+          "available_at": "2026-07-08T14:30:00+00:00",
+          "values": {
+            "crude_stocks_ex_spr": {
+              "series_id": "WCESTUS1",
+              "unit": "thousand bbl",
+              "value": 411357.0,
+              "change_1w": 2998.0
+            },
+            "crude_stocks_cushing": {
+              "series_id": "W_EPC0_SAX_YCUOK_MBBL",
+              "unit": "thousand bbl",
+              "value": 19614.0,
+              "change_1w": -52.0
+            },
+            "gasoline_stocks": {
+              "series_id": "WGTSTUS1",
+              "unit": "thousand bbl",
+              "value": 212062.0,
+              "change_1w": -1904.0
+            },
+            "distillate_stocks": {
+              "series_id": "WDISTUS1",
+              "unit": "thousand bbl",
+              "value": 103619.0,
+              "change_1w": -4980.0
+            },
+            "crude_production": {
+              "series_id": "WCRFPUS2",
+              "unit": "thousand bbl/day",
+              "value": 13860.0,
+              "change_1w": 50.0
+            },
+            "refinery_utilization": {
+              "series_id": "WPULEUS3",
+              "unit": "percent",
+              "value": 95.8,
+              "change_1w": -0.8
+            }
+          }
+        },
+        {
+          "id": "EIA:WPSR:2026-07-10",
+          "source": "EIA Weekly Petroleum Status Report",
+          "week_ending": "2026-07-10",
+          "available_at": "2026-07-15T14:30:00+00:00",
+          "values": {
+            "crude_stocks_ex_spr": {
+              "series_id": "WCESTUS1",
+              "unit": "thousand bbl",
+              "value": 409665.0,
+              "change_1w": -1692.0
+            },
+            "crude_stocks_cushing": {
+              "series_id": "W_EPC0_SAX_YCUOK_MBBL",
+              "unit": "thousand bbl",
+              "value": 20044.0,
+              "change_1w": 430.0
+            },
+            "gasoline_stocks": {
+              "series_id": "WGTSTUS1",
+              "unit": "thousand bbl",
+              "value": 210529.0,
+              "change_1w": -1533.0
+            },
+            "distillate_stocks": {
+              "series_id": "WDISTUS1",
+              "unit": "thousand bbl",
+              "value": 108175.0,
+              "change_1w": 4556.0
+            },
+            "crude_production": {
+              "series_id": "WCRFPUS2",
+              "unit": "thousand bbl/day",
+              "value": 13861.0,
+              "change_1w": 1.0
+            },
+            "refinery_utilization": {
+              "series_id": "WPULEUS3",
+              "unit": "percent",
+              "value": 96.2,
+              "change_1w": 0.4
+            }
+          }
+        },
+        {
+          "id": "EIA:WPSR:2026-07-17",
+          "source": "EIA Weekly Petroleum Status Report",
+          "week_ending": "2026-07-17",
+          "available_at": "2026-07-22T14:30:00+00:00",
+          "values": {
+            "crude_stocks_ex_spr": {
+              "series_id": "WCESTUS1",
+              "unit": "thousand bbl",
+              "value": 411675.0,
+              "change_1w": 2010.0
+            },
+            "crude_stocks_cushing": {
+              "series_id": "W_EPC0_SAX_YCUOK_MBBL",
+              "unit": "thousand bbl",
+              "value": 19370.0,
+              "change_1w": -674.0
+            },
+            "gasoline_stocks": {
+              "series_id": "WGTSTUS1",
+              "unit": "thousand bbl",
+              "value": 211294.0,
+              "change_1w": 765.0
+            },
+            "distillate_stocks": {
+              "series_id": "WDISTUS1",
+              "unit": "thousand bbl",
+              "value": 109570.0,
+              "change_1w": 1395.0
+            },
+            "crude_production": {
+              "series_id": "WCRFPUS2",
+              "unit": "thousand bbl/day",
+              "value": 13798.0,
+              "change_1w": -63.0
+            },
+            "refinery_utilization": {
+              "series_id": "WPULEUS3",
+              "unit": "percent",
+              "value": 96.1,
+              "change_1w": -0.1
+            }
+          },
+          "pct_vs_5yr_same_week_mean": {
+            "crude_stocks_ex_spr": -5.544,
+            "crude_stocks_cushing": -35.719,
+            "gasoline_stocks": -7.472,
+            "distillate_stocks": -9.732
+          }
+        },
+        {
+          "id": "EIA:RWTC:2026-07-23",
+          "source": "EIA daily prices",
+          "series": "wti_spot",
+          "unit": "USD/bbl",
+          "date": "2026-07-23",
+          "available_at": "2026-07-23T21:00:00+00:00",
+          "value": 93.08,
+          "change_unit": "percent",
+          "change_5_obs": 16.31,
+          "change_21_obs": 24.74
+        },
+        {
+          "id": "EIA:RBRTE:2026-07-23",
+          "source": "EIA daily prices",
+          "series": "brent_spot",
+          "unit": "USD/bbl",
+          "date": "2026-07-23",
+          "available_at": "2026-07-23T21:00:00+00:00",
+          "value": 105.32,
+          "change_unit": "percent",
+          "change_5_obs": 29.66,
+          "change_21_obs": 46.1
+        },
+        {
+          "id": "EIA:CRACK321_NYH:2026-07-23",
+          "source": "EIA daily prices",
+          "series": "crack_321_nyh_spot",
+          "unit": "USD/bbl",
+          "date": "2026-07-23",
+          "available_at": "2026-07-23T21:00:00+00:00",
+          "value": 63.748,
+          "change_unit": "USD/bbl",
+          "change_5_obs": -7.604,
+          "change_21_obs": 11.766
+        },
+        {
+          "id": "returns:USO:vol21:2026-07-24",
+          "source": "adjusted ETF returns",
+          "series": "USO realised volatility over the last 21 sessions",
+          "unit": "percent",
+          "available_at": "2026-07-24T20:00:00+00:00",
+          "annualised_pct": 47.91,
+          "typical_21_session_move_pct": 13.83
+        }
+      ],
+      "not_in_packet": [
+        "WTI_C1_C2_LOG: no value published in the last 7 days",
+        "EIA weekly commentary text (not collected yet)",
+        "news headlines (not used in this run)"
+      ]
+    },
+    "gas": {
+      "prompt_version": "gas_specialist_v2",
+      "decision_at": "2026-07-24T20:00:00+00:00",
+      "decision_date_new_york": "2026-07-24",
+      "horizon_trading_days": 21,
+      "items": [
+        {
+          "id": "EIA:WNGSR:2026-05-29",
+          "source": "EIA Weekly Natural Gas Storage Report",
+          "week_ending": "2026-05-29",
+          "available_at": "2026-06-04T14:30:00+00:00",
+          "values": {
+            "gas_storage_lower48": {
+              "series_id": "NW2_EPG0_SWO_R48_BCF",
+              "unit": "Bcf",
+              "value": 2578.0,
+              "net_change_1w": 95.0
+            }
+          }
+        },
+        {
+          "id": "EIA:WNGSR:2026-06-05",
+          "source": "EIA Weekly Natural Gas Storage Report",
+          "week_ending": "2026-06-05",
+          "available_at": "2026-06-11T14:30:00+00:00",
+          "values": {
+            "gas_storage_lower48": {
+              "series_id": "NW2_EPG0_SWO_R48_BCF",
+              "unit": "Bcf",
+              "value": 2686.0,
+              "net_change_1w": 108.0
+            }
+          }
+        },
+        {
+          "id": "EIA:WNGSR:2026-06-12",
+          "source": "EIA Weekly Natural Gas Storage Report",
+          "week_ending": "2026-06-12",
+          "available_at": "2026-06-18T14:30:00+00:00",
+          "values": {
+            "gas_storage_lower48": {
+              "series_id": "NW2_EPG0_SWO_R48_BCF",
+              "unit": "Bcf",
+              "value": 2759.0,
+              "net_change_1w": 73.0
+            }
+          }
+        },
+        {
+          "id": "EIA:WNGSR:2026-06-19",
+          "source": "EIA Weekly Natural Gas Storage Report",
+          "week_ending": "2026-06-19",
+          "available_at": "2026-06-25T14:30:00+00:00",
+          "values": {
+            "gas_storage_lower48": {
+              "series_id": "NW2_EPG0_SWO_R48_BCF",
+              "unit": "Bcf",
+              "value": 2835.0,
+              "net_change_1w": 76.0
+            }
+          }
+        },
+        {
+          "id": "EIA:WNGSR:2026-06-26",
+          "source": "EIA Weekly Natural Gas Storage Report",
+          "week_ending": "2026-06-26",
+          "available_at": "2026-07-02T14:30:00+00:00",
+          "values": {
+            "gas_storage_lower48": {
+              "series_id": "NW2_EPG0_SWO_R48_BCF",
+              "unit": "Bcf",
+              "value": 2922.0,
+              "net_change_1w": 87.0
+            }
+          }
+        },
+        {
+          "id": "EIA:WNGSR:2026-07-03",
+          "source": "EIA Weekly Natural Gas Storage Report",
+          "week_ending": "2026-07-03",
+          "available_at": "2026-07-09T14:30:00+00:00",
+          "values": {
+            "gas_storage_lower48": {
+              "series_id": "NW2_EPG0_SWO_R48_BCF",
+              "unit": "Bcf",
+              "value": 2983.0,
+              "net_change_1w": 61.0
+            }
+          }
+        },
+        {
+          "id": "EIA:WNGSR:2026-07-10",
+          "source": "EIA Weekly Natural Gas Storage Report",
+          "week_ending": "2026-07-10",
+          "available_at": "2026-07-16T14:30:00+00:00",
+          "values": {
+            "gas_storage_lower48": {
+              "series_id": "NW2_EPG0_SWO_R48_BCF",
+              "unit": "Bcf",
+              "value": 3024.0,
+              "net_change_1w": 41.0
+            }
+          }
+        },
+        {
+          "id": "EIA:WNGSR:2026-07-17",
+          "source": "EIA Weekly Natural Gas Storage Report",
+          "week_ending": "2026-07-17",
+          "available_at": "2026-07-23T14:30:00+00:00",
+          "values": {
+            "gas_storage_lower48": {
+              "series_id": "NW2_EPG0_SWO_R48_BCF",
+              "unit": "Bcf",
+              "value": 3056.0,
+              "net_change_1w": 32.0
+            }
+          },
+          "pct_vs_5yr_same_week_mean": 6.436,
+          "net_change_vs_5yr_same_week_mean_bcf": -1.4
+        },
+        {
+          "id": "EIA:RNGWHHD:2026-07-23",
+          "source": "EIA daily prices",
+          "series": "henry_hub_spot",
+          "unit": "USD/MMBtu",
+          "date": "2026-07-23",
+          "available_at": "2026-07-23T21:00:00+00:00",
+          "value": 2.92,
+          "change_unit": "percent",
+          "change_5_obs": 3.18,
+          "change_21_obs": -7.3
+        },
+        {
+          "id": "returns:UNG:vol21:2026-07-24",
+          "source": "adjusted ETF returns",
+          "series": "UNG realised volatility over the last 21 sessions",
+          "unit": "percent",
+          "available_at": "2026-07-24T20:00:00+00:00",
+          "annualised_pct": 33.7,
+          "typical_21_session_move_pct": 9.73
+        }
+      ],
+      "not_in_packet": [
+        "NG_C1_C2_LOG: no value published in the last 7 days",
+        "weather forecasts and heating or cooling degree days (not collected)",
+        "LNG export and feedgas flows (not collected)",
+        "gas production data (not collected)",
+        "news headlines (not used in this run)"
+      ]
+    }
+  },
+  "trace": [
+    {
+      "role": "oil specialist (WTI)",
+      "requested": 8,
+      "valid": 8,
+      "samples": [
+        {
+          "sample": 0,
+          "accepted": true,
+          "answer": {
+            "expected_pct": 1.2,
+            "prob_up": 0.52,
+            "bull_case": "Despite a minor inventory build in the latest report, overall crude stocks remain significantly below their 5-year averages, suggesting structural tightness. High refinery utilization rates and strong spot prices indicate robust demand continues to outpace production, which has stayed relatively flat despite recent price increases.",
+            "bear_case": "The most recent EIA report showed an unexpected stock build of 2.01 million barrels, reversing a multi-week trend of draws. If this signals a softening in demand or an easing of market tightness, the rapid 21-day price appreciation of 24.74% may be subject to a corrective pullback.",
+            "evidence_ids": [
+              "EIA:WPSR:2026-07-17",
+              "EIA:WPSR:2026-07-17",
+              "EIA:RWTC:2026-07-23",
+              "EIA:CRACK321_NYH:2026-07-23"
+            ]
+          }
+        },
+        {
+          "sample": 1,
+          "accepted": true,
+          "answer": {
+            "expected_pct": -0.8,
+            "prob_up": 0.45,
+            "bull_case": "Despite recent fluctuations in total crude inventories, WTI prices continue to be supported by a tight structural environment evidenced by Cushing inventories and major benchmarks trading well below 5-year seasonal averages (EIA:WPSR:2026-07-17), suggesting resilience against minor weekly supply additions.",
+            "bear_case": "The recent trend toward rising crude stocks over the last two reporting periods (EIA:WPSR:2026-07-03, EIA:WPSR:2026-07-17) combined with extremely high recent price appreciation (EIA:RWTC:2026-07-23) sets the stage for a period of profit-taking and technical consolidation.",
+            "evidence_ids": [
+              "EIA:WPSR:2026-07-17",
+              "EIA:RWTC:2026-07-23",
+              "EIA:WPSR:2026-07-03",
+              "returns:USO:vol21:2026-07-24"
+            ]
+          }
+        },
+        {
+          "sample": 2,
+          "accepted": true,
+          "answer": {
+            "expected_pct": 1.2,
+            "prob_up": 0.52,
+            "bull_case": "The consistent multi-week trend of crude inventories sitting below 5-year averages, combined with strong refinery utilization rates, suggests a tight supply-demand balance that could push prices higher if recent volatility in production levels continues to trend downward.",
+            "bear_case": "The most recent EIA report shows a build in crude stocks and an increase in product inventories, which may signal a cooling in demand or an over-correction from previous supply tightness, potentially triggering a pullback from current elevated price levels.",
+            "evidence_ids": [
+              "EIA:WPSR:2026-07-17",
+              "EIA:WPSR:2026-07-17",
+              "EIA:WPSR:2026-07-17",
+              "EIA:RWTC:2026-07-23"
+            ]
+          }
+        },
+        {
+          "sample": 3,
+          "accepted": true,
+          "answer": {
+            "expected_pct": 1.2,
+            "prob_up": 0.52,
+            "bull_case": "Continued tightness in US crude stocks, with levels consistently below 5-year averages, suggests the market remains vulnerable to supply-side concerns as shown in recent inventory data.",
+            "bear_case": "The recent buildup in crude stocks in the latest EIA report suggests a potential cooling in inventory drawdowns, potentially tempering recent price rallies.",
+            "evidence_ids": [
+              "EIA:WPSR:2026-07-17",
+              "EIA:WPSR:2026-07-17",
+              "EIA:RWTC:2026-07-23"
+            ]
+          }
+        },
+        {
+          "sample": 4,
+          "accepted": true,
+          "answer": {
+            "expected_pct": -0.8,
+            "prob_up": 0.45,
+            "bull_case": "The market demonstrates strong underlying demand fundamentals, supported by consistently high refinery utilization levels, and constrained total crude inventories compared to the 5-year mean, as highlighted by the most recent EIA report.",
+            "bear_case": "Significant recent price appreciation (24.74% over the last 21 sessions) suggests a potential for mean reversion, while the latest EIA report indicates a slight build in crude stocks (2.01M bbl), potentially signaling a cooling period in supply-demand tightness.",
+            "evidence_ids": [
+              "EIA:WPSR:2026-07-17",
+              "EIA:RWTC:2026-07-23",
+              "EIA:WPSR:2026-07-17",
+              "EIA:WPSR:2026-07-17"
+            ]
+          }
+        },
+        {
+          "sample": 5,
+          "accepted": true,
+          "answer": {
+            "expected_pct": -0.8,
+            "prob_up": 0.45,
+            "bull_case": "Despite recent fluctuations, US crude oil stocks remain significantly below their 5-year averages, suggesting structural tightness in the market. Sustained high refinery utilization rates indicate robust demand for feedstock, which may continue to support price levels.",
+            "bear_case": "The WTI price has surged over the past 21 trading days, reaching high levels that may trigger profit-taking. Recent inventory data shows an unexpected build in crude stocks in the most recent report, potentially signaling a softening in the supply-demand balance.",
+            "evidence_ids": [
+              "EIA:WPSR:2026-07-17",
+              "EIA:WPSR:2026-07-17",
+              "EIA:RWTC:2026-07-23",
+              "EIA:WPSR:2026-07-17"
+            ]
+          }
+        },
+        {
+          "sample": 6,
+          "accepted": true,
+          "answer": {
+            "expected_pct": 1.2,
+            "prob_up": 0.45,
+            "bull_case": "The bullish case is supported by the consistently tight stock levels across crude, gasoline, and distillates compared to their 5-year averages, as shown in the 2026-07-17 data. This structural scarcity, combined with high refinery utilization, suggests the market is drawing down inventories to meet robust demand.",
+            "bear_case": "The bearish case rests on the significant recent price momentum, where WTI spot prices have risen 24.74% over the last 21 sessions, increasing the risk of a technical correction or profit-taking. Additionally, crude production remains near high levels around 13.8 million bbl/day, and recent inventory reports have shown periodic builds.",
+            "evidence_ids": [
+              "EIA:WPSR:2026-07-17",
+              "EIA:RWTC:2026-07-23",
+              "EIA:WPSR:2026-07-17",
+              "returns:USO:vol21:2026-07-24"
+            ]
+          }
+        },
+        {
+          "sample": 7,
+          "accepted": true,
+          "answer": {
+            "expected_pct": 1.2,
+            "prob_up": 0.52,
+            "bull_case": "Despite the recent inventory build in EIA:WPSR:2026-07-17, crude oil supply remains tight relative to long-term averages. Specifically, Cushing stocks are significantly below the 5-year mean (-35.7%), providing structural support for WTI pricing even if recent weekly data shows temporary volatility.",
+            "bear_case": "The most recent weekly report indicates a buildup in crude oil stocks (EIA:WPSR:2026-07-17) alongside rising distillate and gasoline inventories. If demand-side growth slows while production remains elevated near the 13.8 million bbl/day level, upward price momentum could stall or reverse.",
+            "evidence_ids": [
+              "EIA:WPSR:2026-07-17",
+              "EIA:WPSR:2026-07-17",
+              "EIA:WPSR:2026-07-17",
+              "EIA:RWTC:2026-07-23"
+            ]
+          }
+        }
+      ],
+      "prompt_sha256": "9bf3ebb95a4e250a391741b5ba4bf167054bd09e81e8f968c84b3b5090054c06"
+    },
+    {
+      "role": "gas specialist (Henry Hub)",
+      "requested": 8,
+      "valid": 8,
+      "samples": [
+        {
+          "sample": 0,
+          "accepted": true,
+          "answer": {
+            "expected_pct": 0.5,
+            "prob_up": 0.52,
+            "bull_case": "Storage injections have significantly tightened recently, falling from 108 Bcf per week in early June to 32 Bcf for the week ending July 17, suggesting demand or supply-side pressures are providing price support.",
+            "bear_case": "Despite the decline in weekly injection rates, absolute storage levels continue to grow, reaching 3056 Bcf, while recent momentum in spot pricing has been negative, with a 7.3 percent decline over the last 21 sessions.",
+            "evidence_ids": [
+              "EIA:WNGSR:2026-07-17",
+              "EIA:RNGWHHD:2026-07-23",
+              "EIA:WNGSR:2026-07-17"
+            ]
+          }
+        },
+        {
+          "sample": 1,
+          "accepted": true,
+          "answer": {
+            "expected_pct": 1.2,
+            "prob_up": 0.52,
+            "bull_case": "Storage injections have significantly tightened over the last two weeks, reaching a low of 32 Bcf for the week ending July 17 (EIA:WNGSR:2026-07-17). This indicates tightening supply-demand balances compared to early June levels.",
+            "bear_case": "The Henry Hub price has experienced a negative 21-day change of 7.3% leading up to the decision date (EIA:RNGWHHD:2026-07-23), suggesting momentum is to the downside despite the recent tightening in storage reports.",
+            "evidence_ids": [
+              "EIA:WNGSR:2026-07-17",
+              "EIA:RNGWHHD:2026-07-23"
+            ]
+          }
+        },
+        {
+          "sample": 2,
+          "accepted": true,
+          "answer": {
+            "expected_pct": 1.2,
+            "prob_up": 0.52,
+            "bull_case": "Storage injections have significantly decelerated over the last month, culminating in a 32 Bcf injection for the week ending July 17. The continued tightening in storage builds relative to historical norms provides a bullish catalyst for Henry Hub prices.",
+            "bear_case": "The Henry Hub spot price has experienced a decline of 7.3% over the last 21 trading days. This persistent downward pressure suggests that current market demand or supply-side dynamics are exerting significant bearish momentum despite the smaller storage builds.",
+            "evidence_ids": [
+              "EIA:WNGSR:2026-07-17",
+              "EIA:RNGWHHD:2026-07-23",
+              "returns:UNG:vol21:2026-07-24"
+            ]
+          }
+        },
+        {
+          "sample": 3,
+          "accepted": true,
+          "answer": {
+            "expected_pct": 1.2,
+            "prob_up": 0.52,
+            "bull_case": "The significant deceleration in storage injections (32 Bcf for week ending July 17) suggests an tightening market balance as peak summer demand likely pressures inventories, potentially setting a floor for prices.",
+            "bear_case": "The recent trend in Henry Hub prices shows a 7.3% decline over the last 21 trading days, and current storage levels remain elevated compared to the 5-year average, which may cap upside potential in the near term.",
+            "evidence_ids": [
+              "EIA:WNGSR:2026-07-17",
+              "EIA:RNGWHHD:2026-07-23",
+              "EIA:WNGSR:2026-07-17"
+            ]
+          }
+        },
+        {
+          "sample": 4,
+          "accepted": true,
+          "answer": {
+            "expected_pct": 0.5,
+            "prob_up": 0.52,
+            "bull_case": "The most recent EIA storage report shows a net injection of only 32 Bcf for the week ending July 17, which is 1.4 Bcf below the 5-year mean for the same week. This tightening of supply-demand balances, coupled with the storage value remaining 6.436% above the 5-year mean, suggests a potential for price support as heat-driven demand potentially outpaces injection rates.",
+            "bear_case": "Total gas storage remains significantly above the 5-year average (+6.436%), which provides a persistent buffer against supply constraints. Recent price trends show a 7.3% decline over the last 21 sessions, indicating downward momentum and a market that is not currently pricing in a severe supply shortfall despite the recent lower weekly injection figures.",
+            "evidence_ids": [
+              "EIA:WNGSR:2026-07-17",
+              "EIA:WNGSR:2026-07-17",
+              "EIA:RNGWHHD:2026-07-23"
+            ]
+          }
+        },
+        {
+          "sample": 5,
+          "accepted": true,
+          "answer": {
+            "expected_pct": 1.2,
+            "prob_up": 0.45,
+            "bull_case": "The bull case rests on the tightening of natural gas storage injections, evidenced by a significant decrease in weekly build rates from a high of 108 Bcf in early June to just 32 Bcf for the week ending July 17, indicating potential supply/demand rebalancing.",
+            "bear_case": "The bear case is supported by the sustained inventory levels which remain 6.436% above the 5-year mean, and the recent negative price momentum of -7.3% over the last 21 trading sessions, suggesting continued market oversupply.",
+            "evidence_ids": [
+              "EIA:WNGSR:2026-07-17",
+              "EIA:WNGSR:2026-07-17",
+              "EIA:RNGWHHD:2026-07-23"
+            ]
+          }
+        },
+        {
+          "sample": 6,
+          "accepted": true,
+          "answer": {
+            "expected_pct": 0.5,
+            "prob_up": 0.45,
+            "bull_case": "Recent storage data indicates a tightening market, with net weekly injections dropping to 32 Bcf for the week ending July 17, 2026. If the demand remains robust during the peak summer cooling season, the market may experience a price recovery from the recent decline.",
+            "bear_case": "The Henry Hub spot price has experienced a significant decline, showing a -7.3% move over the last 21 observations. Given that absolute storage levels remain elevated (3056 Bcf), any potential softening in cooling demand could lead to further downward pressure on prices.",
+            "evidence_ids": [
+              "EIA:WNGSR:2026-07-17",
+              "EIA:RNGWHHD:2026-07-23"
+            ]
+          }
+        },
+        {
+          "sample": 7,
+          "accepted": true,
+          "answer": {
+            "expected_pct": 1.2,
+            "prob_up": 0.52,
+            "bull_case": "Recent EIA storage reports demonstrate a significant tightening of the market, with the most recent weekly build (32 Bcf) showing substantially reduced injection rates, potentially signaling higher summer demand or lower production supply.",
+            "bear_case": "The Henry Hub price has declined by 7.3% over the last 21 trading days. If the cooling demand softens or production remains robust, the accumulated storage volume of 3056 Bcf could continue to weigh on prices.",
+            "evidence_ids": [
+              "EIA:WNGSR:2026-07-17",
+              "EIA:RNGWHHD:2026-07-23",
+              "returns:UNG:vol21:2026-07-24"
+            ]
+          }
+        }
+      ],
+      "prompt_sha256": "e8ce6555566f21d0b0d4452f8ceed88953deb212dded0e7a8abb01dd507f2a4f"
+    },
+    {
+      "role": "synthesizer",
+      "requested": 8,
+      "valid": 6,
+      "samples": [
+        {
+          "sample": 0,
+          "accepted": true,
+          "answer": {
+            "oil": {
+              "expected_pct": 0.25,
+              "prob_up": 0.45,
+              "bull_case": "The WTI forecast is adjusted downward to account for the risk of mean reversion following a 24.74% surge and the cooling effect of high realized volatility, balancing the EIA's tight storage report against the recent trend. The Henry Hub forecast is adjusted slightly downward from the original specialist view, acknowledging the strong bearish momentum signaled by the -7.3% 21-day price move, while tempering the bullish interpretation of the lower injection rate which might be offset by the weak recent price action.",
+              "bear_case": ""
+            },
+            "gas": {
+              "expected_pct": 0.45,
+              "prob_up": 0.48,
+              "bull_case": "The WTI forecast is adjusted downward to account for the risk of mean reversion following a 24.74% surge and the cooling effect of high realized volatility, balancing the EIA's tight storage report against the recent trend. The Henry Hub forecast is adjusted slightly downward from the original specialist view, acknowledging the strong bearish momentum signaled by the -7.3% 21-day price move, while tempering the bullish interpretation of the lower injection rate which might be offset by the weak recent price action.",
+              "bear_case": ""
+            },
+            "conflict": 0.3,
+            "mechanisms": [
+              "heating_demand"
+            ]
+          }
+        },
+        {
+          "sample": 1,
+          "accepted": true,
+          "answer": {
+            "oil": {
+              "expected_pct": 0.25,
+              "prob_up": 0.45,
+              "bull_case": "The WTI forecast is adjusted downward to account for significant mean reversion pressure following a 24.74% surge and high realized volatility, balancing the EIA's tight storage report. The Henry Hub forecast is adjusted slightly downward from the original specialist mean, acknowledging the persistent downward price momentum despite recent storage tightening.",
+              "bear_case": ""
+            },
+            "gas": {
+              "expected_pct": 0.5,
+              "prob_up": 0.48,
+              "bull_case": "The WTI forecast is adjusted downward to account for significant mean reversion pressure following a 24.74% surge and high realized volatility, balancing the EIA's tight storage report. The Henry Hub forecast is adjusted slightly downward from the original specialist mean, acknowledging the persistent downward price momentum despite recent storage tightening.",
+              "bear_case": ""
+            },
+            "conflict": 0.4,
+            "mechanisms": [
+              "heating_demand"
+            ]
+          }
+        },
+        {
+          "sample": 2,
+          "accepted": false,
+          "error": "ServerError: 503 UNAVAILABLE. {'error': {'code': 503, 'message': 'This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.', 'status': 'UNAVAILABLE'}}"
+        },
+        {
+          "sample": 3,
+          "accepted": true,
+          "answer": {
+            "oil": {
+              "expected_pct": 0.25,
+              "prob_up": 0.45,
+              "bull_case": "The WTI forecast is adjusted downward from the specialist's mean. While tight storage remains supportive, the 24.74% gain over the last 21 trading days significantly elevates the risk of mean reversion, compounded by high realized volatility of 47.91%. For Henry Hub, the specialist's expectation of a 0.94% increase is tempered; despite the sharp drop in injection rates to 32 Bcf, the 21-day momentum is negative (-7.3%), and the market faces no immediate catalyst for a sustained reversal within the 21-day horizon.",
+              "bear_case": ""
+            },
+            "gas": {
+              "expected_pct": 0.5,
+              "prob_up": 0.48,
+              "bull_case": "The WTI forecast is adjusted downward from the specialist's mean. While tight storage remains supportive, the 24.74% gain over the last 21 trading days significantly elevates the risk of mean reversion, compounded by high realized volatility of 47.91%. For Henry Hub, the specialist's expectation of a 0.94% increase is tempered; despite the sharp drop in injection rates to 32 Bcf, the 21-day momentum is negative (-7.3%), and the market faces no immediate catalyst for a sustained reversal within the 21-day horizon.",
+              "bear_case": ""
+            },
+            "conflict": 0.3,
+            "mechanisms": [
+              "heating_demand"
+            ]
+          }
+        },
+        {
+          "sample": 4,
+          "accepted": false,
+          "error": "ServerError: 503 UNAVAILABLE. {'error': {'code': 503, 'message': 'This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.', 'status': 'UNAVAILABLE'}}"
+        },
+        {
+          "sample": 5,
+          "accepted": true,
+          "answer": {
+            "oil": {
+              "expected_pct": 0.35,
+              "prob_up": 0.45,
+              "bull_case": "The WTI forecast is slightly adjusted downward from the specialist's mean to reflect the overextension suggested by the 24.74% rally and the high volatility (47.91%), which introduces significant mean-reversion risk despite underlying stock tightness. For Henry Hub, the specialist's forecast of 0.9375% is retained as it aligns with the bullish implications of the tightening weekly storage injection rates, which appear to outweigh the recent 7.3% price decline.",
+              "bear_case": ""
+            },
+            "gas": {
+              "expected_pct": 0.9375,
+              "prob_up": 0.5025,
+              "bull_case": "The WTI forecast is slightly adjusted downward from the specialist's mean to reflect the overextension suggested by the 24.74% rally and the high volatility (47.91%), which introduces significant mean-reversion risk despite underlying stock tightness. For Henry Hub, the specialist's forecast of 0.9375% is retained as it aligns with the bullish implications of the tightening weekly storage injection rates, which appear to outweigh the recent 7.3% price decline.",
+              "bear_case": ""
+            },
+            "conflict": 0.3,
+            "mechanisms": [
+              "heating_demand"
+            ]
+          }
+        },
+        {
+          "sample": 6,
+          "accepted": true,
+          "answer": {
+            "oil": {
+              "expected_pct": 0.25,
+              "prob_up": 0.45,
+              "bull_case": "The WTI forecast is adjusted slightly downward from the raw specialist mean of 0.45%, acknowledging the strong technical overextension after a 24.74% rally and high realized volatility of 47.91%. While crack spreads remain a bullish driver, the short-term mean reversion risk and inventory build provide a capped outlook. Henry Hub is adjusted to reflect the persistent downward momentum observed in the last 21 trading days, with the forecast tempered to acknowledge the bullish signal from low storage injections.",
+              "bear_case": ""
+            },
+            "gas": {
+              "expected_pct": 0.35,
+              "prob_up": 0.48,
+              "bull_case": "The WTI forecast is adjusted slightly downward from the raw specialist mean of 0.45%, acknowledging the strong technical overextension after a 24.74% rally and high realized volatility of 47.91%. While crack spreads remain a bullish driver, the short-term mean reversion risk and inventory build provide a capped outlook. Henry Hub is adjusted to reflect the persistent downward momentum observed in the last 21 trading days, with the forecast tempered to acknowledge the bullish signal from low storage injections.",
+              "bear_case": ""
+            },
+            "conflict": 0.3,
+            "mechanisms": [
+              "heating_demand"
+            ]
+          }
+        },
+        {
+          "sample": 7,
+          "accepted": true,
+          "answer": {
+            "oil": {
+              "expected_pct": 0.25,
+              "prob_up": 0.45,
+              "bull_case": "The WTI forecast is adjusted downward from the specialist's mean due to the high realized volatility and evidence of a massive 24.74% rally, suggesting a high probability of mean reversion despite structurally tight supply. Henry Hub forecasts are balanced between tight storage injections and downward price momentum; given the lack of immediate supply-side shocks, a slightly bullish tilt is maintained reflecting the storage data.",
+              "bear_case": ""
+            },
+            "gas": {
+              "expected_pct": 0.95,
+              "prob_up": 0.51,
+              "bull_case": "The WTI forecast is adjusted downward from the specialist's mean due to the high realized volatility and evidence of a massive 24.74% rally, suggesting a high probability of mean reversion despite structurally tight supply. Henry Hub forecasts are balanced between tight storage injections and downward price momentum; given the lack of immediate supply-side shocks, a slightly bullish tilt is maintained reflecting the storage data.",
+              "bear_case": ""
+            },
+            "conflict": 0.3,
+            "mechanisms": [
+              "heating_demand"
+            ]
+          }
+        }
+      ],
+      "prompt_sha256": "1743e0e31f19afcce5d1c35e3755371fbfa1cbdfd9566346f8607845dab102a0"
+    },
+    {
+      "role": "critic",
+      "requested": 5,
+      "valid": 5,
+      "samples": [
+        {
+          "sample": 0,
+          "accepted": true,
+          "answer": {
+            "oil": "flag",
+            "gas": "flag",
+            "reason": "The claim regarding the cooling effect of natural gas prices on WTI via 'heating_demand' is fundamentally flawed as a transmission mechanism for mid-summer crude oil prices. Furthermore, the volatility statistics for USO (47.91% annualized) are cited as a predictor for directional price swings, which is a conceptual misapplication of volatility metrics. | The claim that 32 Bcf is the lowest injection 'in the period provided' cannot be verified against the provided evidence, as only one storage data point was included in the evidence set. Additionally, there is no evidence provided to support the inference that high realized volatility implies specific future directional price swings.",
+            "oil_evidence_ids": [],
+            "gas_evidence_ids": [
+              "EIA:WNGSR:2026-07-17",
+              "returns:UNG:vol21:2026-07-24"
+            ]
+          }
+        },
+        {
+          "sample": 1,
+          "accepted": true,
+          "answer": {
+            "oil": "flag",
+            "gas": "flag",
+            "reason": "The link between Henry Hub prices and WTI via heating_demand is conceptually weak for a summer trading period, as natural gas heating demand is seasonally insignificant in late July, making the bearish argument for WTI based on gas price declines structurally unsupported. | The claim that the weekly net injection rate of 32 Bcf is the lowest in the provided period is unsupported, as no historical context or prior data points are provided in the evidence to substantiate the 'lowest in the period' claim.",
+            "oil_evidence_ids": [],
+            "gas_evidence_ids": [
+              "EIA:WNGSR:2026-07-17"
+            ]
+          }
+        },
+        {
+          "sample": 2,
+          "accepted": true,
+          "answer": {
+            "oil": "flag",
+            "gas": "flag",
+            "reason": "The claim linking Henry Hub price declines to WTI via 'heating_demand' is fundamentally flawed. Henry Hub is a natural gas benchmark, and while there is an associated gas relationship, attributing WTI price cooling specifically to 'heating_demand' for natural gas is not supported by standard energy market logic, especially in July. | The claim regarding the 'lowest in the period provided' for the injection rate is not supported by the evidence, as the evidence only provides data for one specific week (week ending 2026-07-17) and does not provide historical context to support that it is the lowest within a broader period.",
+            "oil_evidence_ids": [],
+            "gas_evidence_ids": [
+              "EIA:WNGSR:2026-07-17"
+            ]
+          }
+        },
+        {
+          "sample": 3,
+          "accepted": true,
+          "answer": {
+            "oil": "flag",
+            "gas": "flag",
+            "reason": "The claim regarding a 24.74% rise over the last 21 trading days is accurately cited, but using short-term momentum as a primary indicator for mean reversion is a subjective technical analysis strategy rather than a fundamental driver of price; furthermore, the cross-commodity link is weakly supported, as Henry Hub's price volatility does not reliably dictate WTI prices via heating demand in July. | The claim that the injection rate of 32 Bcf is the lowest in the period provided is factually unsupported by the evidence supplied, as no historical context or previous weekly data is included in the provided evidence object to permit such a comparison.",
+            "oil_evidence_ids": [],
+            "gas_evidence_ids": [
+              "EIA:WNGSR:2026-07-17"
+            ]
+          }
+        },
+        {
+          "sample": 4,
+          "accepted": true,
+          "answer": {
+            "oil": "flag",
+            "gas": "pass",
+            "reason": "The claim that Henry Hub price movements act as a drag on WTI via heating demand is logically inconsistent with the current seasonal timing (late July). Changes in Henry Hub spot prices during summer are driven by power generation and storage, not residential heating demand, making the cited link mechanism non-representative of current market drivers. | The view identifies the injection rate as the 'lowest in the period provided', but the provided evidence is a single snapshot for the week ending 2026-07-17. The claim lacks the longitudinal data necessary to justify such a comparative statement.",
+            "oil_evidence_ids": [],
+            "gas_evidence_ids": [
+              "EIA:WNGSR:2026-07-17"
+            ]
+          }
+        }
+      ],
+      "prompt_sha256": "0abdda0a4a522339c69d3fe7f04c273182f38a4b0b780a4292a39afcfbd3b204"
+    }
+  ],
+  "forecasts": {
+    "oil": {
+      "expected_pct": 0.26666666666666666,
+      "std_pct": 1.035903102657405,
+      "prob_up": 0.45,
+      "verdict": "flag",
+      "evidence_ids": [
+        "EIA:CRACK321_NYH:2026-07-23",
+        "EIA:RNGWHHD:2026-07-23",
+        "EIA:RWTC:2026-07-23",
+        "EIA:WPSR:2026-07-03",
+        "EIA:WPSR:2026-07-17",
+        "returns:USO:vol21:2026-07-24"
+      ]
+    },
+    "gas": {
+      "expected_pct": 0.6145833333333334,
+      "std_pct": 0.44640345167422996,
+      "prob_up": 0.48875,
+      "verdict": "flag",
+      "evidence_ids": [
+        "EIA:RNGWHHD:2026-07-23",
+        "EIA:WNGSR:2026-07-17",
+        "returns:UNG:vol21:2026-07-24"
+      ]
+    }
+  },
+  "flags": [],
+  "conflict": 0.3166666666666667,
+  "view_set": {
+    "available_at": "2026-07-24T20:00:00+00:00",
+    "views": [
+      {
+        "view_id": "synthesis_wti:2026-07-24T20:00:00+00:00",
+        "agent_id": "synthesis_wti",
+        "assets": {
+          "COP": 0.25,
+          "EOG": 0.25,
+          "OXY": 0.25,
+          "DVN": 0.25,
+          "VLO": -0.5,
+          "MPC": -0.5
+        },
+        "expected_return": 0.00016811524021112596,
+        "sample_std": 0.0009795999315301894,
+        "horizon_days": 21,
+        "available_at": "2026-07-24T20:00:00+00:00",
+        "evidence_ids": [
+          "EIA:CRACK321_NYH:2026-07-23",
+          "EIA:RNGWHHD:2026-07-23",
+          "EIA:RWTC:2026-07-23",
+          "EIA:WPSR:2026-07-03",
+          "EIA:WPSR:2026-07-17",
+          "returns:USO:vol21:2026-07-24",
+          "returns:USO~COP+EOG+OXY+DVN+VLO+MPC:beta252:through:2026-07-24T20:00:00+00:00"
+        ],
+        "evidence_available_at": [
+          "2026-07-23T21:00:00+00:00",
+          "2026-07-23T21:00:00+00:00",
+          "2026-07-23T21:00:00+00:00",
+          "2026-07-08T14:30:00+00:00",
+          "2026-07-22T14:30:00+00:00",
+          "2026-07-24T20:00:00+00:00",
+          "2026-07-24T20:00:00+00:00"
+        ],
+        "gate_passed": true,
+        "origin": "llm",
+        "model_id": "critic=gemini-3.1-flash-lite;crude_specialist=gemini-3.1-flash-lite;gas_specialist=gemini-3.1-flash-lite;synthesizer=gemini-3.1-flash-lite",
+        "model_training_cutoff": "2026-05-31T23:59:59+00:00"
+      },
+      {
+        "view_id": "synthesis_henry_hub:2026-07-24T20:00:00+00:00",
+        "agent_id": "synthesis_henry_hub",
+        "assets": {
+          "EQT": 1.0,
+          "COP": -0.25,
+          "EOG": -0.25,
+          "OXY": -0.25,
+          "DVN": -0.25
+        },
+        "expected_return": 0.0010965958536014748,
+        "sample_std": 0.0026764373376035994,
+        "horizon_days": 21,
+        "available_at": "2026-07-24T20:00:00+00:00",
+        "evidence_ids": [
+          "EIA:RNGWHHD:2026-07-23",
+          "EIA:WNGSR:2026-07-17",
+          "returns:UNG:vol21:2026-07-24",
+          "returns:UNG~EQT+COP+EOG+OXY+DVN:beta252:through:2026-07-24T20:00:00+00:00"
+        ],
+        "evidence_available_at": [
+          "2026-07-23T21:00:00+00:00",
+          "2026-07-23T14:30:00+00:00",
+          "2026-07-24T20:00:00+00:00",
+          "2026-07-24T20:00:00+00:00"
+        ],
+        "gate_passed": true,
+        "origin": "llm",
+        "model_id": "critic=gemini-3.1-flash-lite;crude_specialist=gemini-3.1-flash-lite;gas_specialist=gemini-3.1-flash-lite;synthesizer=gemini-3.1-flash-lite",
+        "model_training_cutoff": "2026-05-31T23:59:59+00:00"
+      }
+    ],
+    "regime_flags": [],
+    "disagreement": 0.3166666666666667,
+    "gate_passed": true,
+    "origin": "llm",
+    "model_id": "critic=gemini-3.1-flash-lite;crude_specialist=gemini-3.1-flash-lite;gas_specialist=gemini-3.1-flash-lite;synthesizer=gemini-3.1-flash-lite",
+    "model_training_cutoff": "2026-05-31T23:59:59+00:00"
+  }
+}

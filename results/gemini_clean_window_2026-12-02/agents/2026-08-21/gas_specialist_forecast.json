@@ -1,0 +1,72 @@
+{
+  "agent_id": "gas_specialist",
+  "commodity": "henry_hub",
+  "decision_at": "2026-08-21T20:00:00+00:00",
+  "model_id": "gemini-3.1-flash-lite",
+  "model_training_cutoff": "2026-05-31T23:59:59Z",
+  "prompt_version": "gas_specialist_v2",
+  "prompt_sha256": "e8ce6555566f21d0b0d4452f8ceed88953deb212dded0e7a8abb01dd507f2a4f",
+  "packet_sha256": "bc5879cda7deebdca699b56aa1f94b8a2613bbd953267853442ea443d0d86fb1",
+  "n_requested": 8,
+  "n_valid": 8,
+  "n_abstain": 0,
+  "rejected": [],
+  "status": "ok",
+  "henry_hub_21d_mean_pct": 0.80625,
+  "henry_hub_21d_std_pct": 0.34686092313779016,
+  "prob_up": 0.52375,
+  "share_up": 1.0,
+  "event_probabilities": {
+    "supply_shock": 0.125,
+    "demand_shock": 0.16249999999999998,
+    "vol_spike": 0.21250000000000002
+  },
+  "evidence": {
+    "EIA:RNGWHHD:2026-08-20": "2026-08-20T21:00:00+00:00",
+    "EIA:WNGSR:2026-08-14": "2026-08-20T14:30:00+00:00",
+    "returns:UNG:vol21:2026-08-21": "2026-08-21T20:00:00+00:00"
+  },
+  "drivers": [
+    {
+      "evidence_id": "EIA:WNGSR:2026-08-14",
+      "available_at": "2026-08-20T14:30:00+00:00",
+      "bullish": 8,
+      "bearish": 1,
+      "neutral": 0,
+      "claims": [
+        "The net change in storage was 16 Bcf, which is 13.4 Bcf below the 5-year mean for that week.",
+        "Net storage injection fell to 16 Bcf, indicating tightening market balance.",
+        "Recent storage injection of 16 Bcf is significantly low compared to seasonal norms."
+      ]
+    },
+    {
+      "evidence_id": "EIA:RNGWHHD:2026-08-20",
+      "available_at": "2026-08-20T21:00:00+00:00",
+      "bullish": 1,
+      "bearish": 1,
+      "neutral": 4,
+      "claims": [
+        "Henry Hub spot price of 2.94 USD/MMBtu reflects a recent 21-day change of 0.34 percent.",
+        "Henry Hub spot price of 2.94 USD/MMBtu showing moderate recent volatility.",
+        "The 5-day spot price momentum of 4.26% suggests the market has recently priced in significant strength."
+      ]
+    },
+    {
+      "evidence_id": "returns:UNG:vol21:2026-08-21",
+      "available_at": "2026-08-21T20:00:00+00:00",
+      "bullish": 0,
+      "bearish": 0,
+      "neutral": 5,
+      "claims": [
+        "Typical 21-session volatility of 8.94 percent sets the expected range for price movement.",
+        "Typical 21-session move is 8.94% with annualized volatility of 30.95%.",
+        "High annualised volatility of 30.95% suggests potential for significant price swings in either direction."
+      ]
+    }
+  ],
+  "provider": "gemini",
+  "temperature": null,
+  "effort": null,
+  "smoke": false,
+  "clean_test": true
+}

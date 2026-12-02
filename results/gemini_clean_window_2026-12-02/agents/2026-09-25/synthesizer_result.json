@@ -1,0 +1,82 @@
+{
+  "agent_id": "synthesizer",
+  "decision_at": "2026-09-25T20:00:00+00:00",
+  "model_id": "gemini-3.1-flash-lite",
+  "model_training_cutoff": "2026-05-31T23:59:59Z",
+  "prompt_version": "synthesizer_v2",
+  "prompt_sha256": "1743e0e31f19afcce5d1c35e3755371fbfa1cbdfd9566346f8607845dab102a0",
+  "input_sha256": "ae362a4d681c7e282e85fe8901c4d440bee253a0c44e7ab1a14c9e41abb1354f",
+  "in_scope": [
+    "wti",
+    "henry_hub"
+  ],
+  "n_requested": 8,
+  "n_valid": 7,
+  "n_abstain": 0,
+  "rejected": [
+    {
+      "index": 6,
+      "problems": [
+        "ClientError: 429 RESOURCE_EXHAUSTED. {'error': {'code': 429, 'message': 'You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://ai.dev/rate-limit. \\n* Quota exceeded for metric: generativelanguage.googleapis.com/generate_content_free_tier_requests, limit: 15, model: gemini-3.1-flash-lite, description: Generate content requests per minute"
+      ]
+    }
+  ],
+  "status": "ok",
+  "commodities": {
+    "wti": {
+      "mean_pct": -0.7317857142857143,
+      "synthesizer_std_pct": 0.23819947123207075,
+      "specialist_mean_pct": -0.7625,
+      "specialist_std_pct": 0.5356904756613522,
+      "combined_std_pct": 0.5862621203945586,
+      "prob_up": 0.46,
+      "share_up": 0.0,
+      "evidence": {
+        "EIA:CRACK321_NYH:2026-09-24": "2026-09-24T21:00:00+00:00",
+        "EIA:RWTC:2026-09-24": "2026-09-24T21:00:00+00:00",
+        "EIA:WNGSR:2026-09-18": "2026-09-24T14:30:00+00:00",
+        "EIA:WPSR:2026-09-18": "2026-09-23T14:30:00+00:00"
+      }
+    },
+    "henry_hub": {
+      "mean_pct": -0.12625,
+      "synthesizer_std_pct": 0.19303092368840802,
+      "specialist_mean_pct": 0.0062500000000000056,
+      "specialist_std_pct": 0.9431851431642222,
+      "combined_std_pct": 0.9627352449067783,
+      "prob_up": 0.4585714285714286,
+      "share_up": 0.2857142857142857,
+      "evidence": {
+        "EIA:RNGWHHD:2026-09-24": "2026-09-24T21:00:00+00:00",
+        "EIA:WNGSR:2026-09-18": "2026-09-24T14:30:00+00:00",
+        "returns:UNG:vol21:2026-09-25": "2026-09-25T20:00:00+00:00"
+      }
+    }
+  },
+  "conflict": 0.32142857142857145,
+  "regime_probabilities": {
+    "supply_shock": 0.10085714285714285,
+    "demand_shock": 0.12057142857142857,
+    "vol_spike": 0.22942857142857145,
+    "regional_gas_decoupling": 0.15,
+    "oil_equity_decoupling": 0.11428571428571428
+  },
+  "links": [
+    {
+      "mechanism": "heating_demand",
+      "from_move": "down",
+      "to_commodity": "wti",
+      "effect": "bearish",
+      "share": 0.7142857142857143,
+      "evidence_ids": [
+        "EIA:WNGSR:2026-09-18"
+      ],
+      "explanations": [
+        "Healthy natural gas storage builds imply low heating demand, which reduces associated demand for crude-based heating fuels.",
+        "Healthy natural gas storage levels imply a lack of cold-weather-driven heating demand, which removes a typical source of support for crude prices via the heating demand mechanism."
+      ]
+    }
+  ],
+  "provider": "gemini",
+  "smoke": false
+}

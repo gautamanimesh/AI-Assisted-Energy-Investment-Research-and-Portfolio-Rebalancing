@@ -1,0 +1,75 @@
+{
+  "agent_id": "synthesizer",
+  "decision_at": "2026-07-17T20:00:00+00:00",
+  "model_id": "gemini-3.1-flash-lite",
+  "model_training_cutoff": "2026-05-31T23:59:59Z",
+  "prompt_version": "synthesizer_v2",
+  "prompt_sha256": "1743e0e31f19afcce5d1c35e3755371fbfa1cbdfd9566346f8607845dab102a0",
+  "input_sha256": "bdaece5c36ab96d9c59b276fbfbb5d1684c2d7074721dcd7847dee5e7905f4ad",
+  "in_scope": [
+    "wti",
+    "henry_hub"
+  ],
+  "n_requested": 8,
+  "n_valid": 8,
+  "n_abstain": 0,
+  "rejected": [],
+  "status": "ok",
+  "commodities": {
+    "wti": {
+      "mean_pct": 0.5790625,
+      "synthesizer_std_pct": 0.028666415765790182,
+      "specialist_mean_pct": 0.56875,
+      "specialist_std_pct": 0.5681659088681755,
+      "combined_std_pct": 0.5688886212545098,
+      "prob_up": 0.5121875,
+      "share_up": 1.0,
+      "evidence": {
+        "EIA:CRACK321_NYH:2026-07-16": "2026-07-16T21:00:00+00:00",
+        "EIA:RWTC:2026-07-16": "2026-07-16T21:00:00+00:00",
+        "EIA:WPSR:2026-07-10": "2026-07-15T14:30:00+00:00",
+        "returns:USO:vol21:2026-07-17": "2026-07-17T20:00:00+00:00"
+      }
+    },
+    "henry_hub": {
+      "mean_pct": 0.5756249999999999,
+      "synthesizer_std_pct": 0.0017677669529663704,
+      "specialist_mean_pct": 0.575,
+      "specialist_std_pct": 0.6164414002968976,
+      "combined_std_pct": 0.6164439350013917,
+      "prob_up": 0.50109375,
+      "share_up": 1.0,
+      "evidence": {
+        "EIA:RNGWHHD:2026-07-16": "2026-07-16T21:00:00+00:00",
+        "EIA:WNGSR:2026-07-10": "2026-07-16T14:30:00+00:00",
+        "returns:UNG:vol21:2026-07-17": "2026-07-17T20:00:00+00:00"
+      }
+    }
+  },
+  "conflict": 0.25,
+  "regime_probabilities": {
+    "supply_shock": 0.121640625,
+    "demand_shock": 0.13328125000000002,
+    "vol_spike": 0.20671875,
+    "regional_gas_decoupling": 0.15,
+    "oil_equity_decoupling": 0.15
+  },
+  "links": [
+    {
+      "mechanism": "crack_spread_runs",
+      "from_move": "up",
+      "to_commodity": "wti",
+      "effect": "bullish",
+      "share": 1.0,
+      "evidence_ids": [
+        "EIA:CRACK321_NYH:2026-07-16"
+      ],
+      "explanations": [
+        "High 3-2-1 crack spreads incentivize refiners to increase crude intake, providing support to WTI prices.",
+        "High 3-2-1 crack spreads indicate strong refining margins, encouraging higher refinery utilization and increased demand for crude oil, supporting a bullish outlook for WTI."
+      ]
+    }
+  ],
+  "provider": "gemini",
+  "smoke": false
+}

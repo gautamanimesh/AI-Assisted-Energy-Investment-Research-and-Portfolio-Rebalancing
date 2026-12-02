@@ -5,9 +5,9 @@
 # puts the synthesizer on the larger model; its cutoff counts for the clean test window too.
 
 agent_id: synthesizer
-provider: null                 # REQUIRED: gemini or anthropic
-model_id: null                 # REQUIRED: the exact pinned model ID
-model_training_cutoff: null    # REQUIRED: documented training-data cutoff, end of the stated month, with timezone
+provider: gemini                # pinned 2026-12-02 (PROJECT_LOG entry 53)
+model_id: gemini-3.1-flash-lite  # version 3.1-flash-lite-05-2026; answers as itself (tested 2026-12-02)
+model_training_cutoff: '2026-05-31T23:59:59Z'   # NOT documented: the release month (May 2026) as an upper bound (PROJECT_LOG entry 53)
 
 samples: 8                     # independent calls per decision
 temperature: null              # null = the provider's default sampling (Claude rejects any temperature)
@@ -35,3 +35,5 @@ commodities:
     group: {long: gas_ep, short: oil_ep}
     proxy: UNG
 beta_window: 252
+min_forecast_std_pct: 1.0       # floor on a forecast's uncertainty (percent over 21 days): identical answers never mean certainty (PROJECT_LOG entry 47)
+clean_margin_days: 30            # a decision counts as clean only 30 days after the model's cutoff (entry 47)

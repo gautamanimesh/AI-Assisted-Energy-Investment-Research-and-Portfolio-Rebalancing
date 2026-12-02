@@ -1,0 +1,54 @@
+{
+  "agent_id": "critic",
+  "decision_at": "2026-08-07T20:00:00+00:00",
+  "model_id": "gemini-3.1-flash-lite",
+  "model_training_cutoff": "2026-05-31T23:59:59Z",
+  "prompt_version": "critic_v2",
+  "prompt_sha256": "0abdda0a4a522339c69d3fe7f04c273182f38a4b0b780a4292a39afcfbd3b204",
+  "input_sha256": "e4533bf729713371fdbcd062cf9fb86fa90e45eba26ac5ec22cad9b2a4e70ed1",
+  "n_requested": 5,
+  "n_valid": 5,
+  "rejected": [],
+  "status": "ok",
+  "verdicts": {
+    "wti": {
+      "decision": "flag",
+      "share_drop": 0.0,
+      "share_flag_or_drop": 0.8,
+      "code_problems": [],
+      "objections": [
+        "The claim regarding inventory levels being below 5-year averages contradicts the cited evidence. While the claim asserts a deficit, the EIA data shows crude stocks ex-SPR are actually 406.987 million barrels. Furthermore, while the claim links crack spreads to demand, it fails to account for the impact of record-high refinery utilization rates (over 96%) which were cited in the supporting evidence",
+        "The claim regarding inventory levels being below 5-year averages contradicts the cited evidence, which shows specific inventory categories are mixed, and the claim about refinery utilization at 97.2% is outdated, as the most recent data shows a decline to 96.5%.",
+        "The claim regarding inventory levels being below 5-year averages is contradictory; the evidence provided (EIA:WPSR:2026-07-31) explicitly lists crude stocks ex-spr as being -5.726% below the 5-year mean, but the report shows an absolute value increase in crude stocks over the week, and the claim generalizes 'inventory levels' while ignoring the specific nuance of current stock trends."
+      ],
+      "unsupported_evidence_ids": {
+        "EIA:WPSR:2026-07-31": 1,
+        "EIA:RWTC:2026-08-06": 1
+      },
+      "mismatched_numbers": {
+        "EIA:WPSR:2026-07-31": 1,
+        "EIA:WPSR:2026-07-24": 1
+      },
+      "unsupported_links": {}
+    },
+    "henry_hub": {
+      "decision": "flag",
+      "share_drop": 0.0,
+      "share_flag_or_drop": 0.8,
+      "code_problems": [],
+      "objections": [
+        "The claim states that inventory storage injection rates have slowed from 87 Bcf in late June to 33 Bcf in the most recent report. The provided evidence (EIA:WNGSR:2026-07-24 and EIA:WNGSR:2026-07-31) does not contain the 87 Bcf figure for late June, making the assertion about the magnitude of the deceleration unverifiable within the provided dataset.",
+        "The claim that storage injection rates have slowed compared to June is not supported by the cited storage reports, which provide weekly net changes but lack the June context, and the interpretation of the 21-day price drop as 'oversold' is a subjective market sentiment interpretation not inherent to the evidence provided.",
+        "The claim that 'storage injection rates have slowed significantly' is not supported by the evidence; the net change in weekly storage reported in EIA:WNGSR:2026-07-31 was 33 Bcf, which is an increase from the 28 Bcf reported in EIA:WNGSR:2026-07-24."
+      ],
+      "unsupported_evidence_ids": {
+        "EIA:WNGSR:2026-07-24": 1,
+        "EIA:WNGSR:2026-07-31": 3
+      },
+      "mismatched_numbers": {},
+      "unsupported_links": {}
+    }
+  },
+  "provider": "gemini",
+  "smoke": false
+}

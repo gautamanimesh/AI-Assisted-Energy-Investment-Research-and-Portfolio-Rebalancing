@@ -1,0 +1,71 @@
+{
+  "agent_id": "synthesizer",
+  "decision_at": "2026-09-11T20:00:00+00:00",
+  "model_id": "scripted-synthesizer",
+  "model_training_cutoff": null,
+  "prompt_version": "synthesizer_v2",
+  "prompt_sha256": "1743e0e31f19afcce5d1c35e3755371fbfa1cbdfd9566346f8607845dab102a0",
+  "input_sha256": "fa76fb7ceb13ff413f8bbc95f8c8e9acf9366b84d453c37e9e80e26c657d6b35",
+  "in_scope": [
+    "wti",
+    "henry_hub"
+  ],
+  "n_requested": 8,
+  "n_valid": 8,
+  "n_abstain": 0,
+  "rejected": [],
+  "status": "ok",
+  "commodities": {
+    "wti": {
+      "mean_pct": -1.8037572281074965,
+      "synthesizer_std_pct": 0.393224156570297,
+      "specialist_mean_pct": -1.5628612879123709,
+      "specialist_std_pct": 2.251368496487242,
+      "combined_std_pct": 2.285450796732593,
+      "prob_up": 0.3911275509674751,
+      "share_up": 0.0,
+      "evidence": {
+        "EIA:WNGSR:2026-07-17": "2026-07-23T14:30:00+00:00",
+        "EIA:WPSR:2026-07-17": "2026-07-22T14:30:00+00:00"
+      }
+    },
+    "henry_hub": {
+      "mean_pct": -1.8214069113149076,
+      "synthesizer_std_pct": 0.33322882633462175,
+      "specialist_mean_pct": -1.9007421859109104,
+      "specialist_std_pct": 2.452851225712267,
+      "combined_std_pct": 2.47538291708142,
+      "prob_up": 0.4679765901423175,
+      "share_up": 0.0,
+      "evidence": {
+        "EIA:WNGSR:2026-07-17": "2026-07-23T14:30:00+00:00"
+      }
+    }
+  },
+  "conflict": 0.24308485908532326,
+  "regime_probabilities": {
+    "supply_shock": 0.1,
+    "demand_shock": 0.2,
+    "vol_spike": 0.5712439528638159,
+    "regional_gas_decoupling": 0.1,
+    "oil_equity_decoupling": 0.2
+  },
+  "links": [
+    {
+      "mechanism": "heating_demand",
+      "from_move": "up",
+      "to_commodity": "wti",
+      "effect": "bullish",
+      "share": 1.0,
+      "evidence_ids": [
+        "EIA:WNGSR:2026-07-17"
+      ],
+      "explanations": [
+        "A cold-weather gas draw tends to come with distillate draws.",
+        "A cold-weather gas draw tends to come with distillate draws."
+      ]
+    }
+  ],
+  "provider": "scripted",
+  "smoke": true
+}

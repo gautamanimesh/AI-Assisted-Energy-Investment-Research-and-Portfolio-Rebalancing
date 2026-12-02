@@ -1,0 +1,109 @@
+{
+  "prompt_version": "synthesizer_v2",
+  "decision_at": "2026-10-09T20:00:00+00:00",
+  "decision_date_new_york": "2026-10-09",
+  "horizon_trading_days": 21,
+  "in_scope": [
+    "wti"
+  ],
+  "specialists": [
+    {
+      "agent_id": "crude_specialist",
+      "commodity": "wti",
+      "forecast_mean_pct": 0.2333333333333333,
+      "forecast_std_pct": 0.7082843120291926,
+      "prob_up": 0.49666666666666665,
+      "share_up": 0.6666666666666666,
+      "n_answers": 6,
+      "event_probabilities": {
+        "supply_shock": 0.125,
+        "demand_shock": 0.125,
+        "vol_spike": 0.21666666666666667
+      },
+      "drivers": [
+        {
+          "evidence_id": "EIA:WPSR:2026-10-02",
+          "available_at": "2026-10-07T14:30:00+00:00",
+          "bullish": 8,
+          "bearish": 8,
+          "neutral": 0,
+          "claims": [
+            "Significant drawdown in crude stocks despite rising production",
+            "Distillate and gasoline stocks remain below 5-year averages",
+            "Crude stocks experienced a sharp decrease of 3.186 million barrels, supporting prices."
+          ]
+        },
+        {
+          "evidence_id": "EIA:RBRTE:2026-10-08",
+          "available_at": "2026-10-08T21:00:00+00:00",
+          "bullish": 3,
+          "bearish": 0,
+          "neutral": 0,
+          "claims": [
+            "High Brent-WTI spread indicating regional crude strength",
+            "The Brent-WTI spread is significantly wide, suggesting WTI may potentially catch up if the global market remains tight.",
+            "Brent spot price exhibiting strong positive momentum with an 18.87% 21-day move."
+          ]
+        },
+        {
+          "evidence_id": "EIA:WPSR:2026-09-25",
+          "available_at": "2026-09-30T14:30:00+00:00",
+          "bullish": 0,
+          "bearish": 3,
+          "neutral": 0,
+          "claims": [
+            "Refinery utilization decline to 92.5 percent",
+            "Refinery utilization dropped to 92.5%, suggesting lower throughput demand.",
+            "Refinery utilization dropped to 92.5%, indicating softer demand for crude oil refining."
+          ]
+        }
+      ]
+    }
+  ],
+  "mechanism_map": {
+    "heating_demand": {
+      "from": "henry_hub",
+      "to": "wti",
+      "sign": "positive",
+      "acts_within_horizon": true,
+      "lag": "days to weeks",
+      "description": "Cold spells draw down gas storage and distillate (heating oil) stocks together, so a weather-driven gas draw tends to come with stronger demand for crude-based heating fuel."
+    },
+    "crack_spread_runs": {
+      "from": "refined_products",
+      "to": "wti",
+      "sign": "positive",
+      "acts_within_horizon": true,
+      "lag": "weeks",
+      "description": "Wide crack spreads (product prices well above crude) lead refiners to run harder and buy more crude."
+    },
+    "lng_arbitrage": {
+      "from": "global_gas",
+      "to": "henry_hub",
+      "sign": "positive",
+      "acts_within_horizon": true,
+      "lag": "weeks",
+      "description": "Large Europe and Asia gas premiums keep US LNG export plants running at full feedgas, adding US gas demand."
+    },
+    "associated_gas": {
+      "from": "wti",
+      "to": "henry_hub",
+      "sign": "negative",
+      "acts_within_horizon": false,
+      "lag": "6-9 months",
+      "description": "Oil-directed shale drilling produces gas as a by-product, so higher oil prices and more oil rigs add gas supply months later. Too slow for a 21-day forecast."
+    },
+    "refinery_fuel": {
+      "from": "henry_hub",
+      "to": "refiner_margins",
+      "sign": "negative",
+      "acts_within_horizon": true,
+      "lag": "immediate",
+      "description": "Gas is a refinery fuel, so higher gas prices raise refining costs. This moves refiners' margins, not a commodity forecast in scope, so it cannot change a forecast here."
+    }
+  },
+  "not_in_input": [
+    "henry_hub: gas_specialist gave no usable forecast (too_few_valid)",
+    "the specialists' full evidence packets (only the items they cited are summarised)"
+  ]
+}

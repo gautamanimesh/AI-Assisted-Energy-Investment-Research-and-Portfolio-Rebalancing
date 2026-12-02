@@ -1,0 +1,9 @@
+{
+  "decision_at": "2026-11-13T21:00:00+00:00",
+  "market_through": "2026-11-13T21:00:00+00:00",
+  "view_source": "EIA statistical views (no clean AI view)",
+  "refresh_market": false,
+  "method": "gjr_dcc",
+  "tau": 0.0001984126984126984,
+  "eia_source": "frozen snapshot, not refreshed"
+}

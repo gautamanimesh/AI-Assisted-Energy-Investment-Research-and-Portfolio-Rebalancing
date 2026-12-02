@@ -1,0 +1,84 @@
+{
+  "agent_id": "crude_specialist",
+  "commodity": "wti",
+  "decision_at": "2026-09-11T20:00:00+00:00",
+  "model_id": "gemini-3.1-flash-lite",
+  "model_training_cutoff": "2026-05-31T23:59:59Z",
+  "prompt_version": "crude_specialist_v2",
+  "prompt_sha256": "9bf3ebb95a4e250a391741b5ba4bf167054bd09e81e8f968c84b3b5090054c06",
+  "packet_sha256": "5e3953ef1ad7f0fd7bf600af980cf526efb50a1ce24d03addfd355d12e815282",
+  "n_requested": 8,
+  "n_valid": 8,
+  "n_abstain": 0,
+  "rejected": [],
+  "status": "ok",
+  "wti_21d_mean_pct": 0.41250000000000003,
+  "wti_21d_std_pct": 0.823212348928617,
+  "prob_up": 0.5025,
+  "share_up": 0.75,
+  "event_probabilities": {
+    "supply_shock": 0.1375,
+    "demand_shock": 0.12125,
+    "vol_spike": 0.24375
+  },
+  "evidence": {
+    "EIA:CRACK321_NYH:2026-09-10": "2026-09-10T21:00:00+00:00",
+    "EIA:RWTC:2026-09-10": "2026-09-10T21:00:00+00:00",
+    "EIA:WPSR:2026-09-04": "2026-09-11T16:00:00+00:00",
+    "returns:USO:vol21:2026-09-11": "2026-09-11T20:00:00+00:00"
+  },
+  "drivers": [
+    {
+      "evidence_id": "EIA:WPSR:2026-09-04",
+      "available_at": "2026-09-11T16:00:00+00:00",
+      "bullish": 14,
+      "bearish": 8,
+      "neutral": 0,
+      "claims": [
+        "Domestic crude production rose to 13.947 million bbl/day.",
+        "Cushing stocks are 20.44% below the 5-year mean for the same week.",
+        "Refinery utilization remains elevated at 97.8%."
+      ]
+    },
+    {
+      "evidence_id": "EIA:RWTC:2026-09-10",
+      "available_at": "2026-09-10T21:00:00+00:00",
+      "bullish": 3,
+      "bearish": 5,
+      "neutral": 0,
+      "claims": [
+        "WTI spot price at 103.57 USD/bbl reflecting strong recent momentum.",
+        "WTI spot price experienced a significant 21-day gain of 22.18%.",
+        "WTI spot price at $103.57 represents a significant recent appreciation."
+      ]
+    },
+    {
+      "evidence_id": "returns:USO:vol21:2026-09-11",
+      "available_at": "2026-09-11T20:00:00+00:00",
+      "bullish": 0,
+      "bearish": 0,
+      "neutral": 4,
+      "claims": [
+        "Annualised realized volatility is at 39.29%, creating high uncertainty.",
+        "High annualised volatility of 39.29%.",
+        "High annualized volatility of 39.29%"
+      ]
+    },
+    {
+      "evidence_id": "EIA:CRACK321_NYH:2026-09-10",
+      "available_at": "2026-09-10T21:00:00+00:00",
+      "bullish": 2,
+      "bearish": 0,
+      "neutral": 0,
+      "claims": [
+        "Strong crack 321 NYH spot at $65.94/bbl supports high refinery throughput.",
+        "Strong crack spreads at 65.942 USD/bbl support refinery margins."
+      ]
+    }
+  ],
+  "provider": "gemini",
+  "temperature": null,
+  "effort": null,
+  "smoke": false,
+  "clean_test": true
+}

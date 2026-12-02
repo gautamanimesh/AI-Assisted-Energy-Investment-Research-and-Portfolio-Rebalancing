@@ -1,0 +1,70 @@
+{
+  "agent_id": "gas_specialist",
+  "commodity": "henry_hub",
+  "decision_at": "2026-07-10T20:00:00+00:00",
+  "model_id": "gemini-3.1-flash-lite",
+  "model_training_cutoff": "2026-05-31T23:59:59Z",
+  "prompt_version": "gas_specialist_v2",
+  "prompt_sha256": "e8ce6555566f21d0b0d4452f8ceed88953deb212dded0e7a8abb01dd507f2a4f",
+  "packet_sha256": "eb7238c90bc5a94c48f9f2eaa7ab24260ea9c749176591bba45281fc19347875",
+  "n_requested": 8,
+  "n_valid": 8,
+  "n_abstain": 0,
+  "rejected": [],
+  "status": "ok",
+  "henry_hub_21d_mean_pct": 0.29375,
+  "henry_hub_21d_std_pct": 0.6516120120790547,
+  "prob_up": 0.48375,
+  "share_up": 0.75,
+  "event_probabilities": {
+    "supply_shock": 0.08750000000000001,
+    "demand_shock": 0.15625,
+    "vol_spike": 0.19375
+  },
+  "evidence": {
+    "EIA:RNGWHHD:2026-07-09": "2026-07-09T21:00:00+00:00",
+    "EIA:WNGSR:2026-07-03": "2026-07-09T14:30:00+00:00",
+    "returns:UNG:vol21:2026-07-10": "2026-07-10T20:00:00+00:00"
+  },
+  "drivers": [
+    {
+      "evidence_id": "EIA:WNGSR:2026-07-03",
+      "available_at": "2026-07-09T14:30:00+00:00",
+      "bullish": 8,
+      "bearish": 8,
+      "neutral": 0,
+      "claims": [
+        "Storage injection for week ending July 3 was only 61 Bcf, indicating tightening market balances.",
+        "Total storage remains 6.757% above the 5-year average, indicating structural oversupply.",
+        "Net change in storage is 6.757% above the 5-year average, indicating ongoing surplus."
+      ]
+    },
+    {
+      "evidence_id": "EIA:RNGWHHD:2026-07-09",
+      "available_at": "2026-07-09T21:00:00+00:00",
+      "bullish": 1,
+      "bearish": 1,
+      "neutral": 3,
+      "claims": [
+        "Henry Hub spot price of 3.17 USD/MMBtu showing short-term volatility.",
+        "The spot price of 3.17 USD/MMBtu reflects a recent 5-day decline of 5.09%, potentially setting a floor.",
+        "Current Henry Hub spot price is $3.17 with recent positive 21-day momentum."
+      ]
+    },
+    {
+      "evidence_id": "returns:UNG:vol21:2026-07-10",
+      "available_at": "2026-07-10T20:00:00+00:00",
+      "bullish": 0,
+      "bearish": 0,
+      "neutral": 1,
+      "claims": [
+        "Realised volatility of 37.67% suggests potential for price swings within the expected range."
+      ]
+    }
+  ],
+  "provider": "gemini",
+  "temperature": null,
+  "effort": null,
+  "smoke": false,
+  "clean_test": true
+}

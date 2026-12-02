@@ -1,0 +1,47 @@
+{
+  "agent_id": "critic",
+  "decision_at": "2026-07-10T20:00:00+00:00",
+  "model_id": "gemini-3.1-flash-lite",
+  "model_training_cutoff": "2026-05-31T23:59:59Z",
+  "prompt_version": "critic_v2",
+  "prompt_sha256": "0abdda0a4a522339c69d3fe7f04c273182f38a4b0b780a4292a39afcfbd3b204",
+  "input_sha256": "e5eff87338080d29209165b17d3d4ed68ec817bf128a03472ea50423eff980ce",
+  "n_requested": 5,
+  "n_valid": 5,
+  "rejected": [],
+  "status": "ok",
+  "verdicts": {
+    "wti": {
+      "decision": "pass",
+      "share_drop": 0.0,
+      "share_flag_or_drop": 0.2,
+      "code_problems": [],
+      "objections": [
+        "The view correctly identifies bearish indicators, but the claim that 'Spot prices have fallen 23% over the last 21 trading days' is explicitly contradicted by the 'change_21_obs' value of -23.0 percent in the evidence. Furthermore, while inventory and production data are accurately cited, the interpretation of price momentum as 'strong bearish' is entirely backward-looking and lacks forward-lookin",
+        "The view correctly identifies production highs and inventory builds, but fails to account for the explicit contradictory signal in the evidence regarding storage levels, which are significantly below the 5-year mean for all categories, undermining the bearish narrative.",
+        "The view correctly identifies inventory builds and production highs, but provides a contradictory interpretation of crack spreads. While claiming they are high and support crude demand, the evidence shows a 21-day change of 17.552 USD/bbl, which indicates rapid recent growth in spreads but does not inherently prove that the absolute level of current spreads provides robust support for crude demand"
+      ],
+      "unsupported_evidence_ids": {},
+      "mismatched_numbers": {},
+      "unsupported_links": {}
+    },
+    "henry_hub": {
+      "decision": "flag",
+      "share_drop": 0.2,
+      "share_flag_or_drop": 1.0,
+      "code_problems": [],
+      "objections": [
+        "The claim that there is 'recent positive 21-day momentum' is directly contradicted by the evidence 'EIA:RNGWHHD:2026-07-09', which reports a positive change of 2.26 percent; while technically positive, describing a market that has declined 5% in 5 days with this modest rebound as having strong momentum is misleading. Furthermore, the claim that storage net change is 6.757% above the mean is confla",
+        "The claim regarding positive 21-day momentum is not supported by the evidence, which shows a 21-day change of 2.26%, but the claim appears to ignore the prevailing bearish storage surplus context and the recent decline. More importantly, the view relies on inconsistent evidence regarding the net change in storage.",
+        "The claim regarding positive 21-day momentum is unsupported; the evidence explicitly shows a change of 2.26 percent, but in the context of a short-term 5-day decline of 5.09 percent and the overall spot price stagnation, interpreting this as 'positive momentum' is weak. The storage data is correctly represented, but the market's response to the 61 Bcf injection as 'tightening' is contradicted by t"
+      ],
+      "unsupported_evidence_ids": {
+        "EIA:RNGWHHD:2026-07-09": 1
+      },
+      "mismatched_numbers": {},
+      "unsupported_links": {}
+    }
+  },
+  "provider": "gemini",
+  "smoke": false
+}

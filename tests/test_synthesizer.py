@@ -106,7 +106,7 @@ def test_no_usable_specialist_means_no_model_call(settings):
 
 def test_real_runs_need_a_pinned_model_and_both_jobs_come_before_numbers(settings):
     with pytest.raises(ValueError):
-        run_synthesizer([forecast()], STAMP, Scripted([]), load_settings())
+        run_synthesizer([forecast()], STAMP, Scripted([]), {**load_settings(), **{"provider": None, "model_id": None, "model_training_cutoff": None}})
     fields = list(SynthesisAnswer.model_fields)
     assert fields.index("reconciliation") < fields.index("links") < fields.index("forecasts")
     given = build_input([forecast()], settings, load_mechanisms(settings), STAMP)

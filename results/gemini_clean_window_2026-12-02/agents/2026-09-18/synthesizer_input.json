@@ -1,0 +1,183 @@
+{
+  "prompt_version": "synthesizer_v2",
+  "decision_at": "2026-09-18T20:00:00+00:00",
+  "decision_date_new_york": "2026-09-18",
+  "horizon_trading_days": 21,
+  "in_scope": [
+    "wti",
+    "henry_hub"
+  ],
+  "specialists": [
+    {
+      "agent_id": "crude_specialist",
+      "commodity": "wti",
+      "forecast_mean_pct": -0.425,
+      "forecast_std_pct": 0.6787593724688343,
+      "prob_up": 0.47624999999999995,
+      "share_up": 0.25,
+      "n_answers": 8,
+      "event_probabilities": {
+        "supply_shock": 0.125,
+        "demand_shock": 0.10875,
+        "vol_spike": 0.23125
+      },
+      "drivers": [
+        {
+          "evidence_id": "EIA:WPSR:2026-09-11",
+          "available_at": "2026-09-16T14:30:00+00:00",
+          "bullish": 13,
+          "bearish": 7,
+          "neutral": 0,
+          "claims": [
+            "Crude stocks at Cushing are 18.1% below the 5-year mean, indicating localized tightness.",
+            "Refinery utilization dropped to 96.8%, down 1.0 percentage point in the latest week.",
+            "Cushing and distillate stocks remain tight relative to 5-year averages."
+          ]
+        },
+        {
+          "evidence_id": "EIA:CRACK321_NYH:2026-09-17",
+          "available_at": "2026-09-17T21:00:00+00:00",
+          "bullish": 0,
+          "bearish": 5,
+          "neutral": 0,
+          "claims": [
+            "3-2-1 crack spread in NYH decreased by $2.39/bbl over the trailing 21-day period.",
+            "The 3-2-1 crack spread has shown a recent negative trend in value.",
+            "Recent drop in 3-2-1 crack spreads suggests potential cooling in downstream refined product demand."
+          ]
+        },
+        {
+          "evidence_id": "EIA:RWTC:2026-09-17",
+          "available_at": "2026-09-17T21:00:00+00:00",
+          "bullish": 0,
+          "bearish": 5,
+          "neutral": 0,
+          "claims": [
+            "WTI has experienced a substantial 19.35% rally over the past 21 trading days.",
+            "WTI spot price has risen 19.35% over the last 21 trading days, suggesting stretched momentum.",
+            "WTI spot price experienced a significant 19.35% rise over the preceding 21-day period."
+          ]
+        },
+        {
+          "evidence_id": "EIA:WPSR:2026-09-04",
+          "available_at": "2026-09-11T16:00:00+00:00",
+          "bullish": 0,
+          "bearish": 3,
+          "neutral": 0,
+          "claims": [
+            "U.S. crude production reached 13,947k bbl/day, the highest in the data set.",
+            "U.S. crude production remains near high levels (13.9M bpd).",
+            "Crude production reached 13.947 million bbl/day prior to the most recent dip, maintaining a high baseline."
+          ]
+        },
+        {
+          "evidence_id": "returns:USO:vol21:2026-09-18",
+          "available_at": "2026-09-18T20:00:00+00:00",
+          "bullish": 0,
+          "bearish": 1,
+          "neutral": 1,
+          "claims": [
+            "Realized volatility is elevated at 42.17%.",
+            "Elevated realized volatility (42.17% annualized) signals potential for large price swings."
+          ]
+        }
+      ]
+    },
+    {
+      "agent_id": "gas_specialist",
+      "commodity": "henry_hub",
+      "forecast_mean_pct": -0.8062499999999999,
+      "forecast_std_pct": 0.12374368670764581,
+      "prob_up": 0.45,
+      "share_up": 0.0,
+      "n_answers": 8,
+      "event_probabilities": {
+        "supply_shock": 0.08750000000000001,
+        "demand_shock": 0.1125,
+        "vol_spike": 0.175
+      },
+      "drivers": [
+        {
+          "evidence_id": "EIA:WNGSR:2026-09-11",
+          "available_at": "2026-09-17T14:30:00+00:00",
+          "bullish": 0,
+          "bearish": 14,
+          "neutral": 0,
+          "claims": [
+            "Storage is currently 4.038% above the 5-year mean.",
+            "Net change in storage is 44 Bcf for the week ending September 11.",
+            "Storage surplus of 4.038% vs 5-year mean indicates comfortable supply levels."
+          ]
+        },
+        {
+          "evidence_id": "EIA:RNGWHHD:2026-09-17",
+          "available_at": "2026-09-17T21:00:00+00:00",
+          "bullish": 2,
+          "bearish": 0,
+          "neutral": 4,
+          "claims": [
+            "Henry Hub price is currently 2.9 USD/MMBtu.",
+            "Current spot price shows recent momentum of 2.84% over 21 days.",
+            "Current Henry Hub spot price is $2.90, entering a period of seasonal demand uncertainty."
+          ]
+        },
+        {
+          "evidence_id": "returns:UNG:vol21:2026-09-18",
+          "available_at": "2026-09-18T20:00:00+00:00",
+          "bullish": 0,
+          "bearish": 0,
+          "neutral": 2,
+          "claims": [
+            "Typical 21-session move is 6.82%, indicating market sensitivity is elevated but within standard trading bounds.",
+            "Realised volatility is 23.61%, suggesting moderate market movement."
+          ]
+        }
+      ]
+    }
+  ],
+  "mechanism_map": {
+    "heating_demand": {
+      "from": "henry_hub",
+      "to": "wti",
+      "sign": "positive",
+      "acts_within_horizon": true,
+      "lag": "days to weeks",
+      "description": "Cold spells draw down gas storage and distillate (heating oil) stocks together, so a weather-driven gas draw tends to come with stronger demand for crude-based heating fuel."
+    },
+    "crack_spread_runs": {
+      "from": "refined_products",
+      "to": "wti",
+      "sign": "positive",
+      "acts_within_horizon": true,
+      "lag": "weeks",
+      "description": "Wide crack spreads (product prices well above crude) lead refiners to run harder and buy more crude."
+    },
+    "lng_arbitrage": {
+      "from": "global_gas",
+      "to": "henry_hub",
+      "sign": "positive",
+      "acts_within_horizon": true,
+      "lag": "weeks",
+      "description": "Large Europe and Asia gas premiums keep US LNG export plants running at full feedgas, adding US gas demand."
+    },
+    "associated_gas": {
+      "from": "wti",
+      "to": "henry_hub",
+      "sign": "negative",
+      "acts_within_horizon": false,
+      "lag": "6-9 months",
+      "description": "Oil-directed shale drilling produces gas as a by-product, so higher oil prices and more oil rigs add gas supply months later. Too slow for a 21-day forecast."
+    },
+    "refinery_fuel": {
+      "from": "henry_hub",
+      "to": "refiner_margins",
+      "sign": "negative",
+      "acts_within_horizon": true,
+      "lag": "immediate",
+      "description": "Gas is a refinery fuel, so higher gas prices raise refining costs. This moves refiners' margins, not a commodity forecast in scope, so it cannot change a forecast here."
+    }
+  },
+  "not_in_input": [
+    "the specialists' full evidence packets (only the items they cited are summarised)"
+  ]
+}

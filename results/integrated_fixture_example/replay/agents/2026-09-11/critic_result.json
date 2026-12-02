@@ -1,0 +1,41 @@
+{
+  "agent_id": "critic",
+  "decision_at": "2026-09-11T20:00:00+00:00",
+  "model_id": "scripted-critic",
+  "model_training_cutoff": null,
+  "prompt_version": "critic_v1",
+  "prompt_sha256": "bc9a11ca62778b193d77b599f9c8adfb19f24ce8db890241d1ebbd9253a86a5f",
+  "input_sha256": "954195d7aab1d513b09c83d978e300c8bfa76fb7621642982bcd470fce0154ec",
+  "n_requested": 5,
+  "n_valid": 5,
+  "rejected": [],
+  "status": "ok",
+  "verdicts": {
+    "wti": {
+      "decision": "pass",
+      "share_drop": 0.0,
+      "share_flag_or_drop": 0.0,
+      "code_problems": [],
+      "objections": [
+        "The build may be seasonal, not a demand shift."
+      ],
+      "unsupported_evidence_ids": {},
+      "mismatched_numbers": {},
+      "unsupported_links": {}
+    },
+    "henry_hub": {
+      "decision": "pass",
+      "share_drop": 0.0,
+      "share_flag_or_drop": 0.0,
+      "code_problems": [],
+      "objections": [
+        "The build may be seasonal, not a demand shift."
+      ],
+      "unsupported_evidence_ids": {},
+      "mismatched_numbers": {},
+      "unsupported_links": {}
+    }
+  },
+  "provider": "scripted",
+  "smoke": true
+}

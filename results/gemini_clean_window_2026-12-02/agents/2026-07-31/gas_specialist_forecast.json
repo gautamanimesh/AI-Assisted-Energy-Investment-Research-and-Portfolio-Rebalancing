@@ -1,0 +1,72 @@
+{
+  "agent_id": "gas_specialist",
+  "commodity": "henry_hub",
+  "decision_at": "2026-07-31T20:00:00+00:00",
+  "model_id": "gemini-3.1-flash-lite",
+  "model_training_cutoff": "2026-05-31T23:59:59Z",
+  "prompt_version": "gas_specialist_v2",
+  "prompt_sha256": "e8ce6555566f21d0b0d4452f8ceed88953deb212dded0e7a8abb01dd507f2a4f",
+  "packet_sha256": "708e02562d4ae0bb29c507105e723c32de69b41e560cf15be5cdf7c93eb0149b",
+  "n_requested": 8,
+  "n_valid": 8,
+  "n_abstain": 0,
+  "rejected": [],
+  "status": "ok",
+  "henry_hub_21d_mean_pct": -0.125,
+  "henry_hub_21d_std_pct": 1.1035656495456638,
+  "prob_up": 0.485,
+  "share_up": 0.375,
+  "event_probabilities": {
+    "supply_shock": 0.11875000000000001,
+    "demand_shock": 0.16875,
+    "vol_spike": 0.21875
+  },
+  "evidence": {
+    "EIA:RNGWHHD:2026-07-30": "2026-07-30T21:00:00+00:00",
+    "EIA:WNGSR:2026-07-24": "2026-07-30T14:30:00+00:00",
+    "returns:UNG:vol21:2026-07-31": "2026-07-31T20:00:00+00:00"
+  },
+  "drivers": [
+    {
+      "evidence_id": "EIA:WNGSR:2026-07-24",
+      "available_at": "2026-07-30T14:30:00+00:00",
+      "bullish": 7,
+      "bearish": 2,
+      "neutral": 1,
+      "claims": [
+        "Consistent deceleration in weekly storage builds indicates potential market tightening.",
+        "Weekly storage injection slowed to 28 Bcf, showing a significant reduction in supply surplus relative to early summer.",
+        "Continued tightening of weekly injection rates suggests support for prices."
+      ]
+    },
+    {
+      "evidence_id": "EIA:RNGWHHD:2026-07-30",
+      "available_at": "2026-07-30T21:00:00+00:00",
+      "bullish": 1,
+      "bearish": 7,
+      "neutral": 0,
+      "claims": [
+        "Recent 21-day spot price decline of 20.66% suggests underlying bearish pressure.",
+        "Henry Hub price momentum has been negative over the last 21 trading days.",
+        "Strong negative momentum over the last 21 trading sessions shows bearish sentiment."
+      ]
+    },
+    {
+      "evidence_id": "returns:UNG:vol21:2026-07-31",
+      "available_at": "2026-07-31T20:00:00+00:00",
+      "bullish": 0,
+      "bearish": 0,
+      "neutral": 3,
+      "claims": [
+        "Typical 21-session volatility provides the benchmark range for expected price fluctuations.",
+        "Realised volatility of 34.08% indicates elevated market uncertainty.",
+        "Realised volatility of 34.08% suggests continued price instability."
+      ]
+    }
+  ],
+  "provider": "gemini",
+  "temperature": null,
+  "effort": null,
+  "smoke": false,
+  "clean_test": true
+}

@@ -1,0 +1,5 @@
+agent_id,matured,brier,hit_rate,share_up_realized
+crude_specialist,2,0.18943964905584176,1.0,0.0
+gas_specialist,2,0.2945194546187607,0.0,1.0
+synthesis_henry_hub,2,0.2905539082934613,0.0,1.0
+synthesis_wti,2,0.18595512253903035,1.0,0.0

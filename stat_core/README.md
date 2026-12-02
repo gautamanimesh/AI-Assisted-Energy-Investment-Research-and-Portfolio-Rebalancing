@@ -5,7 +5,7 @@ The portfolio-construction and hedging engine. It takes market-return histories,
 **LLMs give views and flags; formulas set the weights.** An input that tries to supply a portfolio weight is rejected.
 
 Status on 2026-11-15:
-- 128 tests pass, including the agents', their model clients' and the experiments'.
+- 135 tests pass, including the agents', their model clients' and the experiments'.
 - The historical hedge stress test has been run on a frozen config. Its results are in [`results/stress_test_2026-11-14/`](../results/stress_test_2026-11-14/), and the reasoning is in `docs/PROJECT_LOG.md`, entries 24–28.
 - The flag rule has been fitted on 2011–2013 and tested on the stress windows with statistical flags. The results are in [`results/flag_rules_2026-11-30/`](../results/flag_rules_2026-11-30/) and [`results/hedge_experiment_stress_2026-11-30/`](../results/hedge_experiment_stress_2026-11-30/), and the reasoning is in entries 43–44.
 - Statistical views from the EIA data are built and pre-registered (`views_eia.py`, `eia_views.yaml`; log entries 32–35). They haven't been evaluated against returns yet.
@@ -16,7 +16,7 @@ From the repo root:
 
 ```bash
 pip install -r requirements.txt
-python -m pytest -q                                   # 128 tests in tests/
+python -m pytest -q                                   # 135 tests in tests/
 python -m stat_core calibrate-flags --returns data/processed/hedging_engine/returns.csv --output outputs/flag_rules_<date>
 python -m stat_core hedge-experiment --returns ... --rules <flag_rules.json> --window 2025-10-03 2026-10-09 [--ai-flags <replay>/ai_flags.json] --output ...
 python -m stat_core engine-backtest --returns ... --window START END --arm none|momentum|eia|ai --flags none|statistical|ai [--rules ...] [--views-root <replay>] --output ...

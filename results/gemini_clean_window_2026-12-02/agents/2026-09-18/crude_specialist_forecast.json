@@ -1,0 +1,97 @@
+{
+  "agent_id": "crude_specialist",
+  "commodity": "wti",
+  "decision_at": "2026-09-18T20:00:00+00:00",
+  "model_id": "gemini-3.1-flash-lite",
+  "model_training_cutoff": "2026-05-31T23:59:59Z",
+  "prompt_version": "crude_specialist_v2",
+  "prompt_sha256": "9bf3ebb95a4e250a391741b5ba4bf167054bd09e81e8f968c84b3b5090054c06",
+  "packet_sha256": "2c026df274471f6c76b13b81e4ec1d3afe647d23b96ab3b8bdd2d6094c728ba6",
+  "n_requested": 8,
+  "n_valid": 8,
+  "n_abstain": 0,
+  "rejected": [],
+  "status": "ok",
+  "wti_21d_mean_pct": -0.425,
+  "wti_21d_std_pct": 0.6787593724688343,
+  "prob_up": 0.47624999999999995,
+  "share_up": 0.25,
+  "event_probabilities": {
+    "supply_shock": 0.125,
+    "demand_shock": 0.10875,
+    "vol_spike": 0.23125
+  },
+  "evidence": {
+    "EIA:CRACK321_NYH:2026-09-17": "2026-09-17T21:00:00+00:00",
+    "EIA:RWTC:2026-09-17": "2026-09-17T21:00:00+00:00",
+    "EIA:WPSR:2026-09-04": "2026-09-11T16:00:00+00:00",
+    "EIA:WPSR:2026-09-11": "2026-09-16T14:30:00+00:00",
+    "returns:USO:vol21:2026-09-18": "2026-09-18T20:00:00+00:00"
+  },
+  "drivers": [
+    {
+      "evidence_id": "EIA:WPSR:2026-09-11",
+      "available_at": "2026-09-16T14:30:00+00:00",
+      "bullish": 13,
+      "bearish": 7,
+      "neutral": 0,
+      "claims": [
+        "Crude stocks at Cushing are 18.1% below the 5-year mean, indicating localized tightness.",
+        "Refinery utilization dropped to 96.8%, down 1.0 percentage point in the latest week.",
+        "Cushing and distillate stocks remain tight relative to 5-year averages."
+      ]
+    },
+    {
+      "evidence_id": "EIA:CRACK321_NYH:2026-09-17",
+      "available_at": "2026-09-17T21:00:00+00:00",
+      "bullish": 0,
+      "bearish": 5,
+      "neutral": 0,
+      "claims": [
+        "3-2-1 crack spread in NYH decreased by $2.39/bbl over the trailing 21-day period.",
+        "The 3-2-1 crack spread has shown a recent negative trend in value.",
+        "Recent drop in 3-2-1 crack spreads suggests potential cooling in downstream refined product demand."
+      ]
+    },
+    {
+      "evidence_id": "EIA:RWTC:2026-09-17",
+      "available_at": "2026-09-17T21:00:00+00:00",
+      "bullish": 0,
+      "bearish": 5,
+      "neutral": 0,
+      "claims": [
+        "WTI has experienced a substantial 19.35% rally over the past 21 trading days.",
+        "WTI spot price has risen 19.35% over the last 21 trading days, suggesting stretched momentum.",
+        "WTI spot price experienced a significant 19.35% rise over the preceding 21-day period."
+      ]
+    },
+    {
+      "evidence_id": "EIA:WPSR:2026-09-04",
+      "available_at": "2026-09-11T16:00:00+00:00",
+      "bullish": 0,
+      "bearish": 3,
+      "neutral": 0,
+      "claims": [
+        "U.S. crude production reached 13,947k bbl/day, the highest in the data set.",
+        "U.S. crude production remains near high levels (13.9M bpd).",
+        "Crude production reached 13.947 million bbl/day prior to the most recent dip, maintaining a high baseline."
+      ]
+    },
+    {
+      "evidence_id": "returns:USO:vol21:2026-09-18",
+      "available_at": "2026-09-18T20:00:00+00:00",
+      "bullish": 0,
+      "bearish": 1,
+      "neutral": 1,
+      "claims": [
+        "Realized volatility is elevated at 42.17%.",
+        "Elevated realized volatility (42.17% annualized) signals potential for large price swings."
+      ]
+    }
+  ],
+  "provider": "gemini",
+  "temperature": null,
+  "effort": null,
+  "smoke": false,
+  "clean_test": true
+}
