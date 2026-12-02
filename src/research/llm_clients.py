@@ -54,9 +54,17 @@ class GeminiClient:
         self.client = client
 
     def answer(self, prompt):
-        config = self.types.GenerateContentConfig(response_mime_type="application/json", response_schema=self.schema,
+        # The JSON-schema field, not the pydantic class: the class form failed on real Gemini calls (2026-12-01 run).
+        config = self.types.GenerateContentConfig(response_mime_type="application/json",
+                                                  response_json_schema=self.schema.model_json_schema(),
                                                   temperature=self.temperature)
-        return self.client.models.generate_content(model=self.model_id, contents=prompt, config=config).text
+        response = self.client.models.generate_content(model=self.model_id, contents=prompt, config=config)
+        version = getattr(response, "model_version", None)
+        if version != self.model_id:  # as for Claude: a different model has a different training cutoff
+            raise WrongModel(f"answered by {version!r}, not the pinned {self.model_id}")
+        if not response.text:
+            raise IncompleteAnswer("reply has no text")
+        return response.text
 
 
 class AnthropicClient:

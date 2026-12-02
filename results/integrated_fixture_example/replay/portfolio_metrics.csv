@@ -1,0 +1,2 @@
+method,days,decisions,not_traded,annual_return,annual_volatility,max_drawdown,sleeve_annual_return,sleeve_max_drawdown,hedge_effectiveness,mean_weekly_turnover,total_cost
+statistical_eia,28,7,0,0.06295638619801136,0.20567705151937565,-0.06915498616570159,0.4713222406818036,-0.07932190759386037,0.2614743957297031,0.040561706845980025,0.0001228876271762503

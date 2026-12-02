@@ -1,0 +1,7 @@
+decision_at,fill_at,agent_usable,status,news_items,statistical_flags,agent_flags
+2026-09-04 20:00:00+00:00,2026-09-08 20:00:00+00:00,False,scripted_no_views,0,,NOT AVAILABLE
+2026-09-11 20:00:00+00:00,2026-09-14 20:00:00+00:00,False,scripted_no_views,0,,NOT AVAILABLE
+2026-09-18 20:00:00+00:00,2026-09-21 20:00:00+00:00,False,scripted_no_views,0,,NOT AVAILABLE
+2026-09-25 20:00:00+00:00,2026-09-28 20:00:00+00:00,False,scripted_no_views,0,,NOT AVAILABLE
+2026-10-02 20:00:00+00:00,2026-10-05 20:00:00+00:00,False,scripted_no_views,0,,NOT AVAILABLE
+2026-10-09 20:00:00+00:00,2026-10-12 20:00:00+00:00,False,scripted_no_views,0,high_vol,NOT AVAILABLE

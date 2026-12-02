@@ -191,3 +191,21 @@ def test_pipeline_writes_no_views_unless_the_decision_is_a_clean_test(returns):
         run_pipeline(returns, eia, stamp, stand_ins(), unpinned, config)
     dropped = run_pipeline(returns, eia, stamp, stand_ins({"wti": "drop"}), settings, config)
     assert [v.agent_id for v in dropped["view_set"].views] == ["synthesis_henry_hub"]
+
+
+def test_identical_answers_never_make_a_view_certain(returns, settings):
+    """A forecast whose answers all agree (std 0) is floored before it becomes a view (PROJECT_LOG entry 47)."""
+    config, stamp = load_config(), weekly_decisions(returns.index)[-1]
+    models = {name: {"model_id": m, "model_training_cutoff": c} for name, (m, c) in PINS.items()}
+    kwargs = dict(commodities=load_synthesizer_settings()["commodities"], models=models, window=252, flag_threshold=.5,
+                  flag_std_multiplier=1.5, horizon_days=21)
+    synth = synthesis(stamp.isoformat(), with_gas=True)
+    synth["commodities"]["wti"]["combined_std_pct"] = 0.0
+    verdict = {"decision_at": stamp.isoformat(), "status": "ok",
+               "verdicts": {"wti": {"decision": "pass"}, "henry_hub": {"decision": "flag"}}}
+    unfloored = unified_view_set(synth, verdict, returns, config, **kwargs).views[0]
+    floored, gas = unified_view_set(synth, verdict, returns, config, **kwargs, min_std_pct=1.0).views
+    beta = spread_beta(returns, stamp, basket(config, {"long": "oil_ep", "short": "refiners"}), "USO", 252)[0]
+    assert unfloored.sample_std == 0 and floored.sample_std == pytest.approx(abs(beta) * .01)
+    gas_beta = spread_beta(returns, stamp, basket(config, {"long": "gas_ep", "short": "oil_ep"}), "UNG", 252)[0]
+    assert gas.sample_std == pytest.approx(abs(gas_beta) * .04 * 1.5)  # above the floor, then widened by the flag

@@ -35,3 +35,5 @@ commodities:
     group: {long: gas_ep, short: oil_ep}
     proxy: UNG
 beta_window: 252
+min_forecast_std_pct: 1.0       # floor on a forecast's uncertainty (percent over 21 days): identical answers never mean certainty (PROJECT_LOG entry 47)
+clean_margin_days: 30            # a decision counts as clean only 30 days after the model's cutoff (entry 47)

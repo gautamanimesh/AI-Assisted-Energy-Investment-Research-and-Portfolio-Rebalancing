@@ -24,12 +24,12 @@ class FakeAnthropicSDK:
 
 
 class FakeGenai:
-    def __init__(self, text):
-        self.calls, self.text, self.models = [], text, self
+    def __init__(self, text, version="gemini-test-001"):
+        self.calls, self.text, self.version, self.models = [], text, version, self
 
     def generate_content(self, **request):
         self.calls.append(request)
-        return NS(text=self.text)
+        return NS(text=self.text, model_version=self.version)
 
 
 def reply(text=VALID, stop="end_turn", model=MODEL, category=None, thinking=False):
@@ -83,7 +83,9 @@ def test_gemini_request_uses_the_schema_and_an_optional_temperature():
         text = GeminiClient("gemini-test-001", CrudeAnswer, temperature=temperature, client=sdk).answer("p")
         config = sdk.calls[0]["config"]
         assert text == VALID and sdk.calls[0]["model"] == "gemini-test-001" and sdk.calls[0]["contents"] == "p"
-        assert config.response_schema is CrudeAnswer and config.temperature == temperature
+        assert config.response_json_schema == CrudeAnswer.model_json_schema() and config.temperature == temperature
+    with pytest.raises(WrongModel):  # a reply from another model version is rejected, as for Claude
+        GeminiClient("gemini-test-001", CrudeAnswer, client=FakeGenai(VALID, version="gemini-other")).answer("p")
 
 
 def test_both_providers_feed_the_same_checks():
@@ -91,7 +93,7 @@ def test_both_providers_feed_the_same_checks():
     settings = load_settings()
     claude = AnthropicClient(MODEL, CrudeAnswer, client=FakeAnthropicSDK(
         [reply(text=VALID.replace("-1.5", str(x))) for x in (-2, -1, 0, 1, 2)] + [reply(text="", stop="refusal")]))
-    gemini = GeminiClient("g", CrudeAnswer, client=FakeGenai(VALID))
+    gemini = GeminiClient("g", CrudeAnswer, client=FakeGenai(VALID, version="g"))
     from_claude = aggregate(run_samples(claude, "p", 6), packet, settings)
     from_gemini = aggregate(run_samples(gemini, "p", 5), packet, settings)
     assert from_claude["status"] == from_gemini["status"] == "ok"

@@ -26,6 +26,7 @@ from . import crude_specialist, gas_specialist
 from . import synthesizer as synthesis_agent
 from .agent_common import clean_test, client_for, pinned, settings_hash, write_json, write_jsonl
 from .llm_clients import PROVIDERS
+from .news_evidence import load_news
 
 ROOT = Path(__file__).resolve().parents[2]
 SPECIALISTS = {"crude_specialist": crude_specialist.SPECIALIST, "gas_specialist": gas_specialist.SPECIALIST}
@@ -41,7 +42,9 @@ def load_eia_frames(directory):
     """Every processed EIA file any specialist reads."""
     directory = Path(directory)
     names = {name for specialist in SPECIALISTS.values() for name in specialist.periods}
-    return {name: pd.read_csv(directory / f"{name}.csv") for name in sorted(names) if (directory / f"{name}.csv").exists()}
+    frames = {name: pd.read_csv(directory / f"{name}.csv") for name in sorted(names) if (directory / f"{name}.csv").exists()}
+    frames["news"] = load_news()  # archived GDELT snapshots; each packet keeps only items public at its decision
+    return frames
 
 
 def schemas():
@@ -76,7 +79,8 @@ def run_pipeline(returns, eia, decision_at, clients, settings, config, smoke=Fal
                                            models=models, window=synth["beta_window"],
                                            flag_threshold=synth["regime_flag_threshold"],
                                            flag_std_multiplier=settings["critic"]["flag_std_multiplier"],
-                                           horizon_days=synth["horizon_days"])
+                                           horizon_days=synth["horizon_days"],
+                                           min_std_pct=synth["min_forecast_std_pct"])
     return run
 
 

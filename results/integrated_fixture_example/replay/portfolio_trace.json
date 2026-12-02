@@ -1,0 +1,79 @@
+[
+  {
+    "arm": "statistical_eia",
+    "decision_at": "2026-09-04T20:00:00+00:00",
+    "decision": "2026-09-04T20:00:00+00:00",
+    "views": 3,
+    "flags": "",
+    "status": "ready_for_risk_and_pm_review",
+    "reason": "",
+    "h_USO": 0.23283971286352506,
+    "h_UNG": 0.11026180065838131
+  },
+  {
+    "arm": "statistical_eia",
+    "decision_at": "2026-09-11T20:00:00+00:00",
+    "decision": "2026-09-11T20:00:00+00:00",
+    "views": 3,
+    "flags": "",
+    "status": "ready_for_risk_and_pm_review",
+    "reason": "",
+    "h_USO": 0.24425682152594064,
+    "h_UNG": 0.09345978649397513
+  },
+  {
+    "arm": "statistical_eia",
+    "decision_at": "2026-09-18T20:00:00+00:00",
+    "decision": "2026-09-18T20:00:00+00:00",
+    "views": 3,
+    "flags": "",
+    "status": "ready_for_risk_and_pm_review",
+    "reason": "",
+    "h_USO": 0.2632455033895181,
+    "h_UNG": 0.10532788275089972
+  },
+  {
+    "arm": "statistical_eia",
+    "decision_at": "2026-09-25T20:00:00+00:00",
+    "decision": "2026-09-25T20:00:00+00:00",
+    "views": 3,
+    "flags": "",
+    "status": "ready_for_risk_and_pm_review",
+    "reason": "",
+    "h_USO": 0.28665223145622587,
+    "h_UNG": 0.11225236690790516
+  },
+  {
+    "arm": "statistical_eia",
+    "decision_at": "2026-10-02T20:00:00+00:00",
+    "decision": "2026-10-02T20:00:00+00:00",
+    "views": 3,
+    "flags": "",
+    "status": "ready_for_risk_and_pm_review",
+    "reason": "",
+    "h_USO": 0.32109107980497575,
+    "h_UNG": 0.068311967081334
+  },
+  {
+    "arm": "statistical_eia",
+    "decision_at": "2026-10-09T20:00:00+00:00",
+    "decision": "2026-10-09T20:00:00+00:00",
+    "views": 3,
+    "flags": "high_vol",
+    "status": "ready_for_risk_and_pm_review",
+    "reason": "",
+    "h_USO": 0.32917766407478666,
+    "h_UNG": 0.05297651274558528
+  },
+  {
+    "arm": "statistical_eia",
+    "decision_at": "2026-10-16T20:00:00+00:00",
+    "decision": "2026-10-16T20:00:00+00:00",
+    "views": 3,
+    "flags": "",
+    "status": "ready_for_risk_and_pm_review",
+    "reason": "",
+    "h_USO": 0.3235003317757015,
+    "h_UNG": 0.05330512276748187
+  }
+]

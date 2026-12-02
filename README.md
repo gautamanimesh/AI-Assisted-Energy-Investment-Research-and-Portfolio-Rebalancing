@@ -1,3 +1,14 @@
+# Integrated demo: start here
+
+Run **`FINAL_PIPELINE.ipynb`** or `python dashboard.py`. Both run the project's main pipeline:
+
+archived news and EIA packets → crude and gas specialists → synthesizer → critic → formula views and flags → hedging engine → hedge experiment and engine backtest → PM gate.
+
+- [RUN_DEMO.md](RUN_DEMO.md): setup and real-model mode.
+- [Integration notes](docs/INTEGRATION_NOTES.md): what was merged from which branch.
+
+---
+
 # AI-Assisted Energy Investment Research and Portfolio Rebalancing
 
 Governed flow: **Propose (LLM) -> Verify -> Constrain (IPS) -> Optimize -> Gate (PM) -> Act (simulated)**
@@ -14,13 +25,13 @@ Current focus: the **energy** sleeves (stocks XOM, CVX, COP, OXY, EOG, SLB, HAL 
 | Views (events -> per-asset views) | Built, tested on simulated inputs | All views leave with `verified=False` |
 | Audit log | Built | One JSON line per run |
 | EIA and EDGAR | Pull code written | Not used in any result yet |
-| Hedging engine (`stat_core/`) | Built, 128 tests (with the agents and experiments); hedge stress test run on real data | Optimizer, IPS checks, hedge models, Black-Litterman. Results in `results/stress_test_2026-11-14/` |
+| Hedging engine (`stat_core/`) | Built, 135 tests (with the agents, experiments and integrated pipeline); hedge stress test run on real data | Optimizer, IPS checks, hedge models, Black-Litterman. Results in `results/stress_test_2026-11-14/` |
 | Statistical views (momentum, EIA) | Built, pre-registered; not yet evaluated | Four EIA rules in `stat_core/eia_views.yaml`: crude stocks, gas storage, WTI curve slope, crack spread. Command `python -m stat_core eia-views` |
 | Crude-oil specialist agent (LLM) | Built, tested offline; no real model run yet | `src/research/crude_specialist.py`: 8 independent answers on a dated EIA evidence packet, from Gemini or Claude (`src/research/llm_clients.py`); a formula (`stat_core/views_llm.py`) turns the oil forecast into a group view. Needs the provider, a pinned model, its training cutoff and that provider's key |
 | Synthesizer and critic (LLM) | Built, tested offline; no real model run yet | `src/research/synthesizer.py` reconciles the specialists using `config/mechanism_map.yaml`; `src/research/critic.py` passes, flags or drops each view and never changes a number; `python -m src.research.pipeline` runs the chain. Log entries 39–40 |
 | Natural-gas specialist (LLM) | Built, tested offline; no real model run yet | `src/research/gas_specialist.py`: EIA storage (vs the 5-year same week), Henry Hub spot, UNG volatility; formula view "EQT vs oil producers" via UNG. Log entry 41 |
 | Experiments: flag rules, weekly hedge experiment, weekly full-engine backtest, agent replay | Built; flag rule fitted on 2011–2013; hedge experiment run on the stress windows | `stat_core/flags.py`, `hedge_experiment.py`, `engine_backtest.py`, `src/research/replay.py`; rules in `stat_core/experiments.yaml`. Results in `results/flag_rules_2026-11-30/` and `results/hedge_experiment_stress_2026-11-30/`. Log entries 42–44 |
-| PM gate, simulated orders | Planned | The IPS checks already run inside the engine |
+| PM gate, simulated orders | Built (`src/governance/pm_gate.py`) | A named human approves or rejects; approval yields simulated orders only, and never for scripted or unclean runs |
 
 ## Folder layout
 
@@ -33,7 +44,7 @@ Current focus: the **energy** sleeves (stocks XOM, CVX, COP, OXY, EOG, SLB, HAL 
 | `data/DATA_INDEX.md` | **Start here for data.** What each file holds, when values became public, known issues |
 | `docs/PROJECT_LOG.md` | Dated log of decisions, findings and tests, with the reasoning; the source for the final report |
 | `stat_core/` | Hedging engine: risk models, hedge ratios, Black-Litterman, optimizer, IPS checks, stress test. See `stat_core/README.md` |
-| `tests/` | 128 pytest checks for `stat_core`, the agents and their model clients, including that future data never changes a hedge ratio, weight or view |
+| `tests/` | 135 pytest checks for `stat_core`, the agents and their model clients, including that future data never changes a hedge ratio, weight or view |
 | `docs/hedging_engine_interface.md` | Input formats the hedging engine accepts: returns, portfolio state, views |
 | `results/` | Finished results worth keeping, one folder per run with its own README |
 | `data/catalog.csv` | One row per data file: rows, date range, source URL, SHA-256 |
@@ -96,7 +107,7 @@ python -m src.data.build_processed    # processed files + data/catalog.csv
 Hedging engine (see `stat_core/README.md`):
 
 ```bash
-python -m pytest -q                   # 128 tests (engine, agents, model clients, experiments)
+python -m pytest -q                   # 135 tests (engine, agents, model clients, experiments, integrated pipeline)
 python -m stat_core stress --returns data/processed/hedging_engine/returns.csv --output outputs/stress_<date>
 ```
 

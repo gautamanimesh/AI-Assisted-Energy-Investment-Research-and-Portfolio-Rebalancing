@@ -37,8 +37,13 @@ def spread_beta(returns, decision_at, coefficients, proxy, window):
 
 
 def group_view(*, view_id, agent_id, mean_pct, std_pct, evidence, returns, config, stamp, group, proxy, window,
-               horizon_days, model_id, model_training_cutoff):
-    """One commodity forecast (in percent over the horizon) -> one equity group View, by formula."""
+               horizon_days, model_id, model_training_cutoff, min_std_pct=0.0):
+    """One commodity forecast (in percent over the horizon) -> one equity group View, by formula.
+
+    ``min_std_pct`` floors the forecast's uncertainty: answers that happen to agree exactly
+    (std 0) would otherwise make the view look certain and take almost all the weight.
+    """
+    std_pct = max(std_pct, min_std_pct)
     coefficients = basket(config, group)
     beta, through = spread_beta(returns, stamp, coefficients, proxy, window)
     evidence = dict(evidence)
@@ -49,7 +54,7 @@ def group_view(*, view_id, agent_id, mean_pct, std_pct, evidence, returns, confi
                 gate_passed=True, origin="llm", model_id=model_id, model_training_cutoff=model_training_cutoff)
 
 
-def specialist_view_set(forecast, returns, config, *, group, proxy, window, flag_threshold, horizon_days):
+def specialist_view_set(forecast, returns, config, *, group, proxy, window, flag_threshold, horizon_days, min_std_pct=0.0):
     """One aggregated specialist forecast -> a validated LLM ViewSet (one group view plus flags).
 
     The specialists-only arm: its gate is the packet citation check alone, with no critic.
@@ -69,7 +74,7 @@ def specialist_view_set(forecast, returns, config, *, group, proxy, window, flag
                                 mean_pct=forecast[f"{commodity}_21d_mean_pct"], std_pct=forecast[f"{commodity}_21d_std_pct"],
                                 evidence=forecast["evidence"], returns=returns, config=config, stamp=stamp, group=group,
                                 proxy=proxy, window=window, horizon_days=horizon_days, model_id=model_id,
-                                model_training_cutoff=str(cutoff)))
+                                model_training_cutoff=str(cutoff), min_std_pct=min_std_pct))
         flags = sorted(f"llm_{name}" for name, p in forecast["event_probabilities"].items() if p > flag_threshold)
     view_set = ViewSet(views=views, regime_flags=flags, **common)
     view_set.validate(stamp, list(config.equities), horizon_days)
@@ -77,7 +82,7 @@ def specialist_view_set(forecast, returns, config, *, group, proxy, window, flag
 
 
 def unified_view_set(synthesis, critique, returns, config, *, commodities, models, window, flag_threshold,
-                     flag_std_multiplier, horizon_days):
+                     flag_std_multiplier, horizon_days, min_std_pct=0.0):
     """Synthesizer forecasts that pass the critic -> one validated LLM ViewSet.
 
     - drop: the view is removed. flag: same forecast, uncertainty x ``flag_std_multiplier``
@@ -107,8 +112,10 @@ def unified_view_set(synthesis, critique, returns, config, *, commodities, model
                 continue
             rule = commodities[commodity]
             widen = flag_std_multiplier if decision == "flag" else 1.0
+            # Floor first, then widen, so a flagged view is always less certain than a passed one.
+            std_pct = max(reconciled["combined_std_pct"], min_std_pct) * widen
             views.append(group_view(view_id=f"synthesis_{commodity}:{stamp.isoformat()}", agent_id=f"synthesis_{commodity}",
-                                    mean_pct=reconciled["mean_pct"], std_pct=reconciled["combined_std_pct"] * widen,
+                                    mean_pct=reconciled["mean_pct"], std_pct=std_pct,
                                     evidence=reconciled["evidence"], returns=returns, config=config, stamp=stamp,
                                     group=rule["group"], proxy=rule["proxy"], window=window, horizon_days=horizon_days,
                                     model_id=model_id, model_training_cutoff=cutoff))

@@ -1,0 +1,21 @@
+{
+  "mode": "fixture",
+  "provider": null,
+  "model_id": null,
+  "cutoff": null,
+  "start": "2026-09-04",
+  "end": "2026-10-09",
+  "method": "gjr_dcc",
+  "engine_hedge_method": "rolling_ols_126",
+  "samples": 8,
+  "critic_samples": 5,
+  "research_protocol": true,
+  "tau": 0.0001984126984126984,
+  "tau_decision": "provisional 0.05/252 (daily units); the team has not chosen tau (entry 35)",
+  "config_sha256": "40efe34313ccafc1dc810248ce414f305ef069bce4d8f0f88086154a0385131f",
+  "experiment_spec_sha256": "9a51aafcd4a59ca004bf1bdee77571aa77fc8636b3ca6a0206f5632a3be57150",
+  "returns_sha256": "76eea7862b4985f479cbf7f8dc84842805b06207534be7bf41ea32f9a5419600",
+  "evaluation_status": "scripted plumbing check, not AI evidence",
+  "execution": "Friday close decision, next-close fill, returns from the following session",
+  "run_started_at": "2026-12-02T12:04:41.280347+00:00"
+}

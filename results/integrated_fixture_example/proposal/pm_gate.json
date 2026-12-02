@@ -1,0 +1,9 @@
+{
+  "status": "pending_pm",
+  "reviewer": "",
+  "decision": "pending",
+  "proposal_sha256": "fe66833c4f0707f281c507457d37b40c7016e19072e4fffccfd757cb11e4e891",
+  "recorded_at": "2026-12-02T12:07:26.289387+00:00",
+  "simulated_only": true,
+  "orders": []
+}

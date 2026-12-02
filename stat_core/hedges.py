@@ -60,17 +60,22 @@ def bounded_adjustment(base, multipliers, band=.25):
     return np.clip(base * np.asarray(multipliers), low, high)
 
 
-def hedge_schedule(returns, decision_at, config, method, portfolio_column="equity", static_training_end=None):
+def hedge_schedule(returns, decision_at, config, method, portfolio_column="equity", static_training_end=None,
+                   start=None):
     """Weekly desired h, indexed by first following session (eligibility).
+
+    ``start`` skips decisions before it; rows from ``start`` on are identical to a full schedule.
 
     For next-close fills, backtest.py earns that session with OLD holdings.
     No schedule is emitted before enough observations exist.
     """
     columns = [portfolio_column] + config.hedges
     history = history_asof(returns, decision_at, columns, config.min_history)
-    predictions = dict(gjr_dcc_path(history, config.min_history)) if method == "gjr_dcc" else None
+    predictions = dict(gjr_dcc_path(history, config.min_history, start)) if method == "gjr_dcc" else None
     rows, dates = [], []
     for stamp in weekly_decisions(history.index):
+        if start is not None and stamp < utc(start):
+            continue
         position = history.index.get_loc(stamp)
         if position < config.min_history - 1 or position + 1 >= len(history):
             continue

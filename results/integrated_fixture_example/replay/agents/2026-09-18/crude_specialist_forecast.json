@@ -1,0 +1,44 @@
+{
+  "agent_id": "crude_specialist",
+  "commodity": "wti",
+  "decision_at": "2026-09-18T20:00:00+00:00",
+  "model_id": "scripted-specialist",
+  "model_training_cutoff": null,
+  "prompt_version": "crude_specialist_v2",
+  "prompt_sha256": "9bf3ebb95a4e250a391741b5ba4bf167054bd09e81e8f968c84b3b5090054c06",
+  "packet_sha256": "bff6427f028c534b22eb2e7ccc206fc9d09154a3744e2bf1cdf6188697cbd25e",
+  "n_requested": 8,
+  "n_valid": 8,
+  "n_abstain": 0,
+  "rejected": [],
+  "status": "ok",
+  "wti_21d_mean_pct": -0.5281073387948336,
+  "wti_21d_std_pct": 1.8643411528171432,
+  "prob_up": 0.48101823291450546,
+  "share_up": 0.5,
+  "event_probabilities": {
+    "supply_shock": 0.1,
+    "demand_shock": 0.2,
+    "vol_spike": 0.3
+  },
+  "evidence": {
+    "EIA:WPSR:2026-07-24": "2026-07-29T14:30:00+00:00"
+  },
+  "drivers": [
+    {
+      "evidence_id": "EIA:WPSR:2026-07-24",
+      "available_at": "2026-07-29T14:30:00+00:00",
+      "bullish": 0,
+      "bearish": 8,
+      "neutral": 0,
+      "claims": [
+        "Stocks moved."
+      ]
+    }
+  ],
+  "provider": "scripted",
+  "temperature": null,
+  "effort": null,
+  "smoke": true,
+  "clean_test": false
+}

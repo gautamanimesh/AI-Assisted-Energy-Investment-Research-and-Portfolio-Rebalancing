@@ -1,0 +1,136 @@
+{
+  "decision_at": "2026-09-11T20:00:00+00:00",
+  "clean_test": false,
+  "smoke": true,
+  "settings": {
+    "crude_specialist": {
+      "agent_id": "crude_specialist",
+      "provider": null,
+      "model_id": null,
+      "model_training_cutoff": null,
+      "samples": 8,
+      "temperature": null,
+      "effort": null,
+      "max_tokens": 16000,
+      "horizon_days": 21,
+      "min_valid_samples": 5,
+      "abstain_share": 0.5,
+      "max_abs_expected_pct": 40,
+      "max_drivers": 6,
+      "event_flag_threshold": 0.5,
+      "view_group": {
+        "long": "oil_ep",
+        "short": "refiners"
+      },
+      "hedge_proxy": "USO",
+      "beta_window": 252,
+      "packet": {
+        "weekly_reports": 8,
+        "daily_window_days": 7,
+        "vol_sessions": 21
+      },
+      "clean_margin_days": 30
+    },
+    "gas_specialist": {
+      "agent_id": "gas_specialist",
+      "provider": null,
+      "model_id": null,
+      "model_training_cutoff": null,
+      "samples": 8,
+      "temperature": null,
+      "effort": null,
+      "max_tokens": 16000,
+      "horizon_days": 21,
+      "min_valid_samples": 5,
+      "abstain_share": 0.5,
+      "max_abs_expected_pct": 60,
+      "max_drivers": 6,
+      "event_flag_threshold": 0.5,
+      "view_group": {
+        "long": "gas_ep",
+        "short": "oil_ep"
+      },
+      "hedge_proxy": "UNG",
+      "beta_window": 252,
+      "packet": {
+        "weekly_reports": 8,
+        "daily_window_days": 7,
+        "vol_sessions": 21
+      },
+      "clean_margin_days": 30
+    },
+    "synthesizer": {
+      "agent_id": "synthesizer",
+      "provider": null,
+      "model_id": null,
+      "model_training_cutoff": null,
+      "samples": 8,
+      "temperature": null,
+      "effort": null,
+      "max_tokens": 16000,
+      "horizon_days": 21,
+      "min_valid_samples": 5,
+      "abstain_share": 0.5,
+      "max_abs_expected_pct": 40,
+      "max_links": 4,
+      "link_report_share": 0.5,
+      "regime_flag_threshold": 0.5,
+      "regimes": [
+        "supply_shock",
+        "demand_shock",
+        "vol_spike",
+        "regional_gas_decoupling",
+        "oil_equity_decoupling"
+      ],
+      "mechanism_map": "config/mechanism_map.yaml",
+      "commodities": {
+        "wti": {
+          "specialist": "crude_specialist",
+          "group": {
+            "long": "oil_ep",
+            "short": "refiners"
+          },
+          "proxy": "USO"
+        },
+        "henry_hub": {
+          "specialist": "gas_specialist",
+          "group": {
+            "long": "gas_ep",
+            "short": "oil_ep"
+          },
+          "proxy": "UNG"
+        }
+      },
+      "beta_window": 252,
+      "min_forecast_std_pct": 1.0,
+      "clean_margin_days": 30
+    },
+    "critic": {
+      "agent_id": "critic",
+      "provider": null,
+      "model_id": null,
+      "model_training_cutoff": null,
+      "samples": 5,
+      "temperature": null,
+      "effort": null,
+      "max_tokens": 16000,
+      "min_valid_samples": 3,
+      "abstain_share": 0,
+      "majority": 0.5,
+      "flag_std_multiplier": 1.5,
+      "clean_margin_days": 30
+    }
+  },
+  "settings_sha256": {
+    "crude_specialist": "92bb76c179b77aba5fa21c098531659784b3509db713df793cbd6ffd34e5cfb3",
+    "gas_specialist": "0823a4933cee39fadc48b226d56773f23d58326f7b3440d3ab8b60123522111a",
+    "synthesizer": "454f5267ea999633a966375a16b1e891b99ac25f3e911da74d86f0176bd60822",
+    "critic": "579fe955155a7e1f2b3670a797cd237abe1df7a201500e895e1c511562f82152"
+  },
+  "prompt_sha256": {
+    "crude_specialist": "9bf3ebb95a4e250a391741b5ba4bf167054bd09e81e8f968c84b3b5090054c06",
+    "gas_specialist": "e8ce6555566f21d0b0d4452f8ceed88953deb212dded0e7a8abb01dd507f2a4f",
+    "synthesizer": "1743e0e31f19afcce5d1c35e3755371fbfa1cbdfd9566346f8607845dab102a0",
+    "critic": "bc9a11ca62778b193d77b599f9c8adfb19f24ce8db890241d1ebbd9253a86a5f"
+  }
+}

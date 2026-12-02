@@ -26,6 +26,7 @@ from pydantic import BaseModel
 from stat_core.timing import history_asof
 from .agent_common import (answer_status, clean_test, client_for, json_hash, require_pinned, sample, screen,
                            settings_hash, summarize_drivers, text_hash, validate_settings, write_json, write_jsonl)
+from .news_evidence import load_news
 from .llm_clients import PROVIDERS
 
 ROOT = Path(__file__).resolve().parents[2]
@@ -166,7 +167,9 @@ class Specialist:
 
     def load_frames(self, directory):
         directory = Path(directory)
-        return {name: pd.read_csv(directory / f"{name}.csv") for name in self.periods if (directory / f"{name}.csv").exists()}
+        frames = {name: pd.read_csv(directory / f"{name}.csv") for name in self.periods if (directory / f"{name}.csv").exists()}
+        frames["news"] = load_news()
+        return frames
 
     def run_samples(self, client, prompt, n):
         """N independent calls of the same prompt (see agent_common.sample)."""
@@ -260,7 +263,8 @@ class Specialist:
             view_set = specialist_view_set(forecast, returns, load_config(), group=settings["view_group"],
                                            proxy=settings["hedge_proxy"], window=settings["beta_window"],
                                            flag_threshold=settings["event_flag_threshold"],
-                                           horizon_days=settings["horizon_days"])
+                                           horizon_days=settings["horizon_days"],
+                                           min_std_pct=settings.get("min_forecast_std_pct", 1.0))
             write_json(output / "views.json", asdict(view_set))  # input for: python -m stat_core propose --views
         write_json(output / "run_manifest.json", manifest)
         print(f"Status {forecast['status']}: {forecast['n_valid']}/{forecast['n_requested']} valid answers; "

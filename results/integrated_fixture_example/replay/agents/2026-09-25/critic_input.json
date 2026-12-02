@@ -1,0 +1,155 @@
+{
+  "prompt_version": "critic_v1",
+  "decision_at": "2026-09-25T20:00:00+00:00",
+  "views": [
+    {
+      "commodity": "wti",
+      "reconciled_forecast": {
+        "mean_pct": -0.5252114796059042,
+        "std_pct": 2.446622665543067,
+        "prob_up": 0.4185029490301847
+      },
+      "specialist_forecast": {
+        "agent_id": "crude_specialist",
+        "mean_pct": -0.6098829112150652,
+        "std_pct": 2.36846388546398,
+        "prob_up": 0.435270362968327
+      },
+      "claims": [
+        {
+          "evidence_id": "EIA:WPSR:2026-07-31",
+          "available_at": "2026-08-05T14:30:00+00:00",
+          "bullish": 0,
+          "bearish": 8,
+          "neutral": 0,
+          "claims": [
+            "Stocks moved."
+          ]
+        }
+      ],
+      "links": [
+        {
+          "mechanism": "heating_demand",
+          "from_move": "up",
+          "to_commodity": "wti",
+          "effect": "bullish",
+          "share": 1.0,
+          "evidence_ids": [
+            "EIA:WNGSR:2026-07-31"
+          ],
+          "explanations": [
+            "A cold-weather gas draw tends to come with distillate draws.",
+            "A cold-weather gas draw tends to come with distillate draws."
+          ]
+        }
+      ],
+      "evidence": [
+        {
+          "id": "EIA:WNGSR:2026-07-31",
+          "source": "EIA Weekly Natural Gas Storage Report",
+          "week_ending": "2026-07-31",
+          "available_at": "2026-08-06T14:30:00+00:00",
+          "values": {
+            "gas_storage_lower48": {
+              "series_id": "NW2_EPG0_SWO_R48_BCF",
+              "unit": "Bcf",
+              "value": 3117.0,
+              "net_change_1w": 33.0
+            }
+          }
+        },
+        {
+          "id": "EIA:WPSR:2026-07-31",
+          "source": "EIA Weekly Petroleum Status Report",
+          "week_ending": "2026-07-31",
+          "available_at": "2026-08-05T14:30:00+00:00",
+          "values": {
+            "crude_stocks_ex_spr": {
+              "series_id": "WCESTUS1",
+              "unit": "thousand bbl",
+              "value": 406987.0,
+              "change_1w": 2479.0
+            },
+            "crude_stocks_cushing": {
+              "series_id": "W_EPC0_SAX_YCUOK_MBBL",
+              "unit": "thousand bbl",
+              "value": 20955.0,
+              "change_1w": 2356.0
+            },
+            "gasoline_stocks": {
+              "series_id": "WGTSTUS1",
+              "unit": "thousand bbl",
+              "value": 209658.0,
+              "change_1w": -1643.0
+            },
+            "distillate_stocks": {
+              "series_id": "WDISTUS1",
+              "unit": "thousand bbl",
+              "value": 107159.0,
+              "change_1w": -3473.0
+            },
+            "crude_production": {
+              "series_id": "WCRFPUS2",
+              "unit": "thousand bbl/day",
+              "value": 13804.0,
+              "change_1w": 8.0
+            },
+            "refinery_utilization": {
+              "series_id": "WPULEUS3",
+              "unit": "percent",
+              "value": 96.5,
+              "change_1w": -0.7
+            }
+          }
+        }
+      ]
+    },
+    {
+      "commodity": "henry_hub",
+      "reconciled_forecast": {
+        "mean_pct": -0.04460834530432997,
+        "std_pct": 1.8546610594470994,
+        "prob_up": 0.3783975046865752
+      },
+      "specialist_forecast": {
+        "agent_id": "gas_specialist",
+        "mean_pct": -0.12467975421586563,
+        "std_pct": 1.8226060049109747,
+        "prob_up": 0.36582450752425044
+      },
+      "claims": [
+        {
+          "evidence_id": "EIA:WNGSR:2026-07-31",
+          "available_at": "2026-08-06T14:30:00+00:00",
+          "bullish": 0,
+          "bearish": 8,
+          "neutral": 0,
+          "claims": [
+            "Stocks moved."
+          ]
+        }
+      ],
+      "links": [],
+      "evidence": [
+        {
+          "id": "EIA:WNGSR:2026-07-31",
+          "source": "EIA Weekly Natural Gas Storage Report",
+          "week_ending": "2026-07-31",
+          "available_at": "2026-08-06T14:30:00+00:00",
+          "values": {
+            "gas_storage_lower48": {
+              "series_id": "NW2_EPG0_SWO_R48_BCF",
+              "unit": "Bcf",
+              "value": 3117.0,
+              "net_change_1w": 33.0
+            }
+          }
+        }
+      ]
+    }
+  ],
+  "problems": {
+    "wti": [],
+    "henry_hub": []
+  }
+}

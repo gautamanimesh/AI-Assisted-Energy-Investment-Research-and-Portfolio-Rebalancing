@@ -1,0 +1,109 @@
+{
+  "prompt_version": "synthesizer_v2",
+  "decision_at": "2026-09-04T20:00:00+00:00",
+  "decision_date_new_york": "2026-09-04",
+  "horizon_trading_days": 21,
+  "in_scope": [
+    "wti",
+    "henry_hub"
+  ],
+  "specialists": [
+    {
+      "agent_id": "crude_specialist",
+      "commodity": "wti",
+      "forecast_mean_pct": -0.10969133027794054,
+      "forecast_std_pct": 2.0308265523187132,
+      "prob_up": 0.4663627162198563,
+      "share_up": 0.5,
+      "n_answers": 8,
+      "event_probabilities": {
+        "supply_shock": 0.1,
+        "demand_shock": 0.2,
+        "vol_spike": 0.3
+      },
+      "drivers": [
+        {
+          "evidence_id": "EIA:WPSR:2026-07-10",
+          "available_at": "2026-07-15T14:30:00+00:00",
+          "bullish": 0,
+          "bearish": 8,
+          "neutral": 0,
+          "claims": [
+            "Stocks moved."
+          ]
+        }
+      ]
+    },
+    {
+      "agent_id": "gas_specialist",
+      "commodity": "henry_hub",
+      "forecast_mean_pct": -0.5302886283351299,
+      "forecast_std_pct": 1.9144718962142602,
+      "prob_up": 0.4638216250105706,
+      "share_up": 0.25,
+      "n_answers": 8,
+      "event_probabilities": {
+        "supply_shock": 0.1,
+        "demand_shock": 0.2,
+        "vol_spike": 0.3
+      },
+      "drivers": [
+        {
+          "evidence_id": "EIA:WNGSR:2026-07-10",
+          "available_at": "2026-07-16T14:30:00+00:00",
+          "bullish": 0,
+          "bearish": 8,
+          "neutral": 0,
+          "claims": [
+            "Stocks moved."
+          ]
+        }
+      ]
+    }
+  ],
+  "mechanism_map": {
+    "heating_demand": {
+      "from": "henry_hub",
+      "to": "wti",
+      "sign": "positive",
+      "acts_within_horizon": true,
+      "lag": "days to weeks",
+      "description": "Cold spells draw down gas storage and distillate (heating oil) stocks together, so a weather-driven gas draw tends to come with stronger demand for crude-based heating fuel."
+    },
+    "crack_spread_runs": {
+      "from": "refined_products",
+      "to": "wti",
+      "sign": "positive",
+      "acts_within_horizon": true,
+      "lag": "weeks",
+      "description": "Wide crack spreads (product prices well above crude) lead refiners to run harder and buy more crude."
+    },
+    "lng_arbitrage": {
+      "from": "global_gas",
+      "to": "henry_hub",
+      "sign": "positive",
+      "acts_within_horizon": true,
+      "lag": "weeks",
+      "description": "Large Europe and Asia gas premiums keep US LNG export plants running at full feedgas, adding US gas demand."
+    },
+    "associated_gas": {
+      "from": "wti",
+      "to": "henry_hub",
+      "sign": "negative",
+      "acts_within_horizon": false,
+      "lag": "6-9 months",
+      "description": "Oil-directed shale drilling produces gas as a by-product, so higher oil prices and more oil rigs add gas supply months later. Too slow for a 21-day forecast."
+    },
+    "refinery_fuel": {
+      "from": "henry_hub",
+      "to": "refiner_margins",
+      "sign": "negative",
+      "acts_within_horizon": true,
+      "lag": "immediate",
+      "description": "Gas is a refinery fuel, so higher gas prices raise refining costs. This moves refiners' margins, not a commodity forecast in scope, so it cannot change a forecast here."
+    }
+  },
+  "not_in_input": [
+    "the specialists' full evidence packets (only the items they cited are summarised)"
+  ]
+}

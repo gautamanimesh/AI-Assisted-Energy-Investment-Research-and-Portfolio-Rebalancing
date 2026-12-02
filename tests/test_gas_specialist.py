@@ -119,8 +119,8 @@ def test_future_data_cannot_change_the_gas_packet_forecast_or_view(returns, eia,
 
 def test_prompts_are_pinned_and_real_runs_need_a_pinned_model(returns, eia):
     # Changing a prompt changes its hash: that needs a new prompt version and a project-log entry.
-    assert crude_specialist.prompt_hash() == "17f22a837d16024989aeb1c2d1bfe3905a00622fc321a10b07f00b87b006d6a8"
-    assert prompt_hash() == "afb08f0f686958ddfe21d8290c49b891fb59d313782c306cb2fdd8a1f3133457"
+    assert crude_specialist.prompt_hash() == "9bf3ebb95a4e250a391741b5ba4bf167054bd09e81e8f968c84b3b5090054c06"
+    assert prompt_hash() == "e8ce6555566f21d0b0d4452f8ceed88953deb212dded0e7a8abb01dd507f2a4f"
     fields = list(GasAnswer.model_fields)
     assert fields.index("bull_case") < fields.index("expected_pct") and fields.index("bear_case") < fields.index("expected_pct")
     with pytest.raises(ValueError):

@@ -34,3 +34,4 @@ packet:
   weekly_reports: 8            # latest Weekly Petroleum Status Reports public at the decision
   daily_window_days: 7         # a daily price older than this at the decision is left out
   vol_sessions: 21             # USO realised-volatility window
+clean_margin_days: 30            # a decision counts as clean only 30 days after the model's cutoff (entry 47)

@@ -1,0 +1,138 @@
+{
+  "decision_at": "2026-11-13T21:00:00+00:00",
+  "data_through": "2026-11-13T21:00:00+00:00",
+  "config_sha256": "2697dd4540debae2f52f64399156f1cf9aaa9111b6022d3ac70c0316df247f35",
+  "equity_weights": {
+    "XOM": 0.14530211312480418,
+    "CVX": 0.14999985542818686,
+    "COP": 0.05430364249972949,
+    "EOG": 0.076993891929592,
+    "OXY": 0.05794363315430095,
+    "DVN": 0.030531266945595263,
+    "EQT": 0.14781276191437365,
+    "SLB": 0.12045575797391166,
+    "HAL": 0.08629515526854104,
+    "VLO": 0.07304051320483668,
+    "MPC": 0.05732140855612817
+  },
+  "hedge_ratios": {
+    "USO": 0.3368623574312536,
+    "UNG": 0.03858005835626342
+  },
+  "base_hedge_ratios": {
+    "USO": 0.3368623574312536,
+    "UNG": 0.03858005835626342
+  },
+  "target_positions": {
+    "XOM": 0.14530211312480418,
+    "CVX": 0.14999985542818686,
+    "COP": 0.05430364249972949,
+    "EOG": 0.076993891929592,
+    "OXY": 0.05794363315430095,
+    "DVN": 0.030531266945595263,
+    "EQT": 0.14781276191437365,
+    "SLB": 0.12045575797391166,
+    "HAL": 0.08629515526854104,
+    "VLO": 0.07304051320483668,
+    "MPC": 0.05732140855612817,
+    "USO": -0.3368623574312536,
+    "UNG": -0.03858005835626342
+  },
+  "trade_deltas": {
+    "XOM": 0.14530211312480418,
+    "CVX": 0.14999985542818686,
+    "COP": 0.05430364249972949,
+    "EOG": 0.076993891929592,
+    "OXY": 0.05794363315430095,
+    "DVN": 0.030531266945595263,
+    "EQT": 0.14781276191437365,
+    "SLB": 0.12045575797391166,
+    "HAL": 0.08629515526854104,
+    "VLO": 0.07304051320483668,
+    "MPC": 0.05732140855612817,
+    "USO": -0.3368623574312536,
+    "UNG": -0.03858005835626342
+  },
+  "expected_returns_daily": {
+    "XOM": 0.0005453972241604795,
+    "CVX": 0.0005079788847379135,
+    "COP": 0.0006438812408513667,
+    "EOG": 0.0006097795068732323,
+    "OXY": 0.0006821889320093959,
+    "DVN": 0.0007060779297147825,
+    "EQT": 0.0004015006416030891,
+    "SLB": 0.00047188944010571074,
+    "HAL": 0.0005917585107724861,
+    "VLO": 0.00060809013134219,
+    "MPC": 0.000594513769852591
+  },
+  "net_commodity_betas": {
+    "USO": 0.0,
+    "UNG": 0.0
+  },
+  "trust_scores": {
+    "eia_gas_storage": 1.0,
+    "eia_crack_spread": 1.0,
+    "eia_crude_inventory": 1.0
+  },
+  "turnover": 1.375442415787517,
+  "estimated_cost_fraction": 0.0006877212078937585,
+  "checks": {
+    "finite": {
+      "passed": true,
+      "reason": "All proposed positions must be finite"
+    },
+    "equity_budget": {
+      "passed": true,
+      "reason": "Equity sleeve must sum to one"
+    },
+    "long_only": {
+      "passed": true,
+      "reason": "Equities must be long only"
+    },
+    "name_cap": {
+      "passed": true,
+      "reason": "Each equity <= 15%"
+    },
+    "subsector_cap": {
+      "passed": true,
+      "reason": "Each subsector <= 40%"
+    },
+    "net_beta": {
+      "passed": true,
+      "reason": "Absolute net commodity betas <= 0.2"
+    },
+    "hedge_band": {
+      "passed": true,
+      "reason": "Adjusted h must stay inside the configured band"
+    },
+    "turnover": {
+      "passed": true,
+      "reason": "Initial funding exemption explicitly requested"
+    }
+  },
+  "status": "ready_for_risk_and_pm_review",
+  "diagnostics": {
+    "observations": 3870,
+    "risk_model": "ledoit_wolf",
+    "hedge_method": "rolling_ols_126",
+    "prior_source": "equal-weight reference (not market-cap equilibrium)",
+    "solver_status": "optimal",
+    "view_ids": [
+      "eia_crude_inventory:2026-11-13T21:00:00+00:00",
+      "eia_gas_storage:2026-11-13T21:00:00+00:00",
+      "eia_crack_spread:2026-11-13T21:00:00+00:00"
+    ],
+    "forecast_horizon_days": 21,
+    "risk_multiplier": 1.0,
+    "flag_adjustments": {
+      "USO": 0.0,
+      "UNG": 0.0
+    },
+    "unmapped_flags": [],
+    "initial_funding_exemption": true,
+    "cost_model": "linear notional costs; no extra ETF roll charge; borrow/financing excluded"
+  },
+  "execution_policy": "PM approval required; next available close fill; returns accrue after that close",
+  "simulated_only": true
+}

@@ -1,0 +1,71 @@
+{
+  "agent_id": "synthesizer",
+  "decision_at": "2026-09-25T20:00:00+00:00",
+  "model_id": "scripted-synthesizer",
+  "model_training_cutoff": null,
+  "prompt_version": "synthesizer_v2",
+  "prompt_sha256": "1743e0e31f19afcce5d1c35e3755371fbfa1cbdfd9566346f8607845dab102a0",
+  "input_sha256": "35047fae21ae7c017e858d4f274f5dca330c17908ed2754bd55cd4db34911e07",
+  "in_scope": [
+    "wti",
+    "henry_hub"
+  ],
+  "n_requested": 8,
+  "n_valid": 8,
+  "n_abstain": 0,
+  "rejected": [],
+  "status": "ok",
+  "commodities": {
+    "wti": {
+      "mean_pct": -0.5252114796059042,
+      "synthesizer_std_pct": 0.6134666175122565,
+      "specialist_mean_pct": -0.6098829112150652,
+      "specialist_std_pct": 2.36846388546398,
+      "combined_std_pct": 2.446622665543067,
+      "prob_up": 0.4185029490301847,
+      "share_up": 0.25,
+      "evidence": {
+        "EIA:WNGSR:2026-07-31": "2026-08-06T14:30:00+00:00",
+        "EIA:WPSR:2026-07-31": "2026-08-05T14:30:00+00:00"
+      }
+    },
+    "henry_hub": {
+      "mean_pct": -0.04460834530432997,
+      "synthesizer_std_pct": 0.3433292826018385,
+      "specialist_mean_pct": -0.12467975421586563,
+      "specialist_std_pct": 1.8226060049109747,
+      "combined_std_pct": 1.8546610594470994,
+      "prob_up": 0.3783975046865752,
+      "share_up": 0.375,
+      "evidence": {
+        "EIA:WNGSR:2026-07-31": "2026-08-06T14:30:00+00:00"
+      }
+    }
+  },
+  "conflict": 0.191406393368965,
+  "regime_probabilities": {
+    "supply_shock": 0.1,
+    "demand_shock": 0.2,
+    "vol_spike": 0.688974465286089,
+    "regional_gas_decoupling": 0.1,
+    "oil_equity_decoupling": 0.2
+  },
+  "links": [
+    {
+      "mechanism": "heating_demand",
+      "from_move": "up",
+      "to_commodity": "wti",
+      "effect": "bullish",
+      "share": 1.0,
+      "evidence_ids": [
+        "EIA:WNGSR:2026-07-31"
+      ],
+      "explanations": [
+        "A cold-weather gas draw tends to come with distillate draws.",
+        "A cold-weather gas draw tends to come with distillate draws."
+      ]
+    }
+  ],
+  "provider": "scripted",
+  "smoke": true
+}

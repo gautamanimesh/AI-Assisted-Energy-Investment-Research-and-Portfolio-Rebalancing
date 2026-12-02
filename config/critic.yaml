@@ -17,3 +17,4 @@ abstain_share: 0               # the critic cannot abstain; it must give a verdi
 majority: 0.5                  # drop if MORE than this share of valid critiques say drop;
                                # otherwise flag if more than this share say flag or drop; otherwise pass
 flag_std_multiplier: 1.5       # a flagged view keeps its forecast, with 1.5x its uncertainty. Never below 1.
+clean_margin_days: 30            # a decision counts as clean only 30 days after the model's cutoff (entry 47)

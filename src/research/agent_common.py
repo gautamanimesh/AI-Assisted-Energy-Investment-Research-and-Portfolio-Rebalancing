@@ -10,7 +10,7 @@ Every agent (specialists, synthesizer, critic) follows the same rules:
 """
 import json
 import math
-from datetime import datetime
+from datetime import datetime, timedelta
 from hashlib import sha256
 from pathlib import Path
 
@@ -55,10 +55,15 @@ def require_pinned(settings, name, smoke):
 
 
 def clean_test(settings_list, decision_at, smoke=False):
-    """A decision is a clean test only if every model involved is pinned and its cutoff is before it."""
+    """A decision is a clean test only if every model involved is pinned and its cutoff is before it.
+
+    ``clean_margin_days`` in an agent's settings (default 0) pushes its cutoff later, as a
+    buffer for a cutoff that is documented only to the month (PROJECT_LOG entry 47).
+    """
     if smoke or not all(pinned(s) for s in settings_list):
         return False
-    return all(utc(decision_at) > utc(s["model_training_cutoff"]) for s in settings_list)
+    return all(utc(decision_at) > utc(s["model_training_cutoff"]) + timedelta(days=s.get("clean_margin_days", 0))
+               for s in settings_list)
 
 
 def settings_hash(settings):

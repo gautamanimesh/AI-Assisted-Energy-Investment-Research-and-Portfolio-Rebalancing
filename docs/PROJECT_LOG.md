@@ -68,6 +68,8 @@ Entries are not edited after the fact. If something changes, add a new entry tha
 | 43 | 2026-11-30 | DECISION | Flag rule fitted on 2011–2013; the AI gets the question the hedge depends on | Method, Limitations |
 | 44 | 2026-11-30 | TEST | Statistical flag rule on the stress windows: small gains everywhere, none significant | Results, Limitations |
 | 45 | 2026-12-01 | BUILD | First full draft of the report, written from this log | All |
+| 46 | 2026-12-01 | DECISION | One main pipeline: the project's agents and experiments, with the teammate branch's demo layer on top | Prototype, Governance, Method |
+| 47 | 2026-12-01 | DECISION | Revised before any clean AI evaluation: news in packets, an uncertainty floor, a cutoff margin | Method, Limitations |
 
 ---
 
@@ -922,3 +924,54 @@ Entries are not edited after the fact. If something changes, add a new entry tha
 - **Not in it yet:** the AI results (Section 6.6), the submission length, and anything that depends on the four open team decisions (τ, models, view format, departures from the workflow report).
 - **Why / thinking:** the log is the record of decisions. The draft turns it into report order, so the team can review the argument before the AI results arrive. `Report.docx` was left untouched.
 - **Report:** all sections.
+
+### 46 · 2026-12-01 · DECISION · One main pipeline: the project's agents and experiments, with the teammate branch's demo layer on top
+- **What was found:** the teammate branch `final_pipeline_generation` (3 commits, 1 Dec 2026) was built from `master` before PRs #7 and #8.
+  - It re-implemented the gas specialist, synthesizer, critic, flag fit and experiments in `src/research/integrated_agents.py` and `src/evaluation/integrated_pipeline.py`.
+  - It added things the project lacked: a notebook (`FINAL_PIPELINE.ipynb`), a local dashboard, a PM approval gate, archived GDELT news in the evidence packets, a Gemini client fix and portability fallbacks.
+  - **One real Gemini run** (`gemini-3.1-flash-lite`, Fridays 2 and 9 Oct 2026, 2/2/2/1 samples) completed end to end.
+    - The model raised only `high_vol`, which has k = 0, so the AI arm equalled plain dynamic (HE 0.146 for all three dynamic arms). This is the problem entry 43 predicted.
+    - Identical gas answers gave a forecast uncertainty of 0, which the engine would have treated as near certainty.
+- **Decision:** keep the project's pipeline as the core, and run the teammate's notebook and dashboard on it.
+
+  | Kept from the project | Kept from the teammate branch |
+  |---|---|
+  | Mechanism map with direction rules; per-claim evidence checks | Notebook and dashboard as the demo front end |
+  | A critic that sees claims and evidence, under code checks it can't overrule | PM gate with simulated orders (`src/governance/pm_gate.py`) |
+  | Pinned prompt hashes | News packets (`src/research/news_evidence.py`) |
+  | Pre-registered joint flag fit on GJR-DCC | Gemini `response_json_schema` fix, model-version check |
+  | Resumable replay; AI-coverage check | Lazy `arch` import; SciPy optimizer fallback; 30-day cutoff margin |
+
+- **Removed:** `src/research/integrated_agents.py`. Its news functions were ported, and the old scripted example was regenerated with the main pipeline. The old fixture labelled scripted momentum views as "statistical" and let them into the engine. Scripted runs now never make views.
+- **Fixed:**
+  - The dashboard's Run button passed an `event` argument `run_pipeline` didn't accept, so every live or scripted run failed. It now runs the pipeline, then plays the saved records.
+  - The Gemini client test was failing.
+  - **GJR-DCC speed.** The scripted run first took about 10 hours.
+    - **Engine:** it was refitting GJR-DCC over all 13 assets at every proposal. The full engine now keeps its configured hedge model (`rolling_ols_126`), and GJR-DCC drives only the sleeve-level hedge experiment, as pre-registered.
+    - **Hedge experiment:** the GJR-DCC path refits from scratch at each month's first session. So the experiment now starts its path in the month before the window, instead of refitting every month since 2011. The result is identical: rerunning the frozen COVID window matches to 1e-16.
+    - A full scripted run now takes about 2½ minutes.
+- **Why:** the project's version is the one pre-registered and tested against look-ahead at every stage, so the evaluation has to run on it. The teammate branch contributed what the demo and the "Gate / Authorize" step need. Two pipelines would mean two sets of results.
+- **Tests:** 6 new in `tests/test_integrated_pipeline.py`; all 135 pass. They cover:
+  - news published after a decision never entering its packet;
+  - the PM gate needing a named human, with no orders for scripted runs;
+  - a scripted run writing every dashboard file without AI views;
+  - a clean pinned run adding both AI arms;
+  - a cutoff inside the 30-day margin giving no AI arm;
+  - a GJR-DCC schedule started near a window equalling the full schedule.
+- **Report:** Prototype, Authority and Governance, Method.
+
+### 47 · 2026-12-01 · DECISION · Revised before any clean AI evaluation: news in packets, an uncertainty floor, a cutoff margin
+- **What:** four changes, all made before any clean AI result existed. The teammate's real run used the old pipeline, and no AI output under these rules exists yet.
+  1. **News in packets.** Both specialists' packets now carry archived GDELT items public in the 7 days before the decision, up to 12 per commodity, one per story cluster.
+     - Each item's public time is the later of GDELT's first-seen time and our retrieval time.
+     - The prompts say news items are unverified leads: `crude_specialist_v2` (hash `9bf3ebb9…`) and `gas_specialist_v2` (`e8ce6555…`).
+  2. **Uncertainty floor.** Each forecast's uncertainty is floored at 1 percentage point over 21 days (`min_forecast_std_pct`) before β scales it and before a critic flag widens it.
+     - Answers that agree exactly say nothing about how uncertain the outcome is.
+     - Without the floor, Ω falls to the engine's minimum, and the view takes nearly all the weight.
+  3. **Cutoff margin.** A decision is clean only 30 days after every model's documented cutoff (`clean_margin_days` in each agent's settings), because cutoffs are often documented only to the month.
+  4. **Gemini replies** must come from the pinned model version, as Claude's already did.
+- **Provisional, not decided:** the integrated runs use τ = 0.05/252 (daily units), the teammate's choice, recorded in every manifest. The team still has to choose τ (entry 35).
+- **Limits:**
+  - The news archive covers only around 7 Nov 2026, so earlier decisions have no news.
+  - The 1-point floor is a judgement, not a fitted value.
+- **Report:** Method, Limitations.
