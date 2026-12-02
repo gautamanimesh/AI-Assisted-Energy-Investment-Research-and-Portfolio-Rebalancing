@@ -30,3 +30,8 @@ logs/*
 .python-Version
 pyproject.toml
 uv.lock.DS_Store
+
+# Licensed Bloomberg / WRDS data: never commit
+data/bloomberg_request*/
+data/bloomberg_request*.zip
+data/licensed/
