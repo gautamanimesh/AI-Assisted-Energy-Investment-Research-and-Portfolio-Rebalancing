@@ -54,7 +54,7 @@ class GeminiClient:
         self.client = client
 
     def answer(self, prompt):
-        config = self.types.GenerateContentConfig(response_mime_type="application/json", response_schema=self.schema,
+        config = self.types.GenerateContentConfig(response_mime_type="application/json", response_json_schema=self.schema.model_json_schema(),
                                                   temperature=self.temperature)
         response = self.client.models.generate_content(model=self.model_id, contents=prompt, config=config)
         version = getattr(response, "model_version", None)
